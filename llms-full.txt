@@ -53,7 +53,7 @@ KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: C
 ## Guides
 ### Composite Skill Lab for Schools Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/
-A composite skill lab should not stay locked. KRIYAAVID brings the lab, toolkits, Std 3–12 curriculum and trained teachers together, so robotics, AI, IoT and cybersecurity become part of the normal school timetable — not an occasional event.
+A composite skill lab that actually gets used should not stay locked. KRIYAAVID brings the lab, toolkits, Std 3–12 curriculum and trained teachers together, so robotics, AI, IoT and cybersecurity become part of the normal school timetable — not an occasional event.
 
 ### STEM Lab for Schools in India Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/
@@ -61,7 +61,7 @@ Most schools don’t need more equipment; they need a working system. KRIYAAVID�
 
 ### Robotics Lab for Schools Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/
-In a KRIYAAVID robotics lab, students design robot cars, wire circuits, write code, test, fail and build again — level by level from Std 3 to Std 12, guided by trained teachers.
+Students build, not just study. In a KRIYAAVID robotics lab, students design robot cars, wire circuits, write code, test, fail and build again — level by level from Std 3 to Std 12, guided by trained teachers.
 
 ### ATL & Tinkering Lab Support for Schools
 https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab/
@@ -77,7 +77,7 @@ From first circuits in Std 3 to AI vision projects in Std 12, KRIYAAVID STEM too
 
 ### AI Lab & Coding Curriculum for Schools
 https://vasista2277.github.io/kriyaavid-seo-site/ai-lab-for-schools/
-KRIYAAVID’s AI lab moves students from block coding to Python and applied AI projects — sensors, vision and automation — with a curriculum designed for school timetables.
+AI students can build with. This is the lab-and-toolkit page; for computational-thinking games see AI & CT, and for the level-by-level syllabus see the coding curriculum guide. KRIYAAVID’s AI lab moves students from block coding to Python and applied AI projects — sensors, vision and automation — with a curriculum designed for school timetables.
 
 ### IoT Lab for Schools Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/iot-lab-for-schools/
@@ -103,7 +103,7 @@ In the KRIYAAVID FabBay, students move from sketch to CAD to printed product —
 https://vasista2277.github.io/kriyaavid-seo-site/cybersecurity-for-students/
 Students live online; schools must teach them to stay safe and think critically there. KRIYAAVID’s cybersecurity track builds digital safety, ethics and technical foundations grade by grade.
 
-### STEM Teacher Training & Certification
+### In-School STEM Teacher Training
 https://vasista2277.github.io/kriyaavid-seo-site/stem-teacher-training/
 The biggest reason labs stay locked is teacher confidence. KRIYAAVID trains and co-teaches with your teachers through L1–L3 certification, so skill periods run smoothly from week one.
 
@@ -119,7 +119,7 @@ Clubs fail when they depend on one enthusiast. KRIYAAVID runs drone and robotics
 https://vasista2277.github.io/kriyaavid-seo-site/take-home-stem-kits/
 Copy. Memorise. Forget. KRIYAAVID take-home kits replace passive homework with building: open the kit, build the robot, code it, watch it move — confidence parents can see.
 
-### Skill Lab Setup for Schools — Get a Quote
+### Skill Lab Setup & Installation for Schools
 https://vasista2277.github.io/kriyaavid-seo-site/skill-lab-setup-for-schools/
 Lab cost depends on school size, grades and scope — anyone quoting one price for every school is guessing. Tell us your student strength and goals; KRIYAAVID will design a Std 3–12 lab plan and quote transparently. Contact for price.
 
