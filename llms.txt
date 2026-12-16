@@ -1,6 +1,9 @@
 # KRIYAAVID — BUILD THE FUTURE
 
-> Composite skill labs, STEM toolkits, Std 3–12 curriculum and trained teachers for CBSE, ICSE and State Board schools in India. Robotics, AI, IoT, cybersecurity. Contact kriyaavid@gmail.com, Instagram @kriyaavid, Facebook @kriyaavid. Open daily 12:00 AM–11:30 PM. Contact for price.
+> KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D) builds composite skill labs, STEM toolkits, Std 3–12 curriculum and trained teachers for CBSE, ICSE and State Board schools in India. Robotics, AI, IoT, cybersecurity. Contact kriyaavid@gmail.com, Instagram @kriyaavid, Facebook @kriyaavid. Open daily 12:00 AM–11:30 PM. Contact for price.
+
+## Identity
+KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.io/kriyaavid-seo-site/ . Official profiles: https://www.instagram.com/kriyaavid/ and https://www.facebook.com/kriyaavid . Service focus: Karnataka and South India, schools across India on enquiry.
 
 ## Key pages
 - [Home](https://vasista2277.github.io/kriyaavid-seo-site/)
@@ -16,6 +19,10 @@
 - [contact/](https://vasista2277.github.io/kriyaavid-seo-site/contact/)
 - [faq/](https://vasista2277.github.io/kriyaavid-seo-site/faq/)
 - [seo/](https://vasista2277.github.io/kriyaavid-seo-site/seo/)
+- [composite-skill-lab-karnataka/](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-karnataka/)
+- [atl-tinkering-lab-india/](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab-india/)
+- [locations/](https://vasista2277.github.io/kriyaavid-seo-site/locations/)
+- [locations/bengaluru/](https://vasista2277.github.io/kriyaavid-seo-site/locations/bengaluru/)
 - [composite-skill-lab/](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/)
 - [stem-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/)
 - [robotics-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/)
@@ -38,4 +45,4 @@
 - [free-skill-lab-demo/](https://vasista2277.github.io/kriyaavid-seo-site/free-skill-lab-demo/)
 
 ## Topics
-KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh and CT & AI; electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Karnataka, Delhi NCR, Chandigarh and other school cities served on enquiry.
+KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh and CT & AI; electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka, South India, Delhi NCR, Chandigarh and other school cities served on enquiry. Key location pages: composite-skill-lab-karnataka/, locations/bengaluru/, atl-tinkering-lab-india/.
