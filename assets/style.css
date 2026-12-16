@@ -39,7 +39,7 @@ nav a.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(
 .btn:hover{transform:translateY(-3px);box-shadow:0 24px 44px -12px rgba(201,151,47,.95)}
 .btn.alt{background:transparent;color:var(--gold2)!important;border:2px solid rgba(243,201,107,.75);box-shadow:none}
 .btn.dark-btn{background:linear-gradient(135deg,var(--burg2),var(--burg));color:var(--cream)!important}
-/* keyword marquee */
+/* discipline marquee */
 .marquee{background:var(--navy);color:#d9cfb2;overflow:hidden;padding:15px 0;border-block:1px solid rgba(243,201,107,.35)}
 .marquee .track{display:flex;gap:0;width:max-content;animation:scroll 46s linear infinite}
 .marquee span{padding:0 26px;white-space:nowrap;font-weight:700;letter-spacing:.06em;font-size:.92rem;text-transform:uppercase}
@@ -74,9 +74,6 @@ figcaption{font-size:.85rem;color:var(--mut);padding:10px 4px}
 .step b{display:block;font-family:Georgia,serif;font-size:1.25rem;color:var(--burg2);margin-bottom:6px}
 details{border-bottom:1px solid var(--line);padding:18px 4px}summary{font-weight:800;cursor:pointer;color:var(--navy);font-size:1.05rem}
 details p{color:#46516a}
-.kw-cloud{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
-.kw-cloud span,.kw-cloud a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.9rem;font-weight:600;color:#39445c;text-decoration:none}
-.kw-cloud a:hover{border-color:var(--gold);color:var(--burg2)}
 /* form — Airbnb trust + Stripe clarity */
 .form-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px;box-shadow:var(--shadow)}
 label{font-weight:700;color:var(--navy);display:block;margin-top:16px}
