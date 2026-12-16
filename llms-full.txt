@@ -1,34 +1,41 @@
-# KRIYAAVID
+# KRIYAAVID — BUILD THE FUTURE
 
-> KRIYAAVID builds composite skill labs for schools in India: lab, STEM toolkits, Std 3-12 curriculum and trained teachers for robotics, AI, IoT and cybersecurity. Tagline: BUILD THE FUTURE. Contact kriyaavid@gmail.com, Instagram @kriyaavid, facebook.com/kriyaavid. Contact for price; free 20-minute demo for principals. Open daily 12:00 AM-11:30 PM.
+> Composite skill labs, STEM toolkits, Std 3–12 curriculum and trained teachers for CBSE, ICSE and State Board schools in India. Robotics, AI, IoT, cybersecurity. Contact kriyaavid@gmail.com, Instagram @kriyaavid, Facebook @kriyaavid. Open daily 12:00 AM–11:30 PM. Contact for price.
 
 ## Key pages
+- [Home](https://vasista2277.github.io/kriyaavid-seo-site/)
+- [catalog/](https://vasista2277.github.io/kriyaavid-seo-site/catalog/)
+- [composite-lab/](https://vasista2277.github.io/kriyaavid-seo-site/composite-lab/)
+- [ai-ct-lab/](https://vasista2277.github.io/kriyaavid-seo-site/ai-ct-lab/)
+- [teacher-training/](https://vasista2277.github.io/kriyaavid-seo-site/teacher-training/)
+- [incubation/](https://vasista2277.github.io/kriyaavid-seo-site/incubation/)
+- [makerspace-manager/](https://vasista2277.github.io/kriyaavid-seo-site/makerspace-manager/)
+- [csr-partners/](https://vasista2277.github.io/kriyaavid-seo-site/csr-partners/)
+- [about/](https://vasista2277.github.io/kriyaavid-seo-site/about/)
+- [free-demo/](https://vasista2277.github.io/kriyaavid-seo-site/free-demo/)
+- [contact/](https://vasista2277.github.io/kriyaavid-seo-site/contact/)
+- [faq/](https://vasista2277.github.io/kriyaavid-seo-site/faq/)
+- [seo/](https://vasista2277.github.io/kriyaavid-seo-site/seo/)
+- [composite-skill-lab/](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/)
+- [stem-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/)
+- [robotics-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/)
+- [atl-tinkering-lab/](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab/)
+- [robot-kit-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/robot-kit-for-schools/)
+- [stem-kits-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/stem-kits-for-schools/)
+- [ai-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/ai-lab-for-schools/)
+- [iot-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/iot-lab-for-schools/)
+- [coding-curriculum-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/coding-curriculum-for-schools/)
+- [kaushal-bodh/](https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/)
+- [innovation-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/innovation-lab-for-schools/)
+- [3d-printing-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/3d-printing-lab-for-schools/)
+- [cybersecurity-for-students/](https://vasista2277.github.io/kriyaavid-seo-site/cybersecurity-for-students/)
+- [stem-teacher-training/](https://vasista2277.github.io/kriyaavid-seo-site/stem-teacher-training/)
+- [electronics-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/electronics-lab-for-schools/)
+- [drone-lab-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/drone-lab-for-schools/)
+- [take-home-stem-kits/](https://vasista2277.github.io/kriyaavid-seo-site/take-home-stem-kits/)
+- [skill-lab-setup-for-schools/](https://vasista2277.github.io/kriyaavid-seo-site/skill-lab-setup-for-schools/)
+- [stem-education-india/](https://vasista2277.github.io/kriyaavid-seo-site/stem-education-india/)
+- [free-skill-lab-demo/](https://vasista2277.github.io/kriyaavid-seo-site/free-skill-lab-demo/)
 
-- [KRIYAAVID Home](https://vasista2277.github.io/kriyaavid-seo-site/)
-- [Composite Skill Lab](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/)
-- [Stem Lab For Schools](https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/)
-- [Robotics Lab For Schools](https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/)
-- [Atl Tinkering Lab](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab/)
-- [Robot Kit For Schools](https://vasista2277.github.io/kriyaavid-seo-site/robot-kit-for-schools/)
-- [Stem Kits For Schools](https://vasista2277.github.io/kriyaavid-seo-site/stem-kits-for-schools/)
-- [Ai Lab For Schools](https://vasista2277.github.io/kriyaavid-seo-site/ai-lab-for-schools/)
-- [Iot Lab For Schools](https://vasista2277.github.io/kriyaavid-seo-site/iot-lab-for-schools/)
-- [Coding Curriculum For Schools](https://vasista2277.github.io/kriyaavid-seo-site/coding-curriculum-for-schools/)
-- [Kaushal Bodh](https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/)
-- [Innovation Lab For Schools](https://vasista2277.github.io/kriyaavid-seo-site/innovation-lab-for-schools/)
-- [3D Printing Lab For Schools](https://vasista2277.github.io/kriyaavid-seo-site/3d-printing-lab-for-schools/)
-- [Cybersecurity For Students](https://vasista2277.github.io/kriyaavid-seo-site/cybersecurity-for-students/)
-- [Stem Teacher Training](https://vasista2277.github.io/kriyaavid-seo-site/stem-teacher-training/)
-- [Electronics Lab For Schools](https://vasista2277.github.io/kriyaavid-seo-site/electronics-lab-for-schools/)
-- [Drone Lab For Schools](https://vasista2277.github.io/kriyaavid-seo-site/drone-lab-for-schools/)
-- [Take Home Stem Kits](https://vasista2277.github.io/kriyaavid-seo-site/take-home-stem-kits/)
-- [Skill Lab Setup For Schools](https://vasista2277.github.io/kriyaavid-seo-site/skill-lab-setup-for-schools/)
-- [Stem Education India](https://vasista2277.github.io/kriyaavid-seo-site/stem-education-india/)
-- [Free Skill Lab Demo](https://vasista2277.github.io/kriyaavid-seo-site/free-skill-lab-demo/)
-
-## Notes
-- Std 3-12, CBSE/ICSE/State Board, Kaushal Bodh and CT & AI themes.
-- Photos on site are licensed illustrative images, not claimed as KRIYAAVID students.
-- Pricing is school-specific; email kriyaavid@gmail.com for a quote.
-
-KRIYAAVID closed loop: composite lab + toolkits + curriculum + trained teachers, co-teaching in school timetable, term showcases. Grade bands Std 3-5 explore, 6-8 build, 9-10 create, 11-12 innovate.
+## Topics
+KRIYAAVID, Kriyaavid STEM, Kriyaavid robotics, Kriyaavid composite skill lab, Kriyaavid Bengaluru, Kriyaavid school lab, Kriyaavid demo, Kriyaavid contact, Kriyaavid Instagram, Kriyaavid Facebook, Kriyaavid Build the Future, Kriyaavid STEM toolkits, Kriyaavid trained teachers, Kriyaavid curriculum, Kriyaavid principal demo, Kriyaavid lab setup, Kriyaavid robot kit, Kriyaavid AI lab, Kriyaavid IoT lab, Kriyaavid reviews, composite skill lab, composite skill lab setup, composite skill lab company India, CBSE composite skill lab, CBSE composite skill lab deadline 2027, composite skill lab cost India, composite skill lab equipment list, composite skill lab 600 sq ft, composite skill lab layout, composite skill lab vendors, composite skill lab Bengaluru, composite skill lab Karnataka, composite skill lab Delhi, composite skill lab Chandigarh, composite skill lab Punjab, composite skill lab Haryana, composite skill lab Uttar Pradesh, composite skill lab Rajasthan, composite skill lab for schools, how to set up composite skill lab, Atal Tinkering Lab, ATL lab setup, ATL equipment supplier India, tinkering lab for schools, tinkering lab setup India, ATL lab cost, ATL packages P1 P2 P3 P4, school tinkering lab, innovation lab for schools India, makerspace for schools India, ATL vs composite skill lab, tinkering lab Bengaluru, tinkering lab Karnataka, ATL mentor India, ATL projects for students, ATL robotics kit, ATL 3D printer lab, ATL IoT kit, ATL curriculum, ATL lab vendor, STEM lab for schools, STEM lab setup India, robotics lab for schools, robotics lab setup India, STEM education company India, STEM programme for schools, robotics programme for schools, school STEM lab cost, best STEM lab company India, STEM lab Bengaluru, robotics lab Bengaluru, STEM lab Karnataka, robotics classes for schools India, STEM curriculum India, hands on STEM learning India, STEM lab vendor India, innovation lab setup school, future ready school lab, school technology lab India, STEM lab for CBSE schools, robot kit for students, robotics kit India, STEM robot kit, robot kit for school students, coding robot kit India, AI robotics kit, IoT kit for students, electronics kit for students, sensor kit for school, drone kit for students India, 3D printing lab school, FabBay school, take home STEM kit, robotics toolkit schools, STEM toolkits India, Arduino alternative school kit, microcontroller kit students, robot car kit school, smart greenhouse kit school, delivery robot project students, AI lab for schools India, AI curriculum CBSE, coding curriculum schools India, CT and AI CBSE, Kaushal Bodh curriculum, IoT lab schools, cybersecurity lab schools, AI and robotics programme, coding classes school India, Python for school students, block coding school India, machine learning for students India, AI lab setup cost, computer lab upgrade school, hybrid AI robotics lab, STEM AI IoT lab, digital skills lab school, emerging technology lab school, AI teacher training India, coding lab setup India, trained STEM teachers schools, STEM teacher training India, robotics teacher for school, lab without teacher solution, locked school lab, school lab not used, principal STEM lab demo, free skill lab demo school, school innovation audit, STEM demo for principals, teacher certification STEM, skill lab teacher placement, school lab AMC support, lab setup support India, STEM partner for schools, school vendor STEM India, CBSE skill education partner, NEP 2020 STEM lab, skill education CBSE schools, vocational lab CBSE, best robotics classes Bengaluru, STEM classes for kids India, robotics for Std 3 to 12, coding for kids Bengaluru, AI classes for school students, build robot school project, student innovation projects India, science fair projects robotics, Olympiad STEM projects, parent workshop STEM, child build future skills, screen time to building, homework robot kit, student product pitch school, young founders school India, STEM exhibition school, robotics club school, drone club school India, 3D printing for students, future careers STEM India, STEM lab setup Bengaluru, robotics lab setup Bengaluru, composite skill lab Bengaluru schools, STEM company Karnataka, robotics programme Karnataka schools, STEM lab setup Delhi NCR, composite skill lab Gurugram, STEM lab Chandigarh Mohali, robotics lab Punjab schools, STEM lab Lucknow schools, composite skill lab Jaipur, STEM lab Dehradun schools, robotics lab Hyderabad schools, STEM lab Chennai schools, composite skill lab Mumbai, STEM lab Pune schools, robotics lab Ahmedabad schools, STEM lab Kochi schools, composite skill lab Indore, STEM lab India near me, composite skill lab vs ATL, STEM lab vs robotics lab, AI lab vs computer lab school, how much does school STEM lab cost, best company for composite skill lab, CBSE composite skill lab requirements, what is Kaushal Bodh, CT AI hours CBSE, 600 sq ft skill lab layout, school lab equipment list CBSE, how to choose STEM vendor, robotics kit price India school, free demo STEM lab school, STEM lab for Std 3 to 12, composite lab for ICSE schools, skill lab for State Board schools, mobile STEM lab van India, school innovation lab ideas, locked lab teaches nothing, students build not just study

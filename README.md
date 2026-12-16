@@ -1,2 +1,2 @@
-# KRIYAAVID Website
-Complete site mirroring hindustan-stem-innovations structure, rebranded KRIYAAVID, crest, Std 3–12, kriyaavid@gmail.com, @kriyaavid. 33 URLs in sitemap (20 SEO guides integrated). Deploy: push contents to GitHub Pages repo root or Netlify. Canonical base https://vasista2277.github.io/kriyaavid-seo-site — change in build_website.py if domain changes.
+# KRIYAAVID Website v2 — Award-level UI/UX
+Top-50 UI/UX principles (see TOP50-UIUX-RESEARCH.md): cinematic hero, glass nav, editorial type, scroll reveal, grade tabs, keyword marquee, sticky mobile CTA. Navy/burgundy/gold, exact crest, Std 3–12, kriyaavid@gmail.com lead forms, @kriyaavid. 33 URLs, 200 keywords integrated (10 per guide). Live: https://vasista2277.github.io/kriyaavid-seo-site/ — rebuild: python3 build_website.py, push text files to vasista2277/kriyaavid-seo-site.
