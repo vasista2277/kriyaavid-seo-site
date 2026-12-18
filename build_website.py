@@ -1,0 +1,970 @@
+#!/usr/bin/env python3
+"""KRIYAAVID award-level website builder v2.
+Top-50 UI/UX principles applied: Apple cinematic hero + huge type, Stripe gradient
+meshes + product storytelling, Linear dark precision + micro-interactions, Airbnb
+warm photography + trust, Nike bold editorial, Notion clarity, Duolingo/Khan
+education warmth. Navy/burgundy/gold, exact crest, Std 3-12, keywords kept in metadata/schema/llms only — never shown as visible lists. Gmail lead forms.
+"""
+import os, re, json, html, base64, io, shutil
+from PIL import Image
+ROOT=os.path.expanduser('~/workspace/kriyaavid/website')
+SRC=os.path.expanduser('~/workspace/kriyaavid')
+BASE='https://vasista2277.github.io/kriyaavid-seo-site'
+# Bump ONLY when page content actually changes: feeds sitemap <lastmod> + WebPage dateModified.
+# Google ignores <priority>/<changefreq>, so neither is emitted; an accurate lastmod is the useful signal.
+SITE_UPDATED='2026-12-18'
+os.makedirs(ROOT+'/assets',exist_ok=True)
+
+# ---------- optimized embedded images (GitHub connector is text-only) ----------
+PHOTOS=['01-robotics-students-project.jpg','02-teacher-children-electronics.jpg','03-children-robotics-together.jpg',
+'04-student-robot-proud.jpg','05-teen-robotics-workshop.jpg','06-teacher-students-robotics-table.jpg',
+'07-teens-robotics-teamwork.jpg','08-girl-robot-project.jpg','10-students-laptops-teacher.jpg',
+'12-3d-printer-workshop.jpg','15-science-students-lab.jpg','16-science-girl-experiment.jpg',
+'new-hero-composite-lab.jpg','new-student-presentation.jpg','new-ai-robotics-coding.jpg','new-fabbay-3d-printing.jpg',
+'17-drone-flight-blue-sky.jpg','18-student-microscope-lab.jpg','19-solar-panels-closeup.jpg','20-teacher-training-workshop.jpg','21-student-soldering-circuit.jpg','22-breadboard-wires-closeup.jpg','23-girls-coding-laptop.jpg','24-teacher-guiding-coding.jpg','25-3d-printing-precision.jpg','26-hydroponics-greenhouse-india.jpg','27-greenhouse-plant-check.jpg','28-solar-system-project-home.jpg','29-students-presenting-science.jpg','30-children-science-class.jpg']
+def data_uri(path,w,q=68,fmt='JPEG'):
+    im=Image.open(path).convert('RGB')
+    if im.width>w: im=im.resize((w,int(im.height*w/im.width)),Image.LANCZOS)
+    b=io.BytesIO(); im.save(b,fmt,quality=q,optimize=True)
+    return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
+imgs={}
+for f in PHOTOS:
+    p=f'{ROOT}/assets/{f}'
+    if os.path.exists(p): imgs[f]=data_uri(p,880,60)
+crest_im=Image.open(f'{ROOT}/assets/kriyaavid-crest.png').convert('RGBA').resize((256,256),Image.LANCZOS)
+b=io.BytesIO(); crest_im.save(b,'PNG',optimize=True)
+imgs['kriyaavid-crest.png']='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
+open(ROOT+'/assets/images.js','w').write('window.KV_IMGS='+json.dumps(imgs)+';\n'
+ "document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-img]').forEach(function(el){var s=window.KV_IMGS[el.getAttribute('data-img')];if(s){if(el.tagName==='IMG')el.src=s;else el.style.backgroundImage='url('+s+')';}});"
+ "var f=document.querySelector('link[rel=icon]');if(f&&window.KV_IMGS['kriyaavid-crest.png'])f.href=window.KV_IMGS['kriyaavid-crest.png'];});\n")
+print('images.js KB',os.path.getsize(ROOT+'/assets/images.js')//1024)
+# Real pixel dimensions for width/height attrs (aspect-ratio => no layout shift). Read from the
+# actual files so the attrs can never drift from the images. NOTE: image files are not yet in the
+# GitHub repo (connector is text-only) so their URLs 404 live and images render via images.js
+# data URIs; do NOT add an image sitemap until assets/*.jpg|png are uploaded as real files.
+_DIMS={}
+def img_attrs(fname):
+    if fname not in _DIMS:
+        try:
+            with Image.open(f'{ROOT}/assets/{fname}') as im: _DIMS[fname]=im.size
+        except Exception: _DIMS[fname]=None
+    d=_DIMS[fname]
+    return f' width="{d[0]}" height="{d[1]}"' if d else ''
+
+CSS=r"""
+:root{--navy:#071633;--navy2:#0b1e3f;--burg:#5b1020;--burg2:#7a1020;--gold:#c9972f;--gold2:#f3c96b;--cream:#fffaf0;--paper:#fffdf7;--ink:#16233f;--mut:#5a6478;--line:#e8dcc0;--r:22px;--shadow:0 24px 60px -18px rgba(7,22,51,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--navy)}a{color:var(--burg2)}img{max-width:100%}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--navy);padding:10px 18px;z-index:99;font-weight:700}.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,.display{font-family:Georgia,'Playfair Display','Times New Roman',serif;font-weight:700;letter-spacing:-.015em}
+h2{font-size:3.2rem;line-height:1.06;color:var(--navy);margin:.25em 0 .45em}
+h3{color:var(--navy);line-height:1.25}.lead{font-size:1.22rem;color:#39445c;max-width:760px}
+.kicker{letter-spacing:.24em;text-transform:uppercase;color:var(--burg2);font-weight:800;font-size:.76rem;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:38px;height:2px;background:var(--gold)}
+.dark .kicker,.hero .kicker{color:var(--gold2)}
+/* nav — Linear/Stripe glass */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 4vw;background:rgba(7,22,51,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(243,201,107,.25);transition:padding .3s,background .3s}
+header.scrolled{padding:7px 4vw;background:rgba(7,22,51,.94)}
+header .crest{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid var(--gold);flex:none}
+.brand{color:var(--cream);text-decoration:none;font-size:1.28rem;letter-spacing:.14em;font-weight:800;line-height:1.05}
+.brand small{display:block;font-size:.58rem;letter-spacing:.34em;color:var(--gold2);font-weight:700}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav a{white-space:nowrap;color:#e9e2cf;text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 13px;border-radius:999px;transition:.25s}
+nav a:hover{background:rgba(243,201,107,.16);color:var(--gold2)}
+nav a.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);font-weight:800;box-shadow:0 8px 24px -8px rgba(201,151,47,.8)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid rgba(243,201,107,.5);color:var(--gold2);border-radius:10px;padding:9px 14px;font-size:1.05rem;cursor:pointer}
+/* hero — Apple cinematic + Stripe mesh */
+.hero{position:relative;color:var(--cream);padding:168px 4vw 90px;overflow:hidden;background:radial-gradient(900px 520px at 88% -10%,rgba(201,151,47,.42),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(122,16,32,.85),transparent 62%),linear-gradient(125deg,#050f27 0%,var(--navy2) 48%,var(--burg) 115%)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(243,201,107,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(243,201,107,.055) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;max-width:1280px;margin:auto}
+.hero h1{font-size:5rem;line-height:.99;margin:.28em 0 .32em}
+.hero h1 em{font-style:italic;color:var(--gold2)}@supports((-webkit-background-clip:text) or (background-clip:text)){.hero h1 em{background:linear-gradient(92deg,var(--gold2),#fff0c4 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}}
+.hero p{font-size:1.26rem;color:#e7dfca;max-width:640px}
+.hero-photo{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(243,201,107,.45);transform:rotate(1.6deg)}
+.hero-photo img{width:100%;height:520px;object-fit:cover;display:block}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(7,22,51,.86);color:var(--cream);padding:10px 16px;border-radius:14px;font-size:.86rem;backdrop-filter:blur(8px)}
+.hero-photo figcaption b{color:var(--gold2)}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(243,201,107,.55);color:#f6ead0;border-radius:999px;padding:7px 15px;font-size:.85rem;font-weight:600;background:rgba(255,250,240,.06)}
+.pill:before{content:"◆";color:var(--gold2);font-size:.6rem}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy)!important;padding:16px 30px;border-radius:999px;font-weight:800;text-decoration:none;margin:10px 12px 10px 0;box-shadow:0 16px 36px -12px rgba(201,151,47,.85);transition:transform .25s,box-shadow .25s;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-3px);box-shadow:0 24px 44px -12px rgba(201,151,47,.95)}
+.btn.alt{background:transparent;color:var(--gold2)!important;border:2px solid rgba(243,201,107,.75);box-shadow:none}
+.btn.dark-btn{background:linear-gradient(135deg,var(--burg2),var(--burg));color:var(--cream)!important}
+/* discipline marquee */
+.marquee{background:var(--navy);color:#d9cfb2;overflow:hidden;padding:15px 0;border-block:1px solid rgba(243,201,107,.35)}
+.marquee .track{display:flex;gap:0;width:max-content;animation:scroll 46s linear infinite}
+.marquee span{padding:0 26px;white-space:nowrap;font-weight:700;letter-spacing:.06em;font-size:.92rem;text-transform:uppercase}
+.marquee b{color:var(--gold2)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+main{max-width:1280px;margin:auto;padding:10px 4vw 30px}
+section{padding:76px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+figure{margin:0}figure img{width:100%;height:430px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow)}
+figcaption{font-size:.85rem;color:var(--mut);padding:10px 4px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.gallery figure{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 14px 40px -22px rgba(7,22,51,.35)}
+.gallery figure img{height:290px;border-radius:0;box-shadow:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.gallery figure:hover img{transform:scale(1.045)}
+.gallery figcaption{padding:18px 20px 20px;font-size:.94rem;line-height:1.55}
+.gallery figcaption b{display:block;color:var(--navy);font-size:1.05rem;margin-bottom:4px}
+.gallery .wide{grid-column:span 2}.gallery .wide img{height:290px}
+@media(max-width:980px){.gallery{grid-template-columns:1fr 1fr}.gallery .wide{grid-column:span 2}}
+@media(max-width:620px){.gallery{grid-template-columns:1fr}.gallery .wide{grid-column:span 1}.gallery figure img{height:250px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:22px;margin-top:34px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:0 10px 34px -16px rgba(7,22,51,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--gold),var(--burg2))}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.card .num{font-family:Georgia,serif;font-size:2rem;color:var(--gold);line-height:1}
+.card h3{font-size:1.28rem;margin:.5em 0 .4em}.card p{color:#46516a;margin:.3em 0}
+.card a{font-weight:800;text-decoration:none}.card a:hover{text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:36px}
+.stat{background:linear-gradient(150deg,var(--navy2),var(--burg));color:var(--cream);border-radius:var(--r);padding:32px 24px;text-align:center;box-shadow:var(--shadow)}
+.stat b{font-family:Georgia,serif;font-size:2.7rem;color:var(--gold2);display:block;line-height:1.05}
+.dark{background:radial-gradient(700px 420px at 100% 0,rgba(201,151,47,.35),transparent 60%),linear-gradient(130deg,var(--navy),var(--burg));color:var(--cream);border-radius:32px;padding:64px 5vw;margin:30px 0;box-shadow:var(--shadow)}
+.dark h2{color:var(--cream)}.dark p{color:#e7dfca}.dark a{color:var(--gold2)}
+/* grade tabs */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 0}
+.tabs button{border:2px solid var(--line);background:#fff;color:var(--navy);padding:13px 24px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.98rem;transition:.25s}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.tabpanel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px;margin-top:20px;box-shadow:0 14px 40px -20px rgba(7,22,51,.25)}
+.tabpanel[hidden]{display:none}
+/* loop steps */
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:36px;counter-reset:step}
+.step{background:var(--cream);border:1px dashed var(--gold);border-radius:var(--r);padding:28px}
+.step b{display:block;font-family:Georgia,serif;font-size:1.25rem;color:var(--burg2);margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:18px 4px}summary{font-weight:800;cursor:pointer;color:var(--navy);font-size:1.05rem}
+details p{color:#46516a}
+/* form — Airbnb trust + Stripe clarity */
+.form-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px;box-shadow:var(--shadow)}
+label{font-weight:700;color:var(--navy);display:block;margin-top:16px}
+input,textarea,select{width:100%;padding:15px 17px;margin-top:7px;border:1.5px solid #d8cba6;border-radius:14px;font:inherit;background:var(--paper);transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,151,47,.18);outline:none}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.game{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:0 10px 30px -16px rgba(7,22,51,.2)}
+.game button{background:var(--cream);border:2px solid var(--gold);color:var(--navy);padding:11px 20px;border-radius:999px;font-weight:800;cursor:pointer;margin:5px 6px 5px 0;transition:.2s}
+.game button:hover{background:var(--gold2)}
+/* reveal motion */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+footer{background:linear-gradient(130deg,#050f27,var(--burg));color:#e7dfca;padding:70px 4vw 110px;margin-top:40px}
+footer a{color:var(--gold2);text-decoration:none}footer a:hover{text-decoration:underline}
+footer h3{color:var(--gold2);letter-spacing:.08em}
+.cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;max-width:1280px;margin:auto}
+footer .fine{max-width:1280px;margin:44px auto 0;border-top:1px solid rgba(243,201,107,.3);padding-top:22px;font-size:.86rem;color:#cbbfa3}
+.sticky-cta{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:49;display:none;gap:10px}
+.sticky-cta a{flex:1;text-align:center;padding:16px;border-radius:16px;font-weight:800;text-decoration:none;box-shadow:var(--shadow)}
+.sticky-cta .a{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy)}
+.sticky-cta .b{background:var(--navy);color:var(--gold2);border:1px solid var(--gold)}
+@media(max-width:980px){.hero h1{font-size:3.6rem}h2{font-size:2.5rem}.hero .wrap,.split{grid-template-columns:1fr}.hero-photo img{height:360px}.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.hero h1{font-size:2.75rem}h2{font-size:2.05rem}.lead{font-size:1.08rem}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(7,22,51,.98);padding:16px 5vw 24px}nav.open{display:flex}nav a{padding:14px}.burger{display:block}.sticky-cta{display:flex}section{padding:52px 0}.f2{grid-template-columns:1fr}.form-card{padding:28px 22px}.hero{padding-top:132px}}
+
+.crumbs{max-width:1280px;margin:auto;padding:26px 0 0;font-size:.9rem;color:var(--mut)}.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}.crumbs li+li:before{content:'›';margin-right:8px;color:var(--gold)}.crumbs a{color:var(--burg2);font-weight:700;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs [aria-current]{color:var(--navy);font-weight:700}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.spec{background:var(--cream);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:18px;padding:24px}
+.spec h3{margin:.1em 0 .4em;font-size:1.12rem}.spec p{color:#46516a;margin:0}
+.table-wrap{overflow-x:auto;margin-top:30px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 14px 40px -24px rgba(7,22,51,.3)}
+table{width:100%;border-collapse:collapse;min-width:560px}th{background:var(--navy);color:var(--gold2);text-align:left;padding:16px 20px;letter-spacing:.04em}
+td{padding:16px 20px;border-top:1px solid var(--line);color:#39445c;vertical-align:top}td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
+.evidence{background:linear-gradient(130deg,var(--cream),#fff);border-left:6px solid var(--burg2);border-radius:16px;padding:26px 30px;margin-top:30px;font-size:1.08rem;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+"""
+open(ROOT+'/assets/style.css','w').write(CSS)
+JS=r"""
+document.addEventListener('DOMContentLoaded',function(){
+ var h=document.querySelector('header');
+ addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>40)},{passive:true});
+ var bg=document.querySelector('.burger'),nv=document.querySelector('nav');
+ if(bg)bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+ document.querySelectorAll('.tabs').forEach(function(t){
+   var btns=t.querySelectorAll('button');
+   btns.forEach(function(btn){btn.addEventListener('click',function(){
+     btns.forEach(function(x){x.setAttribute('aria-selected','false')});btn.setAttribute('aria-selected','true');
+     var wrap=t.parentElement;wrap.querySelectorAll('.tabpanel').forEach(function(p){p.hidden=p.id!==btn.getAttribute('aria-controls')});
+   })});
+ });
+ document.querySelectorAll('[data-answer]').forEach(function(b){b.addEventListener('click',function(){var ok={'32':1,'10':1,'1 north, 1 east':1,'Banana':1};b.parentElement.querySelector('.msg').textContent=ok[b.getAttribute('data-answer')]?'✓ Correct — builder thinking!':'Try again — debug it like an engineer.';});});
+ var lf=document.getElementById('lead-form');
+ if(lf)lf.addEventListener('submit',function(e){e.preventDefault();if(!lf.checkValidity()){lf.reportValidity();return;}
+  var f=lf.elements,b=['Name: '+f.name.value.trim(),'School: '+f.school.value.trim(),'City: '+f.city.value.trim(),'Email: '+f.email.value.trim(),'Phone: '+f.phone.value.trim(),'Grades: '+f.grades.value,'Message: '+f.message.value.trim()].join('\n');
+  window.location.href='mailto:kriyaavid@gmail.com?subject='+encodeURIComponent('KRIYAAVID Lead Enquiry - '+f.school.value.trim())+'&body='+encodeURIComponent(b);});
+});
+"""
+open(ROOT+'/assets/app.js','w').write(JS)
+
+NAV=[('Catalog','catalog/'),('Proposal & Quote','composite-lab/'),('AI & CT','ai-ct-lab/'),('Teachers','teacher-training/'),('Guides','seo/'),('Contact','contact/')]
+MARQUEE=['Robotics','Artificial Intelligence','IoT','Cybersecurity','Electronics','3D Fabrication','Coding','Design Thinking','Std 3–12','Build The Future']
+def esc(s): return html.escape(s,quote=True)
+def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composite-lab.jpg',hero_cap='Students build. Not just study.',keywords=None,faq=None,service=True):
+    keywords=keywords or ['KRIYAAVID','composite skill lab','STEM lab for schools','robotics lab','ATL tinkering lab','STEM toolkits','trained teachers','Std 3-12']
+    depth=(slug.strip('/').count('/')+1) if slug else 0; rel=('../'*depth) if depth else './'
+    full_title=title if 'KRIYAAVID' in title else title+' | KRIYAAVID'
+    # Visible breadcrumb mirrors BreadcrumbList schema exactly (hub -> guide/money page).
+    _GUIDE_SLUGS={'composite-skill-lab','stem-lab-for-schools','robotics-lab-for-schools','atl-tinkering-lab','robot-kit-for-schools','stem-kits-for-schools','ai-lab-for-schools','iot-lab-for-schools','coding-curriculum-for-schools','kaushal-bodh','innovation-lab-for-schools','3d-printing-lab-for-schools','cybersecurity-for-students','stem-teacher-training','electronics-lab-for-schools','drone-lab-for-schools','take-home-stem-kits','skill-lab-setup-for-schools','stem-education-india','free-skill-lab-demo','cbse-composite-skill-lab-requirements'}
+    _CRUMB_LABEL={'catalog/':'Project Catalog','composite-lab/':'Proposal & Compliance','ai-ct-lab/':'AI & CT Lab','teacher-training/':'Teacher Training','incubation/':'Incubation','makerspace-manager/':'Makerspace Manager','csr-partners/':'CSR & Partners','about/':'About','free-demo/':'Free Demo','contact/':'Contact','faq/':'FAQ','seo/':'Guides','composite-skill-lab-karnataka/':'Karnataka','atl-tinkering-lab-india/':'ATL in India','locations/':'Locations','locations/bengaluru/':'Bengaluru'}
+    _label=_CRUMB_LABEL.get(slug,title)
+    crumbs=[{"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"}]
+    _parent=None
+    if slug.rstrip('/') in _GUIDE_SLUGS: _parent=('Guides','seo/')
+    elif slug in ('locations/bengaluru/','composite-skill-lab-karnataka/','atl-tinkering-lab-india/'): _parent=('Locations','locations/')
+    if _parent: crumbs.append({"@type":"ListItem","position":2,"name":_parent[0],"item":BASE+"/"+_parent[1]})
+    if slug: crumbs.append({"@type":"ListItem","position":len(crumbs)+1,"name":_label,"item":f"{BASE}/{slug}"})
+    crumb_html=''
+    if slug:
+        _items=[f'<li><a href="{rel}">Home</a></li>']
+        if _parent: _items.append(f'<li><a href="{rel}{_parent[1]}">{_parent[0]}</a></li>')
+        _items.append(f'<li aria-current="page">{esc(_label)}</li>')
+        crumb_html='<nav class="crumbs" aria-label="Breadcrumb"><ol>'+''.join(_items)+'</ol></nav>'
+    nav=''.join(f'<a href="{rel}{u}">{n}</a>' for n,u in NAV)+f'<a class="cta" href="{rel}free-demo/">Free Demo</a>'
+    graph=[{"@type":"Organization","@id":BASE+"/#organization","name":"KRIYAAVID","alternateName":"Kriyaavid","slogan":"BUILD THE FUTURE","email":"kriyaavid@gmail.com","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/assets/kriyaavid-crest.png"},"description":"KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D) builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India.","disambiguatingDescription":"KRIYAAVID, spelled K-R-I-Y-A-A-V-I-D, BUILD THE FUTURE, is a composite skill lab, STEM toolkit, curriculum and trained-teacher provider for Std 3-12 schools in India, serving Karnataka and South India and schools across India on enquiry.","knowsAbout":["Composite skill labs","CBSE composite skill lab","Atal Tinkering Lab support","STEM labs for schools","Robotics labs","Robot kits","AI labs for schools","IoT labs","Coding and computational thinking","Kaushal Bodh","Cybersecurity education","STEM teacher training"],"contactPoint":{"@type":"ContactPoint","email":"kriyaavid@gmail.com","contactType":"sales","areaServed":"IN","availableLanguage":["en","hi","kn"]},"sameAs":["https://www.instagram.com/kriyaavid/","https://www.facebook.com/kriyaavid","https://www.youtube.com/@KRIYAAVID","https://www.threads.com/@kriyaavid","https://x.com/kriyaavid","https://www.pinterest.com/kriyaavid/"],"openingHours":"Mo-Su 00:00-23:30","areaServed":[{"@type":"State","name":"Karnataka"},{"@type":"Country","name":"India"}]},
+           {"@type":"WebSite","@id":BASE+"/#website","name":"KRIYAAVID","alternateName":"Kriyaavid","url":BASE+"/","inLanguage":"en-IN","publisher":{"@id":BASE+"/#organization"}},
+           {"@type":"WebPage","@id":f"{BASE}/{slug}#webpage","name":full_title,"dateModified":SITE_UPDATED,"description":desc,"keywords":", ".join(keywords or []),"url":f"{BASE}/{slug}","inLanguage":"en-IN","isPartOf":{"@id":BASE+"/#website"},"about":{"@id":BASE+"/#organization"}},
+           {"@type":"BreadcrumbList","@id":f"{BASE}/{slug}#breadcrumb","itemListElement":crumbs}]
+    if service: graph.insert(3,{"@type":"Service","@id":f"{BASE}/{slug}#service","url":f"{BASE}/{slug}","name":title,"serviceType":title,"keywords":", ".join(keywords or []),"provider":{"@id":BASE+"/#organization"},"areaServed":[{"@type":"State","name":"Karnataka"},{"@type":"Country","name":"India"}],"audience":{"@type":"EducationalAudience","educationalRole":"principal"}})
+    if faq: graph.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]})
+    schema={"@context":"https://schema.org","@graph":graph}
+    mq=''.join(f'<span>{m} <b>✦</b></span>' for m in MARQUEE)
+    hero=''
+    if hero_h:
+        hero=f"""<div class="hero"><div class="wrap"><div>
+<div class="kicker">KRIYAAVID · BUILD THE FUTURE · Std 3–12</div>
+<h1>{hero_h}</h1><p>{hero_p}</p>
+<a class="btn" href="{rel}free-demo/">Book a free 20-min demo →</a><a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>
+<div class="badge-row"><span class="pill">Composite Skill Labs</span><span class="pill">STEM Toolkits</span><span class="pill">Trained Teachers</span><span class="pill">CBSE · ICSE · State Board</span></div>
+</div><figure class="hero-photo"><img data-img="{hero_img}" src="{rel}assets/{hero_img}" alt="{esc(hero_cap)} — KRIYAAVID composite skill lab, Std 3–12"{img_attrs(hero_img)} fetchpriority="high">
+<figcaption><b>{esc(hero_cap)}</b></figcaption></figure></div></div>
+<div class="marquee" aria-hidden="true"><div class="track">{mq}{mq}</div></div>"""
+    kw_meta=f'<meta name="keywords" content="{esc(", ".join(keywords))}">' if keywords else ''
+    verify='<meta name="google-site-verification" content="73xBOlEW2d31prcPwJn0dgYMV2UYkFQA8pM4TerFn-Q">' if not slug else ''
+    doc=f"""<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{verify}
+<title>{esc(full_title)}</title><meta name="description" content="{esc(desc)}">{kw_meta}
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{BASE}/{slug}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KRIYAAVID"><meta property="og:locale" content="en_IN"><meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/{slug}"><meta property="og:image" content="{BASE}/assets/kriyaavid-cover.jpg"><meta property="og:image:width" content="1640"><meta property="og:image:height" content="924"><meta property="og:image:alt" content="KRIYAAVID — BUILD THE FUTURE, composite skill labs for Std 3-12">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full_title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/assets/kriyaavid-cover.jpg"><meta name="theme-color" content="#071633">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'">
+<link rel="icon" type="image/png" sizes="1080x1080" href="{rel}assets/kriyaavid-crest.png"><link rel="manifest" href="{rel}manifest.webmanifest">
+<link rel="alternate" type="text/plain" title="KRIYAAVID llms.txt" href="{BASE}/llms.txt">
+<link rel="stylesheet" href="{rel}assets/style.css">
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" data-img="kriyaavid-crest.png" src="{rel}assets/kriyaavid-crest.png" alt="KRIYAAVID crest logo" width="52" height="52"></a>
+<a class="brand" href="{rel}">KRIYAAVID<small>BUILD THE FUTURE</small></a>
+<button class="burger" aria-expanded="false" aria-label="Open menu">☰</button><nav aria-label="Main">{nav}</nav></header>
+{hero}<main id="main">{crumb_html}{body}</main>
+<footer><div class="cols">
+<div><h3>KRIYAAVID</h3><p>The Complete School Innovation Ecosystem for Std 3–12. Composite skill labs, STEM toolkits, curriculum and trained teachers — robotics, AI, IoT and cybersecurity for CBSE, ICSE and State Board schools in India.</p><p><b>BUILD THE FUTURE</b></p></div>
+<div><h3>Explore</h3><p><a href="{rel}catalog/">Project Catalog</a></p><p><a href="{rel}composite-lab/">Proposal &amp; Compliance</a></p><p><a href="{rel}ai-ct-lab/">AI &amp; CT Lab</a></p><p><a href="{rel}teacher-training/">Teacher Training</a></p><p><a href="{rel}incubation/">Incubation</a></p><p><a href="{rel}makerspace-manager/">Makerspace Manager</a></p><p><a href="{rel}csr-partners/">CSR &amp; Partners</a></p><p><a href="{rel}about/">About KRIYAAVID</a></p><p><a href="{rel}faq/">FAQ</a></p></div>
+<div><h3>Guides</h3><p><a href="{rel}composite-skill-lab/">Composite Skill Lab</a></p><p><a href="{rel}cbse-composite-skill-lab-requirements/">CBSE Lab Requirements</a></p><p><a href="{rel}composite-skill-lab-karnataka/">Composite Lab in Karnataka</a></p><p><a href="{rel}locations/bengaluru/">Bengaluru Schools</a></p><p><a href="{rel}atl-tinkering-lab/">ATL Tinkering Lab</a></p><p><a href="{rel}atl-tinkering-lab-india/">ATL Support in India</a></p><p><a href="{rel}locations/">Karnataka &amp; South India</a></p><p><a href="{rel}skill-lab-setup-for-schools/">Skill Lab Setup &amp; Quote</a></p><p><a href="{rel}robotics-lab-for-schools/">Robotics Lab</a></p><p><a href="{rel}ai-lab-for-schools/">AI Lab &amp; Coding</a></p><p><a href="{rel}robot-kit-for-schools/">Robot Kits</a></p><p><a href="{rel}seo/">All guides</a></p></div>
+<div><h3>Contact</h3><p><a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p><p><a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid</a></p><p><a href="https://www.facebook.com/kriyaavid" rel="noopener noreferrer">Facebook @kriyaavid</a></p><p><a href="https://www.youtube.com/@KRIYAAVID" rel="noopener noreferrer">YouTube @KRIYAAVID</a></p><p><a href="https://www.threads.com/@kriyaavid" rel="noopener noreferrer">Threads @kriyaavid</a></p><p><a href="https://x.com/kriyaavid" rel="noopener noreferrer">X @kriyaavid</a></p><p><a href="https://www.pinterest.com/kriyaavid/" rel="noopener noreferrer">Pinterest @kriyaavid</a></p><p>Open daily 12:00 AM–11:30 PM</p><p>Contact for price — school-specific quotes.</p></div></div>
+<div class="fine">Photography is illustrative of KRIYAAVID lab programmes. Board requirements: confirm the current circular for your board. © KRIYAAVID — BUILD THE FUTURE.</div></footer>
+<div class="sticky-cta"><a class="a" href="{rel}free-demo/">Free Demo</a><a class="b" href="mailto:kriyaavid@gmail.com">Email Us</a></div>
+<script src="{rel}assets/images.js" defer></script><script src="{rel}assets/app.js" defer></script>
+</body></html>"""
+    path=os.path.join(ROOT,slug,'index.html') if slug else ROOT+'/index.html'
+    os.makedirs(os.path.dirname(path),exist_ok=True); open(path,'w').write(doc)
+    return slug
+
+def cards(items,rel='./'):
+    return '<div class="grid">'+''.join(f'<article class="card reveal"><div class="num">{i+1:02d}</div><h3>{t}</h3><p>{d}</p>{l}</article>' for i,(t,d,l) in enumerate(items))+'</div>'
+def fig(rel,img,cap):
+    return f'<figure class="reveal"><img data-img="{img}" src="{rel}assets/{img}" alt="{esc(cap)}"{img_attrs(img)} loading="lazy" decoding="async"><figcaption>{esc(cap)}</figcaption></figure>'
+def gallery(rel,items):
+    return '<div class="gallery">'+''.join(f'<figure class="reveal{" wide" if w else ""}"><img data-img="{img}" src="{rel}assets/{img}" alt="{esc(t)} — {esc(d)}"{img_attrs(img)} loading="lazy" decoding="async"><figcaption><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for img,t,d,w in items)+'</div>'
+def cta_dark(rel='./',h='Your lab should never stay locked.'):
+    return f"""<section class="dark reveal"><div class="kicker">Free 20-minute demo</div><h2>{h}</h2>
+<p class="lead" style="color:#e7dfca">See the composite skill lab, Std 3–12 curriculum map and trained-teacher model working as one loop. Email <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> or comment <b>LAB</b> on Instagram <a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">@kriyaavid</a>.</p>
+<a class="btn" href="{rel}free-demo/">Book my free demo →</a><a class="btn alt" href="mailto:kriyaavid@gmail.com?subject=Free%20Skill%20Lab%20Demo%20—%20KRIYAAVID">Email kriyaavid@gmail.com</a></section>"""
+FAQ_STD=[('What is KRIYAAVID?','KRIYAAVID builds composite skill labs for schools in India — the lab, STEM toolkits, Std 3–12 curriculum and trained teachers working as one system for robotics, AI, IoT and cybersecurity.'),
+('Which classes does KRIYAAVID cover?','Std 3–12: Explore in Std 3–5, Build in Std 6–8, Create in Std 9–10, Innovate in Std 11–12.'),
+('Which boards is it designed for?','CBSE, ICSE and State Board schools, including Kaushal Bodh and Computational Thinking & AI themes. Confirm your board’s current circular.'),
+('Do teachers need prior robotics experience?','No. KRIYAAVID trained teachers co-teach in your timetable with L1–L3 certification, so your staff carry zero extra burden.'),
+('How much does it cost?','Pricing depends on school size, grades and scope. Contact kriyaavid@gmail.com for a school-specific quote and free demo.'),
+('How does a principal book a demo?','Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid. Open daily 12:00 AM–11:30 PM.')]
+def faq_html(faq=FAQ_STD):
+    return '<section class="reveal"><div class="kicker">Questions, answered straight</div><h2>Principals ask. We answer.</h2>'+''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)+'</section>'
+
+# Page-specific FAQs (2026-12-18): FAQ_STD stays on home only; each main page answers its own intent.
+PAGE_FAQS={
+'catalog/':[('What is in the 13-project catalog?','Thirteen term-wise STEM builds from foundation to capstone — smart alarm, LED clock, solar street light, line follower, drip-irrigation monitor, energy meter, robotic arm, voice assistant and delivery robot — each with BOM, wiring, code and safety sheet.'),
+('Are kits reusable across batches?','Yes. Toolkits are organised for repeated timetabled use with labelled trays, storage, charging and termly audits, so the same kit serves batch after batch.'),
+('Which grades is each project mapped to?','Projects are levelled across Std 3–12: Explore (Std 3–5), Build (Std 6–8), Create (Std 9–10) and Innovate (Std 11–12), matched to age and lesson.'),
+('How is catalog pricing shared?','Contact for price: email kriyaavid@gmail.com with grades and student strength for a school-specific quote. No one-size published price.'),('Can projects go home with students?','Yes — take-home sequences let families see the working device, while the school set stays organised for the next batch. See the take-home STEM kits guide for how that runs.')],
+'ai-ct-lab/':[('What do students play in the AI & CT Lab?','Playable computational-thinking games — patterns, binary, robot steps and logic — that teach sequencing, decomposition and data thinking before students build real devices.'),
+('Does it need install or accounts?','No install and no account for the browser games. In school, the same concepts continue with toolkits, robotics and trained teachers in regular periods.'),
+('How does it progress Std 3–12?','Block coding and logic games in junior bands, Python and data projects in middle school, then applied AI, vision and capstone products for seniors.'),
+('How does it link to Kaushal Bodh / CT & AI?','Games and lesson packs map to Kaushal Bodh and Computational Thinking & AI themes inside the timetable. Confirm your board’s current circular.'),('Can parents try the games at home?','Yes — the browser games need no install or account, so families can see the thinking skills students then apply to real devices in school periods.')],
+'teacher-training/':[('What are L1–L3?','L1 makes a teacher confident to run guided builds. L2 adds coding, sensors and project mentoring. L3 prepares faculty to lead showcases, competitions and the lab timetable independently.'),
+('Who can join the academy?','Science, maths, computer and skill-subject teachers from Std 3–12 schools — no prior robotics experience needed.'),
+('Is training hands-on in a real lab?','Yes. Small cohorts build with the exact kits students will use, practise debugging, and co-teach real periods with KRIYAAVID teachers.'),
+('What happens after certification?','Your teachers lead periods with lesson packs and termly reviews, so the lab keeps running without depending on one person.'),('How is training scheduled around school hours?','In small cohorts planned around your timetable, with co-teaching in real Std 3–12 periods — training never asks a school to stop classes to learn how to run them.'),('Can our existing teachers join without a robotics background?','Yes. L1 starts with lab safety, circuits and block coding; science, maths, computer and skill-subject teachers progress at bench level, hands-on.')],
+'incubation/':[('What does the incubation pipeline include?','Idea, prototype, testing, showcase and community scale — students cost, brand and pitch a working device to principals, parents and panels.'),
+('Which students is it for?','Std 3–12, level by level: guided builds for juniors, problem-first products for middle school, capstone ventures for seniors.'),
+('What do students showcase?','Working devices with evidence — test data, failure logs and iteration — not project files.'),
+('How does a school start?','Book a free 20-minute demo by emailing kriyaavid@gmail.com; we map grades, space and timetable first.')],
+'makerspace-manager/':[('What is My Lab?','The makerspace workspace where benches and machines are booked, builds are tracked step by step, and student portfolios grow term by term.'),
+('How are benches booked and safety-gated?','Benches, printers and machines are reserved by period, and certifications gate machine use — safety before speed, always.'),
+('What evidence do principals and parents see?','Photos, code, test data and showcase records for every build — progress you can show at PTM.'),
+('Does it work with an existing lab?','Yes. My Lab sits inside your existing or new composite lab and tracks the same benches students build on.')],
+'csr-partners/':[('How can CSR fund a school lab?','Adopt-a-lab, kit grants, expo sponsorship, mentor hours or cluster adoption — structured so cost never falls on government-school students.'),
+('What can partners fund?','The full closed loop: lab setup, STEM toolkits, Std 3–12 curriculum, trained teachers and showcases.'),
+('How is impact reported?','Termly reporting on devices shipped, lab hours booked, teacher certification and student showcases.'),
+('Which schools are prioritised?','Government and underserved schools, Karnataka and South India first, across India on enquiry.')],
+'about/':[('What is KRIYAAVID?','KRIYAAVID builds composite skill labs for schools in India — the lab, STEM toolkits, Std 3–12 curriculum and trained teachers working as one system for robotics, AI, IoT and cybersecurity.'),
+('Where does KRIYAAVID work?','Karnataka and South India first, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru and Chitradurga, and schools across India on enquiry. Demos start online.'),
+('What does BUILD THE FUTURE mean?','Students move from technology consumers to creators: design it, build it, code it, test it, pitch it.'),
+('How do schools start?','Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid for a free 20-minute demo. Open daily 12:00 AM–11:30 PM.')],
+'seo/':[('Which guide should a principal read first?','Start with the composite skill lab guide, then the CBSE requirements guide for space, equipment and timeline — together they cover the decision.'),
+('Where are Karnataka and Bengaluru pages?','The Karnataka page covers districts including Davanagere, Shivamogga, Chikkamagaluru and Chitradurga; the Bengaluru page covers city zones. Both link from the locations hub.'),
+('What does a composite skill lab cost?','School-specific BOQ after a free demo — student strength, grades, room readiness, zones and teacher model decide it. Contact kriyaavid@gmail.com for price.'),
+('How do I book the free demo?','Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid. Twenty minutes, online, no obligation.')],
+}
+FREE_DEMO_FAQ=[('How long is the demo?','20 minutes, online, with your principal team.'),
+('What will we see?','The composite lab, the Std 3–12 curriculum map and the trained-teacher model, working as one loop.'),
+('What does it cost?','The demo is free. Lab pricing is school-specific and shared as an itemised BOQ afterwards — contact kriyaavid@gmail.com for price.')]
+FAQ_HUB=[('What is a composite skill lab?','One timetable-ready space where Std 3–12 students build across robotics, electronics, AI, IoT, 3D printing and digital safety, with toolkits, curriculum and trained teachers as one system.'),
+('How much space does it need?','Plan around 600 sq ft, or 2×400 sq ft where the board framework allows. Confirm your board’s current circular; we map the layout to the room you have.'),
+('What is the CBSE timeline?','Schools are planning toward 22 August 2027 in current CBSE skill-education guidance. Confirm the latest circular for your school.'),
+('How much does it cost?','School-specific BOQ after a free demo; contact kriyaavid@gmail.com for price. No one-size published price.'),
+('Who teaches in the lab?','Trained KRIYAAVID co-teachers plus L1–L3 certification for your existing faculty, so the lab never stays locked.'),
+('Which boards and classes?','Std 3–12, CBSE / ICSE / State Board, including Kaushal Bodh and CT & AI themes.'),
+('Do you serve our city?','Karnataka service areas including Bengaluru, Mysuru, Hubballi, Mangaluru, Belagavi, Davanagere, Ballari, Kalaburagi, Shivamogga, Tumakuru, Chikkamagaluru and Chitradurga; across South India / India on enquiry. Demos start online; no branch-office claim.'),
+('How do we start?','Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid for a free 20-minute demo.')]
+
+# ================= HOME =================
+home=f"""
+<section><div class="split"><div class="reveal"><div class="kicker">01 · The problem</div>
+<h2>A lab that stays locked teaches nothing.</h2>
+<p class="lead">Boxes stay locked. Periods get cancelled. The budget sleeps in a corner. A lab without a trained teacher is just expensive furniture — and students remain technology consumers, not creators.</p>
+<p>KRIYAAVID fixes the whole system at once: <b>composite skill lab + STEM toolkits + Std 3–12 curriculum + trained teachers</b>, running inside your normal timetable for CBSE, ICSE and State Board schools.</p>
+<a class="btn dark-btn" href="composite-skill-lab/">See the lab blueprint →</a></div>
+{fig('./','06-teacher-students-robotics-table.jpg','Teacher and students building robotics together')}</div></section>
+
+<section><div class="kicker reveal">02 · One closed loop</div><h2 class="reveal">Lab. Kits. Curriculum. Teachers.<br>Working as one.</h2>
+<div class="loop">
+<div class="step reveal"><b>Design it</b>Students sketch, measure and plan a real device for a named user.</div>
+<div class="step reveal"><b>Build it</b>Robot kits, circuits, sensors and 3D fabrication — hands on, every period.</div>
+<div class="step reveal"><b>Code it</b>Block coding to Python, AI, IoT and cybersecurity, level by level.</div>
+<div class="step reveal"><b>Test it</b>Fail, debug, rebuild. Evidence documented like young engineers.</div>
+<div class="step reveal"><b>Pitch it</b>Cost it, brand it, showcase it to principals and parents.</div></div>
+<div class="stats">
+<div class="stat reveal"><b>Std 3–12</b>four grade bands, one pathway</div>
+<div class="stat reveal"><b>13</b>project builds in the catalog</div>
+<div class="stat reveal"><b>600 sq ft</b>composite lab planning standard*</div>
+<div class="stat reveal"><b>Zero</b>extra burden on your teachers</div></div>
+<p><small>*Or 2×400 sq ft where the board framework allows. Confirm your board’s current circular.</small></p></section>
+
+<section><div class="kicker reveal">03 · What's inside</div><h2 class="reveal">Six parts. One place.</h2>
+<p class="lead reveal">Everything KRIYAAVID does, in the order a school will meet it.</p>
+{cards([
+('Project toolkits','Complete STEM builds — smart irrigation, energy meter, voice assistant, robotic arm. Parts, wiring and code in every kit.','<a href="catalog/">Browse the catalog →</a>'),
+('CT & AI, hands-on','Computational thinking and AI taught by building: devices that see, sense and report back, plus browser-playable games.','<a href="ai-ct-lab/">Enter the AI & CT Lab →</a>'),
+('Composite Skill Lab','The full lab, engineered: benches, zones, safety and storage, sized to the board framework, inspection-ready from day one.','<a href="composite-skill-lab/">Lab blueprint →</a>'),
+('Teacher training','L1–L3 certification with co-teaching, so a school never opens a lab with an untrained teacher.','<a href="teacher-training/">Teacher academy →</a>'),
+('My Lab workspace','Every build tracked step by step — evidence, portfolio and progress for students and faculty.','<a href="makerspace-manager/">Makerspace manager →</a>'),
+('Incubation pipeline','Idea → prototype → testing → showcase. Working devices shown to principals, parents and panels.','<a href="incubation/">Incubation →</a>')])}</section>
+
+<section><div class="kicker reveal">04 · Grade bands</div><h2 class="reveal">From first circuit to founder.</h2>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" aria-controls="g1">Std 3–5 · Explorer</button>
+<button role="tab" aria-selected="false" aria-controls="g2">Std 6–8 · Builder</button>
+<button role="tab" aria-selected="false" aria-controls="g3">Std 9–10 · Innovator</button>
+<button role="tab" aria-selected="false" aria-controls="g4">Std 11–12 · Founder</button></div>
+<div class="tabpanel" id="g1"><h3>Explorer — wonder, wired</h3><p>Circuits, simple machines, block coding and first robot builds. Homework that moves, confidence parents can see.</p></div>
+<div class="tabpanel" id="g2" hidden><h3>Builder — robotics & sensors</h3><p>Robot cars, IoT models, Kaushal Bodh projects, CT & AI foundations and Python basics.</p></div>
+<div class="tabpanel" id="g3" hidden><h3>Innovator — products, not files</h3><p>AI, automation, 3D fabrication, data and product design — costed, branded and pitched.</p></div>
+<div class="tabpanel" id="g4" hidden><h3>Founder — capstone & careers</h3><p>Edge AI, cybersecurity, capstone products, incubation and future-career pathways in STEM.</p></div></section>
+
+<section><div class="kicker reveal">Inside the lab</div><h2 class="reveal">Real benches. Real builds.<br>Real skills.</h2>
+<p class="lead reveal">What a skill period actually looks like — measuring, wiring, coding, printing and growing, with a trained teacher in the room.</p>
+{gallery('./',[
+('18-student-microscope-lab.jpg','Observe & measure','Microscopy and glassware teach careful observation — the first step of every engineering project.',0),
+('21-student-soldering-circuit.jpg','Wire & solder safely','Electronics benches with magnifiers, safety routines and adult supervision for precision work.',0),
+('22-breadboard-wires-closeup.jpg','Prototype circuits fast','Breadboards let students test an idea in minutes, debug it, and only then make it permanent.',0),
+('23-girls-coding-laptop.jpg','Code together','Pair programming and team debugging — coding as a social, creative subject for every student.',1),
+('25-3d-printing-precision.jpg','Print real parts','FabBay 3D printing turns a CAD sketch into a part students can hold, test and improve.',0),
+('26-hydroponics-greenhouse-india.jpg','Grow with data','IoT greenhouse projects link sensors, water and plant growth to real Indian farming problems.',0),
+('29-students-presenting-science.jpg','Present & defend','Every build ends with students explaining their evidence — confidence parents see at PTM.',0),
+('19-solar-panels-closeup.jpg','Energy, hands-on','Solar and energy-meter builds connect physics to the electricity bill at home.',0)])}</section>
+
+<section><div class="split">{fig('./','12-3d-printer-workshop.jpg','3D printing and digital fabrication in the FabBay')}
+<div class="reveal"><div class="kicker">05 · Walk the lab</div><h2>Seven stops. One sight-line.</h2>
+<p class="lead">Entry gallery of documented builds, composite benches, FabBay rapid prototyping, electronics and soldering, faculty studio, the first-power moment, and the incubation pod.</p>
+<p><b>Zone A</b> Physics & measurement · <b>Zone B</b> Electronics & prototyping · <b>Zone C</b> Precision machines, adult-supervised · <b>Safety</b> PPE, extraction, e-stops across every zone.</p>
+<a class="btn dark-btn" href="composite-skill-lab/">Composite skill lab guide →</a></div></div></section>
+
+<section><div class="kicker reveal">06 · For government schools & CSR</div><h2 class="reveal">A funded seat for every govt school.</h2>
+{cards([('What the school gets','Lab access, teacher training, take-home builds, student workspaces and a showcase stage — cost never falls on the student.',''),
+('Who carries the cost','CSR partners: adopt-a-lab, kit grants, expo sponsorship, mentor hours, cluster adoption, termly reporting.','<a href="csr-partners/">CSR & Partners →</a>'),
+('How a school applies','One email with your school profile — affiliation, grades, available space. We return the structure mapped to your board.','<a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com →</a>')])}</section>
+
+<section class="dark reveal"><div class="kicker">07 · Watch</div><h2>Locked labs. Homework that moves.<br>Consumers → builders.</h2>
+<p class="lead" style="color:#e7dfca">Watch KRIYAAVID reels, send one to your principal, and comment <b>LAB</b> for a free demo.</p>
+<a class="btn" href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid</a><a class="btn alt" href="https://www.facebook.com/kriyaavid" rel="noopener noreferrer">Facebook @kriyaavid</a></section>
+
+<section><div class="kicker reveal">08 · Guides for school leaders</div><h2 class="reveal">Start with the question<br>your school is asking.</h2>
+<p class="lead reveal">Practical guides written for principals and teachers — what to build, how it runs in the timetable, and what to check before you invest.</p>
+{cards([
+('Planning a composite skill lab','Space, zones, safety, equipment and the teacher model — the complete blueprint in one place.','<a href="composite-skill-lab/">Read the guide →</a>'),
+('Robotics & robot kits','How classroom robotics progresses from first builds in Std 3 to autonomous systems in Std 12.','<a href="robotics-lab-for-schools/">Read the guide →</a>'),
+('ATL & tinkering labs','Turn an existing tinkering space into a lab students use every week, not once a term.','<a href="atl-tinkering-lab/">Read the guide →</a>'),
+('AI, coding & IoT','Block coding to Python, applied AI and sensor projects mapped across every grade band.','<a href="ai-lab-for-schools/">Read the guide →</a>'),
+('Kaushal Bodh & CT–AI','How skill-education themes fit into regular periods without extra burden on your teachers.','<a href="kaushal-bodh/">Read the guide →</a>'),
+('Teacher training','L1–L3 certification and co-teaching, so no lab ever opens with an untrained teacher.','<a href="stem-teacher-training/">Read the guide →</a>')])}
+<p class="reveal" style="margin-top:26px"><a class="btn dark-btn" href="seo/">Browse all guides →</a></p></section>
+{faq_html()}
+{cta_dark('./')}
+"""
+page('','Composite Skill Labs & STEM Toolkits Std 3–12',
+'KRIYAAVID builds composite skill labs for Std 3–12 — lab, STEM toolkits, curriculum and trained teachers in one loop. Free 20-min demo: kriyaavid@gmail.com',
+home,'KRIYAAVID — Composite Skill Labs <em>for Schools</em>',
+'What if every student could build the future? The Complete School Innovation Ecosystem. Composite labs, STEM toolkits and trained teachers — students build, not just study. Learn by doing. Create by thinking. Innovate by building.',
+keywords=['KRIYAAVID','composite skill lab','STEM lab for schools','robot kit','ATL tinkering lab','robotics lab','AI lab for schools','STEM toolkits','trained teachers','Std 3-12'],faq=FAQ_STD)
+
+# ================= MAIN PAGES =================
+kits=[('Fridge Door-Open Smart Alarm','Foundation','1 wk'),('Programmable LED Dot-Matrix Clock','Foundation','2 wks'),('Solar Motion Street Light','Foundation','3 wks'),('Pomodoro Focus Desk Timer','Field','1 wk'),('Maze-Solving Line Follower','Field','2 wks'),('Smart Drip Irrigation Monitor','Field','3 wks'),('Weight-Sense Smart Pantry','Systems','3 wks'),('Classroom Air-Quality Sentinel','Systems','3 wks'),('Smart Household Energy Meter','Systems','4 wks'),('Borewell Water-Level GSM Monitor','Capstone','4 wks'),('Gesture-Controlled Robotic Arm','Capstone','5 wks'),('Voice Assistant for Elders','Capstone','5 wks'),('Delivery Robot','Showcase','3 wks')]
+body='<section><div class="kicker reveal">The catalog — 13 open builds</div><h2 class="reveal">Planned like a curriculum,<br>not picked like toys.</h2><p class="lead reveal">Each sequence is one term: builds in deliberate order, complexity rising, every device ending at a named real user. BOM, wiring and code in every kit. Contact <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> for price.</p>'+cards([(n,f'{band} · {dur} · Std 3–12 pathway. Complete build with guide, wiring diagram, code and safety sheet.',f'<span class="pill" style="color:var(--burg2);border-color:var(--gold)">{band}</span>') for n,band,dur in kits])+'</section>'+fig('../','04-student-robot-proud.jpg','Student proud of a finished robot project')+'<section><div class="kicker reveal">Builds in the real world</div><h2 class="reveal">From kit to working device.</h2>'+gallery('../',[
+('19-solar-panels-closeup.jpg','Solar Motion Street Light','Panels, batteries and light sensors — clean energy students can measure.',0),
+('17-drone-flight-blue-sky.jpg','Drone & robotics club builds','Flight, control and safety routines, progressed level by level.',0),
+('27-greenhouse-plant-check.jpg','Smart Drip Irrigation Monitor','Soil, water and plant health checked with live sensor data.',0),
+('28-solar-system-project-home.jpg','Take-home builds','Homework that moves: projects families see, ask about and celebrate.',0),
+('22-breadboard-wires-closeup.jpg','Every kit, wired by hand','Breadboard prototyping before permanent circuits — real electronics.',1),
+('25-3d-printing-precision.jpg','Printed enclosures','Custom parts and enclosures designed and printed in the FabBay.',0)])+'</section><section><div class="kicker reveal">Choosing kits</div><h2 class="reveal">How to choose kits<br>by grade band.</h2><p class="lead reveal">Std 3–5 explore with guided builds they can explain at home. Std 6–8 build and code working systems with sensors and motors. Std 9–12 create products they can cost, brand and pitch. Every project is matched to age, level and lesson — planned like curriculum, not picked like toys.</p><p class="reveal">Schools comparing formats usually read the <a href="../stem-kits-for-schools/">STEM toolkits guide</a> for the full grade-wise range, the <a href="../robot-kit-for-schools/">robot kits guide</a> for robotics depth, and <a href="../take-home-stem-kits/">take-home STEM kits</a> for what continues beyond the school period. Prices are shared school by school — contact <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> for price.</p></section>'+faq_html(PAGE_FAQS['catalog/'])+cta_dark('../')
+page('catalog/','Take-Home Project Catalog — 13 STEM Kits','13 KRIYAAVID STEM project kits for Std 3–12 with BOM, wiring and code. Robot kits, IoT, AI and electronics builds. Contact kriyaavid@gmail.com for price.',body,'13 kits. <em>Real devices</em> home.','Smart irrigation to robotic arms — students build working devices, not project files.','04-student-robot-proud.jpg','A product someone can hold',faq=PAGE_FAQS['catalog/'])
+
+PAGES={
+'composite-lab/':('Skill Lab Proposal & Compliance Support','Skill lab proposal, quotation and compliance support for schools — itemised BOQ, documentation and guidance. Email kriyaavid@gmail.com for a free demo first.','Skill Lab Proposal & Compliance, <em>Done Properly</em>','Quotation, proposal, tender documentation and compliance paperwork for school skill labs — itemised, board-aligned, and honest about what is included. Physics, electronics, code and prototyping in one sight-line.','01-robotics-students-project.jpg',[('Itemised quotation & BOQ','Every line priced against your grades, sections and room — contact for price, no one-size package.'),('Proposal & tender documentation','Scope, layout, equipment list, curriculum map and teacher model written for management and tender review.'),('Compliance guidance','Board-framework planning — 600 sq ft or 2×400 where allowed, safety and storage. Confirm your current circular.'),('Lab zones in the plan','Physics & measurement, electronics & prototyping, precision machines — adult-supervised, in one sight-line.'),('Safety across every zone','PPE, e-stops, first aid, signage and clear student flow, documented before installation.'),('Inspection-ready','Layout, equipment list, curriculum map and trained teachers together from day one.')]),
+'teacher-training/':('STEM Teacher Training Academy for Schools','STEM teacher training academy for schools: L1–L3 certification and co-teaching for Std 3–12 robotics, AI and skill labs. Book a free demo.','STEM Teacher Training & Certification <em>for Schools</em>','Certification plus co-teaching — zero extra burden, confident from week one.','02-teacher-children-electronics.jpg',[('Level 1 · Foundation','Lab safety, circuits, block coding, facilitation basics.'),('Level 2 · Core','Robotics, IoT, CT & AI lesson delivery and assessment.'),('Level 3 · Applied','Capstone mentoring, fabrication, showcase and incubation.'),('Co-teaching','KRIYAAVID trained teachers run sessions with your faculty.'),('Lesson packs','Ready plans mapped to Kaushal Bodh and CT & AI themes.'),('Small cohorts','Hands-on benches, never lecture-only training.')]),
+'incubation/':('Research & Incubation Hub','Student research and incubation hub for schools Std 3–12: idea, prototype, testing, showcase and community scale, with trained mentors. Free demo.','Not a project file. <em>A product</em> someone can hold.','Design it. Build it. Test it. Fix it. Cost it, brand it, pitch it like young founders.','07-teens-robotics-teamwork.jpg',[('Idea','A real human problem, a named user, a first sketch.'),('Prototype','A working device, documented with evidence.'),('Testing','Test data, failure log, iteration — engineering honesty.'),('Showcase','Expo plaque and demo to principals and parents.'),('Community scale','Deploy where the problem actually lives.'),('Young founders','Costing, branding and pitching like a startup.')]),
+'makerspace-manager/':('Makerspace Manager — My Lab','Makerspace manager for school skill labs: book benches and machines, track student builds, safety gates and innovation portfolios, Std 3–12.','My Lab: <em>every build, tracked.</em>','Student workspace and faculty studio in one calm platform.','10-students-laptops-teacher.jpg',[('Bench booking','Reserve benches, printers and machines by period.'),('Build tracking','Step-by-step evidence for every device.'),('Safety gates','Certifications before machine use, always.'),('Portfolio','Student innovation transcript, term by term.'),('Faculty studio','Lesson plans, cohorts and progress views.'),('Live status','Equipment and project status at a glance.')]),
+'csr-partners/':('CSR & Partners — Funded School Labs','CSR partners fund composite skill labs for government schools: adopt-a-lab, kit grants, expo sponsorship, mentor hours and termly reporting.','A funded seat for <em>every govt school.</em>','CSR partners carry the cost; students build the future.','03-children-robotics-together.jpg',[('Adopt-a-lab','Fund a composite lab for a school cluster.'),('Kit grants','Take-home builds for every student.'),('Expo sponsorship','Stage, plaques and an industry panel.'),('Mentor hours','Engineers mentor student teams.'),('Cluster adoption','A lab circuit across neighbouring schools.'),('Termly reporting','Devices shipped, hours booked, plaques earned.')]),
+'about/':('About KRIYAAVID — Composite Skill Labs Std 3–12','About KRIYAAVID — BUILD THE FUTURE: composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools across India.','Students build. <em>Not just study.</em>','Transforming students from technology consumers into creators, across India.','08-girl-robot-project.jpg',[('Mission','Learning beyond textbooks: exploration, experimentation, creation.'),('Closed loop','Lab, kits, curriculum and teachers working as one.'),('Made in India','Designed for Indian schools, boards and budgets.'),('Who we serve','Principals, teachers, parents, students and partners.'),('Subjects','Robotics, AI, IoT, cybersecurity, electronics, fabrication.'),('Promise','No dark labs. Inspection-ready day one, alive every day after.')]),
+}
+PROPOSAL_FAQ=[('What does the proposal include?','Room layout, zoned equipment list, itemised BOQ, Std 3–12 curriculum map and the trained-teacher model — written so management can compare scope line by line.'),('Can you support tender documentation?','Yes — scope, specifications and compliance notes for your tender or management process. Final submission and approvals stay with your school.'),('What compliance documents do schools usually need?','Typically board-framework space and safety planning, equipment and storage lists, and teacher arrangements. Confirm your board’s current circular; this is planning guidance, not legal advice.'),('How is pricing shared?','Contact for price: after a free 20-minute demo and space check, kriyaavid@gmail.com sends a school-specific itemised quote. No invented one-size price.'),('Which classes and boards?','Std 3–12, CBSE, ICSE and State Board, including Kaushal Bodh and CT & AI themes.')]
+PAGE_IMG2={'composite-lab/':('18-student-microscope-lab.jpg','Measurement zone — microscopy and careful observation'),'teacher-training/':('20-teacher-training-workshop.jpg','Teacher certification workshops, hands-on and small-cohort'),'incubation/':('29-students-presenting-science.jpg','Students present and defend their project evidence'),'makerspace-manager/':('25-3d-printing-precision.jpg','FabBay machines booked, tracked and safety-gated'),'csr-partners/':('30-children-science-class.jpg','Science periods that reach every child in the school'),'about/':('23-girls-coding-laptop.jpg','Coding together — creators, not just consumers')}
+PAGE_NEXT={
+'composite-lab/':'<p class="reveal">Once the proposal is approved, <a href="../skill-lab-setup-for-schools/">lab setup, installation and AMC</a> covers what happens on site, week by week. Government schools can also explore <a href="../csr-partners/">CSR-funded lab routes</a> so cost never falls on students. Check your plan against the <a href="../cbse-composite-skill-lab-requirements/">CBSE composite skill lab requirements</a> before the BOQ.</p>',
+'teacher-training/':'<p class="reveal">Training your existing faculty in their own school? See <a href="../stem-teacher-training/">in-school STEM teacher training</a> — the same L1–L3 pathway, delivered around your timetable.</p>',
+'incubation/':'<p class="reveal">Every incubation build is documented in the <a href="../makerspace-manager/">My Lab makerspace workspace</a>, and the project sequences themselves live in the <a href="../catalog/">take-home project catalog</a>.</p>',
+'makerspace-manager/':'<p class="reveal">My Lab sits inside the wider <a href="../composite-skill-lab/">composite skill lab</a> — benches booked here are the same benches students build on in timetabled periods.</p>',
+'csr-partners/':'<p class="reveal">Partners fund the same closed loop schools buy directly: <a href="../composite-skill-lab/">the composite skill lab</a>, toolkits, curriculum and trained teachers — see <a href="../locations/">where KRIYAAVID works</a>.</p>',
+'about/':'<p class="reveal">Schools usually start with the <a href="../seo/">guides for principals and teachers</a>, then a free demo. Partners who want to fund labs for government schools can read about <a href="../csr-partners/">CSR &amp; partner routes</a>.</p>'}
+
+# Thin-page expansions (2026-12-18 landing pass): unique, intent-matched copy per page.
+PAGE_EXTRA={
+'composite-lab/':'<section><div class="kicker reveal">Inside the proposal</div><h2 class="reveal">What a complete skill lab<br>proposal contains.</h2><p class="lead reveal">An itemised bill of quantities, a room layout with safety and storage, equipment zones by grade band, the Std 3–12 curriculum map, the teacher plan and maintenance terms — the documents management and inspectors actually ask for, prepared before a school commits to anything.</p><p class="reveal">There is no honest one-size price for a composite skill lab. Student strength, grades covered, room readiness, equipment zones and the teacher model decide the quote, which is why KRIYAAVID shares an itemised, school-specific BOQ after the free demo — contact <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> for price. A 300-student school is never quoted like a 3,000-student campus.</p><p class="reveal">Start from the <a href="../cbse-composite-skill-lab-requirements/">CBSE composite skill lab requirements</a> for space and timeline planning, compare the <a href="../composite-skill-lab/">composite skill lab blueprint</a>, then see <a href="../skill-lab-setup-for-schools/">lab setup, installation and AMC</a> for what happens after approval.</p></section>',
+'teacher-training/':'<section><div class="kicker reveal">The academy pathway</div><h2 class="reveal">L1–L3 certification, explained.</h2><p class="lead reveal">L1 makes a teacher confident to run guided builds safely. L2 adds coding, sensors and project mentoring. L3 prepares your faculty to lead showcases, competitions and the lab timetable independently. Certification ends in confident classrooms, not just a certificate on the wall.</p><h2 class="reveal">Co-teaching first,<br>handover by design.</h2><p class="reveal">KRIYAAVID teachers run periods alongside your staff, then step back as your teachers certify. The goal is a lab your school owns — skills, curriculum and confidence stay with your faculty, and no period depends on one trained person being present.</p><p class="reveal">Training connects directly to the <a href="../kaushal-bodh/">Kaushal Bodh and CT &amp; AI themes</a> your teachers already timetable, and to the <a href="../composite-skill-lab/">composite skill lab</a> they will run every week. Schools that prefer training delivered inside their own campus can compare <a href="../stem-teacher-training/">in-school STEM teacher training</a> — the same L1–L3 pathway around your timetable. Either way, the measure is simple: periods run, students build, and teachers can explain the learning behind every device at PTM and inspection.</p></section>',
+'incubation/':'<section><div class="kicker reveal">How incubation runs</div><h2 class="reveal">A term inside<br>the incubation hub.</h2><p class="lead reveal">Teams start from a named user with a real problem — an elder who needs a voice assistant, a farmer watching water levels, a classroom that wastes energy. They prototype in the lab, test with evidence, log failures honestly, and iterate until the device works outside the demo table.</p><p class="reveal">Senior students cost and brand their product before pitching it; younger bands showcase guided builds with the same discipline at their level. Builds grow out of the <a href="../catalog/">13-project catalog</a> sequences and the <a href="../innovation-lab-for-schools/">innovation lab</a> periods, so incubation is a pathway, not an annual event.</p></section>',
+'makerspace-manager/':'<section><div class="kicker reveal">A week in My Lab</div><h2 class="reveal">Booked benches.<br>Evidence every period.</h2><p class="lead reveal">A teacher reserves benches and printers for Tuesday\u2019s Std 7 period. Students log each build step with photos, code and test data. Safety certification gates the machines that need it. By Friday, the principal can see exactly which teams shipped, which are stuck, and what the showcase will hold.</p><p class="reveal">That record is what turns a <a href="../composite-skill-lab/">composite skill lab</a> from equipment into proof — portfolios parents see at PTM and progress a school can show inspectors, without extra registers for teachers to maintain.</p></section>',
+'csr-partners/':'<section><div class="kicker reveal">What partners actually fund</div><h2 class="reveal">The whole loop,<br>not just the ribbon-cutting.</h2><p class="lead reveal">A funded lab that stays locked helps no one. CSR support through KRIYAAVID covers the working system — setup, STEM toolkits, Std 3–12 curriculum, trained teachers and termly showcases — with reporting on devices shipped, lab hours booked and teacher certification.</p><p class="reveal">Government schools in <a href="../composite-skill-lab-karnataka/">Karnataka districts</a> and across South India are prioritised, and every funded build is tracked in the <a href="../makerspace-manager/">My Lab workspace</a> so partners see evidence, not just photographs of an inauguration.</p></section>',
+'about/':'<section><div class="kicker reveal">Why KRIYAAVID exists</div><h2 class="reveal">Locked labs teach nothing.</h2><p class="lead reveal">Indian schools do not lack ambition — they lack a system that survives the timetable. Equipment without curriculum gathers dust; curriculum without trained teachers becomes a project file. KRIYAAVID was built to close that loop: lab, toolkits, Std 3–12 curriculum and trained teachers, running every week.</p><p class="reveal">We serve CBSE, ICSE and State Board schools, Karnataka and South India first and schools across India on enquiry, with demos that start online. Principals usually begin with the <a href="../composite-skill-lab/">composite skill lab guide</a> or the <a href="../free-skill-lab-demo/">20-minute principal demo</a>.</p></section>'}
+
+for slug,(title,desc,hh,hp,img,items) in PAGES.items():
+    img2,cap2=PAGE_IMG2.get(slug,(img,title))
+    _faq=PROPOSAL_FAQ if slug=='composite-lab/' else PAGE_FAQS.get(slug,FAQ_STD)
+    b=f'<section>{fig("../",img,title)}'+cards([(t,d,'') for t,d in items])+PAGE_NEXT.get(slug,'')+'</section><section><div class="split"><div class="reveal"><div class="kicker">In practice</div><h2>Seen in a real school week.</h2><p class="lead">'+cap2+'. KRIYAAVID programmes are built around timetabled periods, trained teachers and evidence of learning — not one-off events.</p><a class="btn dark-btn" href="../free-demo/">Book a free demo →</a></div>'+fig('../',img2,cap2)+'</div></section>'+PAGE_EXTRA.get(slug,'')+faq_html(_faq)+cta_dark('../')
+    page(slug,title,desc,b,hh,hp,img,title,faq=_faq,service=(slug!='about/'))
+
+games="""<section><div class="kicker reveal">Live playground — no install, no account</div><h2 class="reveal">Think like a machine.<br>Play like a kid.</h2>
+<div class="grid">
+<div class="game reveal"><h3>1 · Pattern Next</h3><p>2, 4, 8, 16, ?</p><button data-answer="32">32</button><button data-answer="20">20</button><button data-answer="24">24</button><p class="msg" aria-live="polite"></p></div>
+<div class="game reveal"><h3>2 · Binary Cards</h3><p>Which number is 1010 in binary?</p><button data-answer="10">10</button><button data-answer="12">12</button><button data-answer="8">8</button><p class="msg" aria-live="polite"></p></div>
+<div class="game reveal"><h3>3 · Robot Steps</h3><p>Robot faces North. Commands: Forward, Right, Forward. Where is it?</p><button data-answer="1 north, 1 east">1 north, 1 east</button><button data-answer="2 north">2 north</button><p class="msg" aria-live="polite"></p></div>
+<div class="game reveal"><h3>4 · Odd One Out</h3><p>Sensor, Motor, Battery, Banana</p><button data-answer="Banana">Banana</button><button data-answer="Motor">Motor</button><p class="msg" aria-live="polite"></p></div>
+</div></section>
+<section><div class="kicker reveal">CT & AI curriculum</div><h2 class="reveal">Three pillars, Std 3–12.</h2>"""+cards([(t,d,'') for t,d in [('Algorithmic logic','Sequencing, loops, conditionals and debugging games.'),('Pattern & data','Patterns, sorting, binary and data-detective games.'),('Decomposition','Break big problems into buildable steps.'),('AI that sees','Vision and classification demos with real devices.'),('AI that senses','Sensor data, prediction and feedback loops.'),('Lesson packs','Board-mapped packs for every game, Std 3–12.')]])+'</section>'+'<section><div class="kicker reveal">From games to devices</div><h2 class="reveal">Play first. Then build<br>what the game taught.</h2><p class="lead reveal">A pattern game becomes a coded LED clock. Robot steps become a line follower that has to survive a real floor. Binary cards become sensor data students can read and act on. That bridge — screen logic to working device — is where computational thinking stops being a worksheet.</p><p class="reveal">The full pathway sits in the <a href="../coding-curriculum-for-schools/">coding and computational thinking curriculum</a>, applied projects in the <a href="../ai-lab-for-schools/">AI lab guide</a>, and board-theme mapping in <a href="../kaushal-bodh/">Kaushal Bodh and CT &amp; AI</a> — Std 3–12, inside regular periods.</p></section>'+faq_html(PAGE_FAQS['ai-ct-lab/'])+cta_dark('../')
+page('ai-ct-lab/','AI & CT Lab — Computational Thinking Games','Playable computational-thinking games and AI curriculum for Std 3–12 by KRIYAAVID. Block coding to Python, robotics and AI.',games,'AI & CT, <em>hands-on.</em>','Neural thinking, real devices, no licence per seat.','new-ai-robotics-coding.jpg','Coding AI and robotics with a trained teacher',faq=PAGE_FAQS['ai-ct-lab/'])
+
+def lead_form(heading):
+    return f"""<section><div class="split"><div class="reveal"><div class="kicker">Free 20-minute demo</div><h2>{heading}</h2>
+<p class="lead">Tell us your school and we reply from <b>kriyaavid@gmail.com</b> with a demo slot and the Std 3–12 curriculum map.</p>
+<p>✓ Composite skill lab walkthrough &nbsp; ✓ Curriculum map Std 3–12<br>✓ Trained-teacher model &nbsp; ✓ School-specific quote — contact for price</p>
+<p>Prefer social? Comment <b>LAB</b> on <a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid</a> or message <a href="https://www.facebook.com/kriyaavid" rel="noopener noreferrer">Facebook @kriyaavid</a>. Open daily 12:00 AM–11:30 PM.</p></div>
+<div class="form-card reveal"><form id="lead-form" action="mailto:kriyaavid@gmail.com" method="post" enctype="text/plain">
+<div class="f2"><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><label>School<input name="school" required maxlength="120" autocomplete="organization"></label></div>
+<div class="f2"><label>City<input name="city" maxlength="80" autocomplete="address-level2"></label><label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label></div>
+<div class="f2"><label>Phone<input type="tel" name="phone" maxlength="20" pattern="[0-9+ -]{{7,20}}" autocomplete="tel"></label><label>Grade range<select name="grades"><option>Std 3–12</option><option>Std 3–5</option><option>Std 6–8</option><option>Std 9–10</option><option>Std 11–12</option></select></label></div>
+<label>Message<textarea name="message" rows="4" maxlength="1200" placeholder="Available space, board, what you want to see in the demo"></textarea></label>
+<button class="btn" type="submit" style="width:100%;margin-top:22px">Send to kriyaavid@gmail.com →</button>
+<p><small>Opens your mail app addressed to kriyaavid@gmail.com — tap send and your lead reaches us directly.</small></p></form></div></div></section>"""
+page('free-demo/','Free Skill Lab Demo for Schools','Book a free 20-minute KRIYAAVID composite skill lab demo for Std 3–12 — lab, curriculum map and teacher model. Email kriyaavid@gmail.com.',lead_form('See the lab working.')+faq_html(FREE_DEMO_FAQ)+'<section><p class="reveal">Principals short on time: the <a href="../free-skill-lab-demo/">20-minute principal demo guide</a> explains exactly what happens in the session, who should attend, and what you receive afterwards — no obligation.</p></section>','Free Skill Lab Demo <em>for Schools</em>','Lab, kits, curriculum and teachers — one loop, twenty minutes, zero obligation.','new-student-presentation.jpg','Student presenting her robot to the principal',faq=FREE_DEMO_FAQ)
+page('contact/','Contact KRIYAAVID — Free Skill Lab Demo Std 3–12','Contact KRIYAAVID for composite skill labs Std 3–12: kriyaavid@gmail.com, Instagram and Facebook @kriyaavid. Open daily 12:00 AM–11:30 PM.',lead_form('Talk to KRIYAAVID.'),'Contact <em>KRIYAAVID.</em>','Principals, teachers, parents and partners welcome. Open daily 12:00 AM–11:30 PM.','15-science-students-lab.jpg','Students in a science lab',service=False)
+page('faq/','KRIYAAVID FAQ — Composite Skill Labs Std 3–12','Frequently asked questions about KRIYAAVID composite skill labs, STEM toolkits, trained teachers and free demos for Std 3–12.',faq_html(FAQ_HUB)+'<section><p class="reveal">Planning a lab now? Read the <a href="../cbse-composite-skill-lab-requirements/">CBSE composite skill lab requirements</a> guide, or book the <a href="../free-demo/">free 20-minute demo for principals</a>.</p></section>'+cta_dark('../'),'Questions, <em>answered straight.</em>','Everything principals, teachers and parents ask us first.','16-science-girl-experiment.jpg','Curiosity, experiment, build',faq=FAQ_HUB,service=False)
+
+# ================= 21 GUIDES (keywords in meta/schema/llms only) =================
+kw_text=open(os.path.expanduser('~/workspace/kriyaavid/seo/KEYWORDS-200.md')).read()
+KEYWORDS=[]
+for line in kw_text.splitlines():
+    m=re.match(r'\|\s*\d+\s*\|\s*([^|]+?)\s*\|',line)
+    if m: KEYWORDS.append(m.group(1).strip())
+assert len(KEYWORDS)==200, len(KEYWORDS)
+GUIDES=[
+('composite-skill-lab','Composite Skill Lab for Schools Std 3–12','Composite skill lab setup for CBSE, ICSE & State Board schools, Std 3–12 — equipment, curriculum and trained teachers. Contact kriyaavid@gmail.com for a BOQ.','Composite Skill Lab for Schools, <em>Std 3–12</em>','A composite skill lab that actually gets used should not stay locked. KRIYAAVID brings the lab, toolkits, Std 3–12 curriculum and trained teachers together, so robotics, AI, IoT and cybersecurity become part of the normal school timetable — not an occasional event.','01-robotics-students-project.jpg'),
+('stem-lab-for-schools','STEM Lab for Schools in India Std 3–12','Complete STEM lab for schools: robotics, coding, AI, IoT, electronics and 3D printing with curriculum and trained teachers. Free demo for principals.','The Complete STEM Lab <em>for Your School</em>','Most schools don’t need more equipment; they need a working system. KRIYAAVID’s STEM lab combines hands-on toolkits, a Std 3–12 curriculum and trained teachers so every class builds, codes and tests real projects.','03-children-robotics-together.jpg'),
+('robotics-lab-for-schools','Robotics Lab for Schools Std 3–12','Robotics lab for schools with robot kits, coding curriculum and trained teachers for Std 3–12. Students build, code and test. Book a free demo.','Robotics Lab for Schools, <em>Std 3–12</em>','Students build, not just study. In a KRIYAAVID robotics lab, students design robot cars, wire circuits, write code, test, fail and build again — level by level from Std 3 to Std 12, guided by trained teachers.','05-teen-robotics-workshop.jpg'),
+('atl-tinkering-lab','ATL & Tinkering Lab Support for Schools','ATL and tinkering lab support for schools: setup, kits, curriculum and teacher training, Std 3–12. Turn your ATL into a daily innovation space. Free demo.','ATL & Tinkering Lab Support <em>for Schools</em>','An Atal Tinkering Lab creates impact only when students use it every week. KRIYAAVID supports tinkering labs with structured Std 3–12 projects, maintained toolkits and trained teachers, so the lab stays active all year.','07-teens-robotics-teamwork.jpg'),
+('robot-kit-for-schools','Robot Kits for Schools Std 3–12','Classroom robot kits for Std 3–12 with curriculum and teacher training. Build, code and compete. Contact kriyaavid@gmail.com for price and demo.','Robot Kits for Schools, <em>Std 3–12</em>','A robot kit is only as good as the lesson around it. KRIYAAVID robot kits come with grade-wise build guides, coding activities and trained-teacher support, so students complete working robots — not half-built models.','04-student-robot-proud.jpg'),
+('stem-kits-for-schools','STEM Kits & Toolkits for Schools','STEM kits and toolkits for schools Std 3–12: robotics, electronics, IoT, AI and 3D printing, with curriculum and trained teachers. Contact for price.','STEM Kits & Toolkits for Schools, <em>Std 3–12</em>','From first circuits in Std 3 to AI vision projects in Std 12, KRIYAAVID STEM toolkits are mapped level by level to what students can build, code and explain.','08-girl-robot-project.jpg'),
+('ai-lab-for-schools','AI Lab & Coding Curriculum for Schools','AI lab and coding curriculum for Std 3–12: block coding to Python, machine learning basics and real projects, with trained teachers. Book a free demo.','AI Lab & Coding Curriculum <em>for Schools</em>','AI students can build with. This is the lab-and-toolkit page; for computational-thinking games see AI & CT, and for the level-by-level syllabus see the coding curriculum guide. KRIYAAVID’s AI lab moves students from block coding to Python and applied AI projects — sensors, vision and automation — with a curriculum designed for school timetables.','10-students-laptops-teacher.jpg'),
+('iot-lab-for-schools','IoT Lab for Schools Std 3–12','IoT lab for schools Std 3–12: sensors, smart greenhouse, water and energy projects with curriculum and trained teachers. Free 20-min demo for principals.','IoT Lab for Schools, <em>Std 3–12</em>','Smart greenhouse, water management, solar tracking — KRIYAAVID IoT projects teach sensors, data and automation through problems students can see in their own school and city.','15-science-students-lab.jpg'),
+('coding-curriculum-for-schools','Coding & Computational Thinking Curriculum','Std 3–12 coding curriculum: block coding, Python, robotics and AI, aligned to school boards with trained teachers. Request the curriculum map.','Coding, Level by Level, <em>Std 3–12</em>','Computational thinking grows in stages. KRIYAAVID’s coding curriculum sequences block coding, Python, robotics and AI across Std 3–12, with assessments teachers can actually run.','10-students-laptops-teacher.jpg'),
+('kaushal-bodh','Kaushal Bodh Skill Education Support','Kaushal Bodh implementation support: composite skill lab, kits, Std 3–12 curriculum and trained teachers. Email kriyaavid@gmail.com for a free demo.','Kaushal Bodh, <em>Implemented in Your Timetable</em>','Skill education works when lab, kits, curriculum and teachers arrive together. KRIYAAVID supports schools implementing Kaushal Bodh themes with a complete composite skill lab system. Schools should confirm current board circulars.','06-teacher-students-robotics-table.jpg'),
+('innovation-lab-for-schools','Innovation Lab for Schools in India','School innovation lab with robotics, AI, IoT, 3D printing, curriculum and trained teachers for Std 3–12. Book a free principal demo.','An Innovation Lab, <em>Not Expensive Furniture</em>','A lab without a trained teacher is just expensive furniture. KRIYAAVID’s innovation lab pairs modern toolkits with curriculum and co-teaching, so innovation happens in regular periods.','01-robotics-students-project.jpg'),
+('3d-printing-lab-for-schools','3D Printing Lab (FabBay) for Schools','3D printing and digital fabrication lab for Std 3–12 with design curriculum and trained teachers. Students design, print and pitch real products.','3D Printing Lab (FabBay) <em>for Schools</em>','In the KRIYAAVID FabBay, students move from sketch to CAD to printed product — then cost it, brand it and pitch it like young founders.','new-fabbay-3d-printing.jpg'),
+('cybersecurity-for-students','Cybersecurity Curriculum for Std 3–12','Age-appropriate cybersecurity and digital safety curriculum for Std 3–12 students, with labs and trained teachers. Contact kriyaavid@gmail.com.','Cybersecurity Curriculum for Students, <em>Std 3–12</em>','Students live online; schools must teach them to stay safe and think critically there. KRIYAAVID’s cybersecurity track builds digital safety, ethics and technical foundations grade by grade.','10-students-laptops-teacher.jpg'),
+('stem-teacher-training','In-School STEM Teacher Training','In-school STEM teacher training for your existing staff: robotics, coding, AI and skill-lab confidence with co-teaching support, Std 3–12. Free demo.','Training for Your Existing Teachers, <em>In Your School</em>','The biggest reason labs stay locked is teacher confidence. KRIYAAVID trains and co-teaches with your teachers through L1–L3 certification, so skill periods run smoothly from week one.','02-teacher-children-electronics.jpg'),
+('electronics-lab-for-schools','Electronics & Embedded Systems Lab','Electronics and embedded systems lab for Std 3–12: circuits, sensors, microcontrollers and automation projects, with curriculum and trained teachers.','Electronics & Embedded Systems Lab <em>for Schools</em>','From first LED circuits to sensor-driven automation, KRIYAAVID’s electronics lab teaches embedded systems through building, measuring and debugging real projects.','02-teacher-children-electronics.jpg'),
+('drone-lab-for-schools','Drone Lab & STEM Club for Schools','Drone lab, robotics club and innovation exhibition support for Std 3–12 schools, with trained teachers and safety-first curriculum. Book a demo.','Drone Lab & STEM Club <em>for Schools</em>','Clubs fail when they depend on one enthusiast. KRIYAAVID runs drone and robotics clubs with structured levels, safety routines and trained teachers, ending in a student showcase.','07-teens-robotics-teamwork.jpg'),
+('take-home-stem-kits','Take-Home Robotics & Science Kits','Take-home robotics and science kits for Std 3–12 with guided levels — homework that moves. Contact kriyaavid@gmail.com for price and a school demo.','Take-Home Robotics & Science <em>Kits</em>','Copy. Memorise. Forget. KRIYAAVID take-home kits replace passive homework with building: open the kit, build the robot, code it, watch it move — confidence parents can see.','08-girl-robot-project.jpg'),
+('skill-lab-setup-for-schools','Skill Lab Setup & Installation for Schools','Skill lab setup, installation, maintenance and AMC support for schools, Std 3–12. Honest planning, itemised BOQ. Email kriyaavid@gmail.com.','Skill Lab Setup, Installation & AMC <em>for Schools</em>','Lab cost depends on school size, grades and scope — anyone quoting one price for every school is guessing. Tell us your student strength and goals; KRIYAAVID will design a Std 3–12 lab plan and quote transparently. Contact for price.','06-teacher-students-robotics-table.jpg'),
+('stem-education-india','STEM Education for Future-Ready Schools','STEM education in India: KRIYAAVID helps schools become future-ready with composite skill labs, STEM toolkits, curriculum and trained teachers, Std 3–12.','STEM Education in India <em>for Future-Ready Schools</em>','The question for every school is simple: will your students only use technology, or learn to build it? KRIYAAVID’s complete ecosystem — lab, kits, curriculum, teachers — turns consumers into creators.','16-science-girl-experiment.jpg'),
+('cbse-composite-skill-lab-requirements','CBSE Composite Skill Lab Requirements — Space, Equipment, Teachers','CBSE composite skill lab requirements explained: 600 sq ft or 2×400 space, equipment zones, Std 3–12 curriculum, trained teachers and 22 Aug 2027 planning. Contact kriyaavid@gmail.com for a BOQ.','CBSE Composite Skill Lab Requirements, <em>Explained Simply</em>','Board guidance changes. Confirm the latest CBSE circular for your school before finalising space, equipment or timelines — this guide explains how to plan, it does not replace the circular. KRIYAAVID helps principals turn the requirements into a running lab: space, equipment zones, Std 3–12 curriculum and trained teachers as one system.','01-robotics-students-project.jpg'),
+('free-skill-lab-demo','Free 20-Min Skill Lab Demo for Principals','Free 20-minute skill lab demo for principals: see the composite lab, curriculum map and teacher model for Std 3–12. Comment LAB or email kriyaavid@gmail.com.','Free 20-Min Skill Lab Demo <em>for Principals</em>','Principals: in 20 minutes, see the composite skill lab, the Std 3–12 curriculum map and how trained teachers run periods without extra burden on your staff. Comment LAB on our reels or email kriyaavid@gmail.com.','05-teen-robotics-workshop.jpg'),
+]
+# Unique per-guide detail: heading, specs[(label,detail)], timetable[(band,example)], projects[(title,detail)], evidence
+GUIDE_DETAILS={
+'composite-skill-lab':("The composite lab, room by room.",
+ [('Space & zones','A planning example is one 600 sq. ft. room or two linked rooms, zoned for robotics benches, electronics, fabrication, coding and safe storage. Final layout follows your available space.'),
+  ('Bench system','Team benches for 4–6 students with labelled toolkit trays, charging points, tool shadow-boards and a teacher demo bench with display.'),
+  ('Safety & storage','Lockable component storage, cable management, first-aid and fire point, soldering and cutting only at supervised stations.'),
+  ('Teacher model','KRIYAAVID trained teacher co-teaches every timetabled period; your faculty certify alongside through L1–L3.')],
+ [('Std 3–5 · 1–2 periods/week','Explore: circuits, simple robots and block coding in 40-minute build cycles.'),
+  ('Std 6–8 · 2 periods/week','Build: robotics, sensors and Python basics, one working model every 3–4 weeks.'),
+  ('Std 9–12 · 2 periods + club','Create/Innovate: AI, automation and capstone products with a term showcase.')],
+ [('Smart greenhouse','Sensors read soil moisture and light; students automate watering and explain the data.'),
+  ('Delivery robot','A line-following robot carries a payload across a mapped school route.'),
+  ('Waste segregator','A sensor-based sorter that separates dry and wet waste for the school corridor.')],
+ 'What you see as principal: a room in use every week, student portfolios with photos and code, and a term showcase — not a locked showpiece.'),
+'stem-lab-for-schools':("One STEM lab, five disciplines working together.",
+ [('Discipline zones','Robotics, electronics, coding/AI, IoT and fabrication share one room and one timetable, so projects cross subjects naturally.'),
+  ('Toolkit sets','Grade-banded team kits: building sets and circuits for juniors, controllers and sensors for middle school, AI and fabrication for seniors.'),
+  ('Display & evidence','A project wall, demo screen and portfolio shelf make learning visible to parents at every PTM.'),
+  ('Maintenance','Termly kit audit, spare-parts planning and teacher refreshers keep the lab running year after year.')],
+ [('Std 3–5','Science + building: bridges, simple machines, first circuits and storytelling robots.'),
+  ('Std 6–8','Robotics + coding: sensor robots, data logging and app-controlled models.'),
+  ('Std 9–12','AI + fabrication: vision projects, printed enclosures and founder-style pitches.')],
+ [('Bridge challenge','Teams design, load-test and improve a bridge, recording data like engineers.'),
+  ('Solar tracker','A panel that follows light, teaching energy, motors and measurement together.'),
+  ('Sorting conveyor','Colour sensing and automation, explained through a real factory problem.')],
+ 'What you see as principal: one investment serving science, maths, computer science and skill periods — with usage you can timetable and audit.'),
+'robotics-lab-for-schools':("Robotics that progresses, Std 3 to Std 12.",
+ [('Build benches','Robot chassis, motors, gears, wheels and fasteners organised by level, with spare-parts trays so one missing wheel never stops a class.'),
+  ('Controllers & sensors','Age-appropriate controller boards, distance/line/colour sensors and wireless control introduced level by level.'),
+  ('Test arena','A marked floor arena for line-following, obstacle and delivery challenges — testing is part of every lesson.'),
+  ('Coding pathway','Block coding first, then Python; every robot ends with code students can read aloud and explain.')],
+ [('Std 3–5','Push, pull and simple motor robots; sequencing through block coding.'),
+  ('Std 6–8','Sensor robots: line followers, obstacle avoiders, robotic arms.'),
+  ('Std 9–12','Autonomous navigation, vision-guided sorting and competition-ready builds.')],
+ [('Line-following racer','Tuned for speed and stability through measured test runs.'),
+  ('Robotic arm','Pick-and-place control with angles, timing and teamwork roles.'),
+  ('Delivery bot','Route planning, payload handling and failure recovery, pitched to a panel.')],
+ 'What you see as principal: students who can explain gear ratios, sensors and code — because they built the machine in front of you.'),
+'atl-tinkering-lab':("An ATL students use every week, not once a term.",
+ [('Tinkering benches','Open build benches with hand tools, electronics, robotics and fabrication stations, each with a safety card and cleanup routine.'),
+  ('Project pipeline','Structured challenges first, open innovation next — so beginners are guided and seniors are free to invent.'),
+  ('Mentor model','Trained teacher in every session plus termly expert reviews of student innovations.'),
+  ('Showcase wall','Prototypes stay on display with student name cards, building pride and parent visibility.')],
+ [('Std 6–8 · weekly','Guided tinkering: circuits, mechanisms and first prototypes in regular periods.'),
+  ('Std 9–10 · weekly + club','Problem-first projects: identify a school/community problem, prototype a solution.'),
+  ('Std 11–12 · club','Capstone innovation with costing, branding and exhibition preparation.')],
+ [('Water-level alarm','A low-cost alert that prevents tank overflow at school and home.'),
+  ('Smart dustbin','Sensor lid and fill-level indicator for cleaner corridors.'),
+  ('Assistive doorbell','A light-based alert designed with empathy for hearing-impaired users.')],
+ 'What you see as principal: an active tinkering culture with documented projects, ready for exhibitions and inspections. Note: KRIYAAVID supports your lab programme; official ATL affiliation remains with the school and the mission.'),
+'robot-kit-for-schools':("Inside a classroom robot kit that gets finished.",
+ [('Kit contents','Chassis, motors, wheels, controller, sensors, battery pack, fasteners and a printed build guide — checked against a packing list each term.'),
+  ('Team format','One kit per team of 4–6 with rotating roles: builder, coder, tester, presenter. Everyone touches the robot.'),
+  ('Level design','Builds rise in difficulty across the term; early wins in week one, autonomous challenges by term end.'),
+  ('Teacher support','Lesson plans, wiring diagrams, sample code and troubleshooting cards for every build.')],
+ [('Weeks 1–3','Assemble and drive: first motion, turning control, team roles.'),
+  ('Weeks 4–8','Add sensors and code: line following, obstacle avoidance, challenges.'),
+  ('Weeks 9–12','Open build: design a robot for a real user, test, present.')],
+ [('Rescue robot','Navigates a maze to reach a target, teaching logic under pressure.'),
+  ('Clean-up bot','Sweeps a marked zone while avoiding obstacles.'),
+  ('Story robot','Younger students program movement and sound to act out a tale.')],
+ 'What you see as principal: finished, working robots and students presenting them — kits that complete, not kits that gather dust. Contact kriyaavid@gmail.com for price.'),
+'stem-kits-for-schools':("Toolkits matched to age, level and lesson.",
+ [('Junior toolkits','Building sets, simple circuits and unplugged coding for small hands and big questions.'),
+  ('Middle toolkits','Robotics, sensors, electronics boards and Python-ready controllers for real engineering habits.'),
+  ('Senior toolkits','AI vision, IoT, drones and fabrication tools for capstone-level products.'),
+  ('Consumables plan','Batteries, filaments, wires and spares planned termly so classes never stall mid-build.')],
+ [('Std 3–5','One toolkit theme per term: build, circuit, code, create.'),
+  ('Std 6–8','Rotating toolkits across robotics, IoT and electronics each term.'),
+  ('Std 9–12','Specialised toolkits aligned to capstone and career pathways.')],
+ [('Circuit city','A model street wired with lights, switches and safety logic.'),
+  ('Weather station','Sensors log temperature and humidity; students graph the week.'),
+  ('AI attendance helper','A vision concept prototype discussed with ethics and privacy first.')],
+ 'What you see as principal: the right kit in the right class at the right level — no one-size-fits-all boxes. Contact for price.'),
+'ai-lab-for-schools':("AI taught by building, not by buzzwords.",
+ [('Compute setup','Student laptops/desktops with browser-based coding first, Python environments as levels rise — planned around your existing computer lab.'),
+  ('AI pathway','Pattern recognition and data in middle school; supervised learning concepts, vision and chatbots with guardrails for seniors.'),
+  ('Ethics built in','Bias, privacy and responsible use taught inside every AI project, not as an afterthought.'),
+  ('Teacher model','Trained teachers co-teach coding and AI periods; your computer faculty certify alongside.')],
+ [('Std 3–5','Block coding, sequencing and pattern games — thinking like a programmer.'),
+  ('Std 6–8','Python basics, data projects and sensor-driven smart models.'),
+  ('Std 9–12','Machine-learning concepts, computer vision prototypes and AI capstones.')],
+ [('Waste classifier','Image sorting concept that separates recyclable items.'),
+  ('Plant health helper','Leaf-image discussion prototype with data quality lessons.'),
+  ('Smart traffic model','Signal timing simulated from vehicle counts students collect.')],
+ 'What you see as principal: students explaining data, models and ethics in plain words — future-ready without fear or hype.'),
+'iot-lab-for-schools':("Sensors, data and problems students can touch.",
+ [('Sensor library','Temperature, humidity, soil moisture, distance, light and water-level sensors organised by project.'),
+  ('Connectivity','Wi-Fi controller boards and dashboards introduced with network safety and data-privacy routines.'),
+  ('Living projects','Greenhouse, water tank and energy projects stay installed so data grows all term.'),
+  ('Data literacy','Students log, graph and present sensor data — maths and science inside every IoT build.')],
+ [('Std 6–8','Sense and display: build a weather station, read the graphs.'),
+  ('Std 9–10','Automate: watering, lighting and alerts driven by live data.'),
+  ('Std 11–12','Optimise: dashboards, thresholds and energy-saving capstones.')],
+ [('Smart greenhouse','Moisture-based watering for the school garden.'),
+  ('Tank overflow guard','Level sensing with alerts before water is wasted.'),
+  ('Solar tracker','Light-following panel with energy data logged daily.')],
+ 'What you see as principal: living installations on your campus and students presenting real data at PTM and exhibitions.'),
+'coding-curriculum-for-schools':("A coding pathway your timetable can hold.",
+ [('Sequence','Unplugged logic → block coding → Python → robotics/AI applications, mapped grade by grade Std 3–12.'),
+  ('Assessment','Build-and-explain rubrics: code quality, debugging, teamwork and presentation — not only marks.'),
+  ('Board fit','Designed to sit alongside CBSE, ICSE and State Board computer science and CT–AI themes; confirm your board circular.'),
+  ('Teacher support','Lesson plans, sample solutions and co-teaching until your faculty lead independently.')],
+ [('Std 3–5 · 1 period/week','Sequencing, loops and events through stories and robots.'),
+  ('Std 6–8 · 2 periods/week','Python, functions, data and physical computing projects.'),
+  ('Std 9–12 · 2 periods/week','Algorithms, AI concepts and capstone software/hardware products.')],
+ [('Quiz game','Students code questions, scoring and feedback for juniors.'),
+  ('Robot controller','Code that drives, senses and decides — debugged live.'),
+  ('Data story','A small dataset cleaned, charted and presented with conclusions.')],
+ 'What you see as principal: a visible progression from first block to Python portfolio, ready to show parents and inspectors.'),
+'kaushal-bodh':("Skill education, planned into the week.",
+ [('Theme mapping','Kaushal Bodh themes mapped to lab projects, kits and periods for each grade band — confirm your board’s current circular for hours and themes.'),
+  ('Lab readiness','Composite lab zones, safety and storage prepared inspection-ready before the term begins.'),
+  ('Teacher readiness','L1–L3 certification and co-teaching so skill periods run from week one.'),
+  ('Evidence file','Photos, portfolios, attendance and showcase records organised for school review.')],
+ [('Std 3–5','Making and doing: materials, tools, simple products, pride in work.'),
+  ('Std 6–8','Systems and services: robotics, IoT and community problem projects.'),
+  ('Std 9–12','Enterprise and innovation: product design, costing and pitching.')],
+ [('Handmade to product','A crafted item improved, costed and presented like a small business.'),
+  ('School service project','A working solution for a real school need, maintained by students.'),
+  ('Innovation pitch','Capstone products presented to a principal-parent panel.')],
+ 'What you see as principal: skill education as a timetabled system with evidence — not a file prepared before inspection.'),
+'innovation-lab-for-schools':("Innovation with a timetable, a teacher and a stage.",
+ [('Build zones','Robotics, fabrication, electronics and coding zones feeding one project pipeline.'),
+  ('Founder loop','Design → build → test → fix → cost → brand → pitch, taught as a repeatable habit.'),
+  ('Mentorship','Trained teachers weekly, structured reviews each term, showcase panel at the end.'),
+  ('Culture','Failure logs and iteration boards normalise trying again — the heart of innovation.')],
+ [('Std 6–8','Guided innovation challenges with clear briefs and deadlines.'),
+  ('Std 9–10','Problem-first products for school and neighbourhood users.'),
+  ('Std 11–12','Capstone ventures with costing, branding and pitch decks.')],
+ [('Canteen queue helper','A token/display concept prototyped and tested at lunch.'),
+  ('Lost-and-found system','Tagged storage and alert prototype for the school office.'),
+  ('Eco product line','Recycled-material products costed and pitched to parents.')],
+ 'What you see as principal: students behaving like young founders — with products, numbers and confidence on stage.'),
+'3d-printing-lab-for-schools':("The FabBay: sketch, CAD, print, pitch.",
+ [('Printers & materials','Classroom-safe 3D printers with filament planning, ventilation and supervised operation routines.'),
+  ('Design pathway','Sketching → simple CAD → slicing → printing → finishing, level by level.'),
+  ('Product thinking','Every print answers: who is it for, what does it cost, how is it better?'),
+  ('Safety & upkeep','Nozzle and material safety cards, print logs and termly maintenance checks.')],
+ [('Std 3–5','Design shapes and nameplates; watch ideas become objects.'),
+  ('Std 6–8','Functional parts: brackets, enclosures, robot accessories.'),
+  ('Std 9–12','Product prototypes with costing, branding and pitch.')],
+ [('Robot enclosure','A printed body designed around the team’s own robot.'),
+  ('School helper','Hooks, holders and organisers designed for real classrooms.'),
+  ('Product prototype','A sellable concept printed, finished and presented with costing.')],
+ 'What you see as principal: students holding products they designed — design thinking you can photograph for your prospectus.'),
+'cybersecurity-for-students':("Digital safety first, technical depth next.",
+ [('Age-appropriate track','Passwords, privacy and kindness online for juniors; networks, threats and defence concepts for seniors — always ethical and supervised.'),
+  ('Hands-on labs','Simulated scenarios, password-strength experiments and phishing-spotting exercises in a safe classroom setup.'),
+  ('Ethics & law','Responsible use, consent and consequences taught explicitly; no unauthorised testing, ever.'),
+  ('Parent connect','Take-home digital-safety checklists families can actually use.')],
+ [('Std 3–5','Safe sharing, strong passwords and asking a trusted adult.'),
+  ('Std 6–8','Phishing, privacy settings, digital footprint and respectful communication.'),
+  ('Std 9–12','Network basics, threat models, defence-in-depth and career pathways.')],
+ [('Phishing detective','Teams spot fake messages and explain the clues.'),
+  ('Password lab','Strength testing on sample passwords, then better habits.'),
+  ('School safety campaign','Posters and reels teaching juniors to stay safe online.')],
+ 'What you see as principal: a school that teaches the internet responsibly — safety, ethics and technical curiosity together.'),
+'stem-teacher-training':("Certification that ends in confident classrooms.",
+ [('L1 · Foundations','Lab safety, toolkit handling, first builds and classroom routines for every participating teacher.'),
+  ('L2 · Classroom mastery','Lesson delivery, debugging student builds, assessment rubrics and showcase preparation.'),
+  ('L3 · Lab leadership','Curriculum planning, mentoring juniors, maintenance systems and innovation coaching.'),
+  ('Co-teaching','KRIYAAVID teachers run periods alongside yours until your faculty lead with confidence.')],
+ [('Before term','Hands-on certification workshop with the exact kits students will use.'),
+  ('During term','Weekly co-teaching, observation and feedback in real periods.'),
+  ('End of term','Showcase support, review and next-level certification planning.')],
+ [('Teacher build day','Faculty complete the same robot students will build — empathy included.'),
+  ('Debug clinic','Common failures practised until troubleshooting feels easy.'),
+  ('Showcase rehearsal','Teachers coach student pitches and parent-facing explanations.')],
+ 'What you see as principal: your own teachers growing in skill and confidence — the lab’s success no longer depends on one person.'),
+'electronics-lab-for-schools':("Circuits understood because hands built them.",
+ [('Component library','Resistors, LEDs, sensors, motors and controller boards organised, labelled and audited each term.'),
+  ('Build stations','Breadboard-first learning, supervised soldering for older students, multimeter measurement as a habit.'),
+  ('Safety system','Low-voltage classroom design, tool routines and cleanup checks every period.'),
+  ('Project ladder','Light → sense → move → automate: each level adds one new idea.')],
+ [('Std 3–5','Simple circuits, switches and light-up models.'),
+  ('Std 6–8','Sensors, buzzers, motors and controller-board projects.'),
+  ('Std 9–12','Embedded automation, data logging and capstone devices.')],
+ [('Circuit city','A wired model street with working lights and switches.'),
+  ('Door alarm','Sensor-triggered alert built and explained by students.'),
+  ('Smart fan','Temperature-based speed control with measured data.')],
+ 'What you see as principal: physics and electronics leaving the textbook and lighting up on the bench.'),
+'drone-lab-for-schools':("Flight, control and safety — in that order.",
+ [('Safety first','Indoor-first flying, geofenced practice zones, pre-flight checklists and trained supervision every session. Follow local drone rules for any outdoor activity.'),
+  ('Fleet & upkeep','Classroom drones with battery rotation, spare propellers and repair logs.'),
+  ('STEM inside','Aerodynamics, sensors, coding flight paths and data from every mission.'),
+  ('Club structure','Levels, roles and a term showcase so the club runs all year, not one event.')],
+ [('Std 6–8 · club','Hover, control and obstacle courses with safety certification.'),
+  ('Std 9–10 · club','Coded flight paths, mapping and payload challenges.'),
+  ('Std 11–12 · club','Mission design, data analysis and exhibition demonstrations.')],
+ [('Rescue drop','Deliver a light payload to a marked target zone.'),
+  ('Campus mapper','Plan a safe route and present the map with data.'),
+  ('Precision course','Timed gates teaching control, patience and teamwork.')],
+ 'What you see as principal: excitement with discipline — checklists, logs and students who respect safety as much as speed.'),
+'take-home-stem-kits':("Homework parents can see moving.",
+ [('Kit design','Guided levels with printed/visual instructions, safe components and a clear finish line each week.'),
+  ('School link','Take-home builds mirror lab learning, so home practice strengthens class concepts.'),
+  ('Parent visibility','Photo/video submission and term showcase turn homework into family pride.'),
+  ('Support','Teacher check-ins and spare-part planning so no child stalls at home.')],
+ [('Std 3–5','Build-and-play kits: simple robots, circuits and mechanisms.'),
+  ('Std 6–8','Code-and-test kits: sensors, motors and weekly challenges.'),
+  ('Std 9–12','Project kits: automation and product prototypes with pitch prep.')],
+ [('Moving homework','A robot built at home, coded to complete a challenge.'),
+  ('Solar home model','Energy concepts demonstrated on the family table.'),
+  ('Inventor’s journal','Build logs that show iteration, not just the final photo.')],
+ 'What you see as principal: parents experiencing your school’s innovation at home — the strongest word-of-mouth there is. Contact for price.'),
+'skill-lab-setup-for-schools':("From empty room to running lab, honestly planned.",
+ [('Site study','We map your space, power, storage, student strength, grades and board before quoting anything.'),
+  ('Transparent scope','Lab zones, toolkit sets, curriculum and teacher model itemised — contact kriyaavid@gmail.com for a school-specific quote.'),
+  ('Setup sequence','Layout, installation, safety checks, teacher certification and first timetabled periods planned week by week.'),
+  ('After launch','Co-teaching, maintenance audits, showcase support and termly growth reviews.')],
+ [('Week 1–2','Site study, design and school approval of layout and scope.'),
+  ('Setup phase','Installation, toolkit organisation, safety and display systems.'),
+  ('Launch term','Teacher certification, co-taught periods and first showcase.')],
+ [('Layout options','One-room and two-room plans matched to your building.'),
+  ('Budget scenarios','Good / better / best scopes explained without pressure.'),
+  ('Timetable fit','Period mapping for every grade band before you commit.')],
+ 'What you see as principal: a plan you can defend to management — scope, sequence and outcomes in writing before money moves.'),
+'stem-education-india':("Future-ready, in an Indian school week.",
+ [('Board-aware','Designed for CBSE, ICSE and State Board realities — periods, exams, PTMs and inspections included. Confirm current circulars.'),
+  ('Language of building','Students learn by making: robotics, AI, IoT, electronics and fabrication in one pathway Std 3–12.'),
+  ('Teacher-first','Trained teachers and certification mean innovation does not depend on one enthusiast.'),
+  ('Parent proof','Showcases, portfolios and take-home builds make progress visible at home.')],
+ [('Std 3–5','Wonder and foundations: build, circuit, code, present.'),
+  ('Std 6–8','Engineering habits: design, test, data, teamwork.'),
+  ('Std 9–12','Creation and careers: AI, automation, products, pitches.')],
+ [('Community problem project','A solution for a real local need, presented publicly.'),
+  ('Founder pitch day','Products costed, branded and defended before a panel.'),
+  ('Portfolio wall','Years of builds showing growth from Std 3 to Std 12.')],
+ 'What you see as principal: a school known for building the future — with evidence parents can touch.'),
+'free-skill-lab-demo':("Twenty minutes. The whole system, live.",
+ [('What you see','The composite lab model, toolkit levels, Std 3–12 curriculum map and trained-teacher system — explained for your school.'),
+  ('Who should attend','Principal, academic head and one science/computer teacher get the most from the session.'),
+  ('What we ask','Your grades, student strength, available space and board — so the plan fits your school.'),
+  ('What happens next','A school-specific layout and quote if you wish. No obligation, no pressure.')],
+ [('Minutes 0–5','The locked-lab problem and the closed-loop solution.'),
+  ('Minutes 5–15','Live builds, curriculum map and teacher model walkthrough.'),
+  ('Minutes 15–20','Your space, timetable and next-step planning.')],
+ [('Robot in motion','A student-style build explained level by level.'),
+  ('Curriculum map','Std 3–12 progression on one page.'),
+  ('Teacher model','How periods run without extra burden on your staff.')],
+ 'What you see as principal: enough in 20 minutes to decide with confidence. Email kriyaavid@gmail.com or comment LAB on @kriyaavid.'),
+}
+
+GUIDE_DETAILS['cbse-composite-skill-lab-requirements']=("Requirements, zone by zone — what to plan before you buy.",
+ [('What it is (and is not)','A composite skill lab is a timetable-ready space where several skill sectors run together — robotics, electronics, AI and coding, IoT, fabrication and digital safety. It is not a storeroom of boxes or a photo-day showpiece.'),
+  ('Space: 600 sq ft, or 2×400','Plan around 600 sq ft, or 2×400 sq ft where the board framework allows, for roughly a class section at a time with safe benching, storage, charging and display. Confirm your board’s current circular.'),
+  ('Equipment zones','Expect robotics benches, electronics and prototyping, coding/AI stations, IoT sensing, fabrication (3D printing) and supervised precision work — each with safety, storage and maintenance routines.'),
+  ('Teachers & documents','A trained teacher in the room every week, L1–L3 certification for your faculty, plus layout, equipment list, curriculum map and evidence files ready for management and inspection review.')],
+ [('Std 3–5 · Explore','Circuits, simple robots and block coding inside Kaushal Bodh / CT & AI themes.'),
+  ('Std 6–8 · Build','Robotics, sensors, Python basics and IoT models, one working build every few weeks.'),
+  ('Std 9–12 · Create/Innovate','AI, automation, fabrication and capstone products pitched to a panel. Timeline planning: schools are working toward 22 August 2027 in current CBSE guidance — confirm the latest circular.')],
+ [('Requirements audit','Room, grades, board, timetable and existing kits mapped before any BOQ.'),
+  ('Layout & BOQ','Itemised, school-specific bill of quantities — contact kriyaavid@gmail.com for price; no one-size quote.'),
+  ('Launch & evidence','Teacher certification, co-taught periods, portfolios and a term showcase.')],
+ 'How KRIYAAVID helps: audit, layout, equipment, Std 3–12 curriculum and trained teachers as one loop, so the lab you approve is the lab that runs every week. Start with a free 20-minute demo.')
+def guide_detail_html(slug):
+    d=GUIDE_DETAILS.get(slug)
+    if not d: return ''
+    heading,specs,timetable,projects,evidence=d
+    spec_html=''.join(f'<article class="spec reveal"><h3>{t}</h3><p>{x}</p></article>' for t,x in specs)
+    rows=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in timetable)
+    return f'''<section><div class="kicker reveal">Specifications · timetable · student work</div><h2 class="reveal">{heading}</h2><div class="spec-grid">{spec_html}</div><div class="table-wrap reveal"><table><thead><tr><th>Grade band / stage</th><th>Example timetable</th></tr></thead><tbody>{rows}</tbody></table></div><h3 class="reveal" style="margin-top:44px;font-size:1.6rem">Example student projects</h3>{cards([(t,x,'') for t,x in projects])}<p class="evidence reveal">{evidence}</p></section>'''
+GUIDE_IMG2={'cbse-composite-skill-lab-requirements':('18-student-microscope-lab.jpg','Planning space, zones and equipment before installation'),'composite-skill-lab':('18-student-microscope-lab.jpg','Measurement and observation in the composite lab'),'stem-lab-for-schools':('30-children-science-class.jpg','A science period with a trained teacher leading'),'robotics-lab-for-schools':('21-student-soldering-circuit.jpg','Wiring and soldering robot electronics safely'),'atl-tinkering-lab':('22-breadboard-wires-closeup.jpg','Breadboard prototyping in the tinkering lab'),'robot-kit-for-schools':('29-students-presenting-science.jpg','Students present the robot they built and coded'),'stem-kits-for-schools':('22-breadboard-wires-closeup.jpg','Toolkits matched to grade-wise build levels'),'ai-lab-for-schools':('23-girls-coding-laptop.jpg','Students coding AI projects together'),'iot-lab-for-schools':('26-hydroponics-greenhouse-india.jpg','Hydroponics and IoT sensing for smart farming'),'coding-curriculum-for-schools':('24-teacher-guiding-coding.jpg','A teacher guiding coding, pair by pair'),'kaushal-bodh':('29-students-presenting-science.jpg','Skill learning shown through student presentations'),'innovation-lab-for-schools':('30-children-science-class.jpg','Innovation periods inside the normal timetable'),'3d-printing-lab-for-schools':('25-3d-printing-precision.jpg','Precision parts printed in the FabBay'),'cybersecurity-for-students':('24-teacher-guiding-coding.jpg','Digital safety taught with teacher guidance'),'stem-teacher-training':('20-teacher-training-workshop.jpg','Hands-on teacher certification workshops'),'electronics-lab-for-schools':('21-student-soldering-circuit.jpg','Soldering circuits with safety routines'),'drone-lab-for-schools':('17-drone-flight-blue-sky.jpg','Drone flight, control and safety in club sessions'),'take-home-stem-kits':('28-solar-system-project-home.jpg','Take-home projects families can see and celebrate'),'skill-lab-setup-for-schools':('27-greenhouse-plant-check.jpg','Planning labs around real school spaces and needs'),'stem-education-india':('23-girls-coding-laptop.jpg','Future-ready students creating with technology'),'free-skill-lab-demo':('30-children-science-class.jpg','See a live skill period in your free demo')}
+
+# Page-specific FAQs for the 20 guides (2026-12-18): visible FAQ + FAQPage schema stay identical;
+# replaces the duplicated generic FAQ_STD on guide pages. Contact-for-price, no phone/address.
+def _gfaq(topic_q, topic_a, extra_q, extra_a):
+    return [(topic_q, topic_a), (extra_q, extra_a),
+            ('Which classes and boards is this for?','Std 3–12 for CBSE, ICSE and State Board schools, with grade-band projects from Explore (Std 3–5) to Innovate (Std 11–12). Confirm your board\u2019s current circular.'),
+            ('How much does it cost, and how do we start?','Pricing is school-specific \u2014 student strength, grades and scope decide the quote, so contact kriyaavid@gmail.com for price. Start with a free 20-minute demo; email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid.')]
+GUIDE_FAQS={
+'composite-skill-lab':_gfaq('What is a composite skill lab?','A single school lab where students learn skill subjects hands-on \u2014 robotics, electronics, AI, IoT and fabrication \u2014 with toolkits, a Std 3\u201312 curriculum and trained teachers, planned around 600 sq ft or 2\u00d7400 sq ft where the board framework allows.','Does KRIYAAVID only supply equipment?','No. KRIYAAVID brings the lab, STEM toolkits, curriculum and trained teachers as one system, so periods run every week instead of the lab staying locked.'),
+'stem-lab-for-schools':_gfaq('What does a STEM lab for schools include?','Benches and zones for robotics, coding, AI, IoT, electronics and 3D printing, plus grade-wise toolkits, curriculum and trained teachers for Std 3\u201312.','Can a STEM lab fit our existing room?','Usually yes \u2014 layout, storage, charging and safety are mapped to the room you have. Share your space in the free demo and we plan around it.'),
+'robotics-lab-for-schools':_gfaq('What do students do in a robotics lab?','Students design robot cars and devices, wire circuits, write code, test, fail and rebuild \u2014 progressing level by level from Std 3 to Std 12 with trained teachers.','Do teachers need prior robotics experience?','No. KRIYAAVID trained teachers co-teach in your timetable with L1\u2013L3 certification, so your staff carry zero extra burden.'),
+'atl-tinkering-lab':_gfaq('Is KRIYAAVID affiliated with Atal Innovation Mission?','No. Atal Tinkering Labs are an Atal Innovation Mission / NITI Aayog programme. KRIYAAVID is an independent partner supporting tinkering setup, toolkits, curriculum and teacher training; we make no government affiliation claim.','Our ATL exists but is underused. Can you help?','Yes \u2014 structured Std 3\u201312 projects, maintained toolkits and trained teachers turn an occasional-use space into weekly timetabled periods.'),
+'robot-kit-for-schools':_gfaq('What comes with a KRIYAAVID robot kit?','Grade-wise build guides, coding activities and trained-teacher support, so students finish working robots instead of half-built models.','Are robot kits for one class or the whole school?','Kits are levelled across Std 3\u201312 bands, so the same lab pathway grows with students year after year.'),
+'stem-kits-for-schools':_gfaq('What STEM kits do schools get?','Robotics, electronics, IoT, AI and 3D-printing toolkits matched to grade-wise build levels, with curriculum and trained teachers.','Are kits reusable across batches?','Yes \u2014 toolkits are organised for repeated timetabled use, with storage, charging and maintenance routines planned in.'),
+'ai-lab-for-schools':_gfaq('What do students learn in an AI lab?','Applied AI by building: devices that see, sense and report back, plus coding from blocks to Python, mapped across Std 3\u201312 grade bands.','Is AI taught only on screens?','No \u2014 AI concepts are tied to real devices and sensor data, so students test predictions against the physical world.'),
+'iot-lab-for-schools':_gfaq('What IoT projects do students build?','Sensor projects such as smart irrigation, air-quality and energy monitors that collect live data and trigger real actions.','Does IoT need advanced coding first?','No \u2014 students start with guided builds and block coding, then progress to Python and data dashboards by grade band.'),
+'coding-curriculum-for-schools':_gfaq('How does the coding curriculum progress?','Block coding in junior bands, then Python, robotics control, AI and IoT projects \u2014 each level ending in a working build, Std 3\u201312.','Does coding replace computer periods?','It strengthens them: computational thinking and coding are mapped to board themes and run inside the normal timetable.'),
+'kaushal-bodh':_gfaq('How does KRIYAAVID support Kaushal Bodh?','Skill-education themes are delivered through hands-on projects in regular periods, with trained teachers and documented student evidence. Confirm your board\u2019s current circular.','Does Kaushal Bodh add burden on our teachers?','No \u2014 KRIYAAVID trained teachers co-teach with ready lesson packs, so sessions run without extra load on your faculty.'),
+'innovation-lab-for-schools':_gfaq('What is an innovation lab in a school?','A timetabled space where students design, prototype, test and pitch real products \u2014 not a display room used once a term.','How is innovation assessed?','Through documented builds, portfolios and showcase presentations parents and principals can see.'),
+'3d-printing-lab-for-schools':_gfaq('What do students 3D print?','Custom parts and enclosures for their own devices \u2014 designed, printed, tested and improved in the FabBay.','Is 3D printing safe for younger students?','Yes, with adult-supervised precision zones, safety routines and grade-appropriate design tasks for Std 3\u201312.'),
+'cybersecurity-for-students':_gfaq('What cybersecurity do school students learn?','Digital safety, passwords, privacy, phishing awareness and safe online behaviour, taught age-appropriately across Std 3\u201312.','Is this hacking training?','No \u2014 it is defensive digital literacy and safe-device habits, with teacher guidance throughout.'),
+'stem-teacher-training':_gfaq('How are teachers trained?','L1\u2013L3 certification with hands-on benches and co-teaching in real periods, so no lab opens with an untrained teacher.','How long does certification take?','Training is planned around your timetable in small cohorts; scope is agreed after the free demo based on grades and subjects.'),
+'electronics-lab-for-schools':_gfaq('What electronics do students learn?','Circuits, breadboard prototyping, sensors and safe soldering with adult supervision, progressing by grade band Std 3\u201312.','Is soldering safe in school?','Yes, in supervised zones with PPE, magnifiers, e-stops and clear safety routines before any precision work.'),
+'drone-lab-for-schools':_gfaq('What do students learn with drones?','Flight control, coding, sensors and safety routines in club and lab sessions, progressed level by level.','Where do drones fly?','In designated safe areas under teacher supervision, following your school\u2019s rules and applicable regulations.'),
+'take-home-stem-kits':_gfaq('What are take-home STEM kits?','Guided builds students complete at home \u2014 wiring, code and safety sheet included \u2014 so families see homework that moves.','Do parents need technical knowledge?','No \u2014 guides are step-by-step for students, and teachers support the build in class before and after.'),
+'skill-lab-setup-for-schools':_gfaq('How is a skill lab set up, step by step?','Site study and layout approval, installation with safety and storage systems, teacher certification, then first timetabled periods and showcase.','How much space does setup need?','Plan around 600 sq ft, or 2\u00d7400 sq ft where the board framework allows; we map the plan to your actual room.'),
+'stem-education-india':_gfaq('Why STEM education in Indian schools now?','Skill education and computational thinking are now part of board expectations; hands-on labs turn that into weekly student evidence. Confirm current circulars.','Which boards does KRIYAAVID serve?','CBSE, ICSE and State Board schools, Std 3\u201312, including Kaushal Bodh and CT & AI themes.'),
+'cbse-composite-skill-lab-requirements':[('What space is needed for a CBSE composite skill lab?','Plan around 600 sq ft, or 2×400 sq ft where the board framework allows, with safe benching, storage and charging for a class section. Confirm the latest CBSE circular for your school.'),
+('What equipment is included?','Equipment zones for robotics, electronics, coding/AI, IoT, fabrication and digital safety, with toolkits matched to Std 3–12 grade bands and maintenance routines planned in.'),
+('Who teaches in the composite skill lab?','Trained KRIYAAVID co-teachers run periods alongside your faculty, who certify through L1–L3 — so the lab never depends on one person.'),
+('How much does a CBSE composite skill lab cost?','School-specific BOQ after a free demo: strength, grades, room readiness, zones and teacher model decide it. Contact kriyaavid@gmail.com for price.')],
+'free-skill-lab-demo':_gfaq('What happens in the free 20-minute demo?','The composite lab model, toolkit levels, Std 3\u201312 curriculum map and trained-teacher system, explained for your school\u2019s grades, space and board.','Who should attend the demo?','The principal, academic head and one science or computer teacher get the most from the session. No obligation afterwards.'),
+}
+
+# Reword repeated guide tail Qs per topic (visible = schema, same tuples)
+_GUIDE_SHORT={'composite-skill-lab':'a composite skill lab','stem-lab-for-schools':'a STEM lab','robotics-lab-for-schools':'a robotics lab','atl-tinkering-lab':'ATL tinkering support','robot-kit-for-schools':'robot kits','stem-kits-for-schools':'STEM toolkits','ai-lab-for-schools':'an AI lab','iot-lab-for-schools':'an IoT lab','coding-curriculum-for-schools':'the coding curriculum','kaushal-bodh':'Kaushal Bodh support','innovation-lab-for-schools':'an innovation lab','3d-printing-lab-for-schools':'a 3D printing lab','cybersecurity-for-students':'cybersecurity','stem-teacher-training':'STEM teacher training','electronics-lab-for-schools':'an electronics lab','drone-lab-for-schools':'a drone lab','take-home-stem-kits':'take-home STEM kits','skill-lab-setup-for-schools':'skill lab setup','stem-education-india':'STEM education','free-skill-lab-demo':'the free demo'}
+for _slug,_short in _GUIDE_SHORT.items():
+    _f=GUIDE_FAQS[_slug]
+    GUIDE_FAQS[_slug]=_f[:2]+[(f'Which classes and boards is {_short} for?',_f[2][1]),(f'How much does {_short} cost, and how do we start?',_f[3][1])]
+
+GUIDE_NEXT={
+'composite-skill-lab':'<p class="reveal">Ready for numbers? The <a href="../composite-lab/">skill lab proposal, quotation and compliance</a> page explains the itemised BOQ, and the <a href="../makerspace-manager/">My Lab workspace</a> shows how builds are tracked once the lab opens. Planning space and equipment first? Read the <a href="../cbse-composite-skill-lab-requirements/">CBSE composite skill lab requirements</a>, and see <a href="../free-skill-lab-demo/">what the 20-minute principal demo covers</a>.</p>',
+'stem-lab-for-schools':'<p class="reveal">Government schools should also see <a href="../csr-partners/">how CSR partners fund school labs</a>, while principals comparing scope can start with the <a href="../composite-lab/">proposal and compliance</a> route.</p>',
+'robotics-lab-for-schools':'<p class="reveal">Student builds and bench time are tracked in the <a href="../makerspace-manager/">makerspace manager</a>, and the term-wise project sequences are listed in the <a href="../catalog/">project catalog</a>. Add a <a href="../drone-lab-for-schools/">drone club as the showcase layer</a> once robotics levels are running.</p>',
+'atl-tinkering-lab':'<p class="reveal">A tinkering room stays alive when benches are booked and builds are evidenced — that is what the <a href="../makerspace-manager/">My Lab workspace</a> is for. Schools outside Karnataka can see <a href="../atl-tinkering-lab-india/">ATL support across India</a>.</p>',
+'robot-kit-for-schools':'<p class="reveal">The full term-wise sequences behind these kits are in the <a href="../catalog/">13-project catalog</a>, with prices shared school by school — contact for price. Robotics sits inside <a href="../stem-kits-for-schools/">the wider STEM toolkit</a> for every grade band.</p>',
+'stem-kits-for-schools':'<p class="reveal">See the actual builds in the <a href="../catalog/">take-home project catalog</a>, or how kits continue at home with <a href="../take-home-stem-kits/">take-home STEM kits</a>.</p>',
+'ai-lab-for-schools':'<p class="reveal">Try the thinking first in the <a href="../ai-ct-lab/">AI &amp; CT playground</a>, and see how students stay safe online in the <a href="../cybersecurity-for-students/">cybersecurity curriculum</a>, with <a href="../iot-lab-for-schools/">devices that sense and report back</a>.</p>',
+'iot-lab-for-schools':'<p class="reveal">IoT projects pair naturally with <a href="../electronics-lab-for-schools/">electronics benches</a> and safe-device habits from the <a href="../cybersecurity-for-students/">cybersecurity curriculum</a> — then take sensing airborne with <a href="../drone-lab-for-schools/">sensors that fly</a>.</p>',
+'coding-curriculum-for-schools':'<p class="reveal">Younger students can start with the playable <a href="../ai-ct-lab/">computational-thinking games</a>; older bands add <a href="../cybersecurity-for-students/">cybersecurity and digital safety</a>.</p>',
+'kaushal-bodh':'<p class="reveal">Kaushal Bodh periods run best inside a <a href="../composite-skill-lab/">composite skill lab</a> with <a href="../teacher-training/">certified, co-teaching faculty</a> — no extra burden on your staff. Board planning starts with the <a href="../cbse-composite-skill-lab-requirements/">CBSE lab requirements</a>, inside wider <a href="../stem-education-india/">STEM education across boards</a>.</p>',
+'innovation-lab-for-schools':'<p class="reveal">Innovation needs a system behind the room: <a href="../makerspace-manager/">bench booking and build tracking</a>, plus an <a href="../incubation/">incubation pipeline</a> that ends on a showcase stage, built on <a href="../stem-lab-for-schools/">the STEM lab underneath the innovation room</a>.</p>',
+'3d-printing-lab-for-schools':'<p class="reveal">Printers and precision machines are booked and safety-gated through the <a href="../makerspace-manager/">makerspace manager</a>, so FabBay time is fair across sections.</p>',
+'cybersecurity-for-students':'<p class="reveal">Cybersecurity sits inside the wider <a href="../ai-lab-for-schools/">AI and coding curriculum</a> for Std 3–12, taught by trained teachers in regular periods.</p>',
+'stem-teacher-training':'<p class="reveal">Schools that want the full certification pathway can compare the <a href="../teacher-training/">teacher training academy</a> — L1 to L3, hands-on and small-cohort.</p>',
+'electronics-lab-for-schools':'<p class="reveal">Electronics benches feed directly into <a href="../iot-lab-for-schools/">IoT projects</a> and club builds like the <a href="../drone-lab-for-schools/">drone lab</a>.</p>',
+'drone-lab-for-schools':'<p class="reveal">Drone clubs work best as the showcase layer of a <a href="../robotics-lab-for-schools/">robotics lab</a>, with builds documented term by term.</p>',
+'take-home-stem-kits':'<p class="reveal">Every take-home sequence comes from the <a href="../catalog/">project catalog</a> — 13 builds planned like a curriculum, not picked like toys.</p>',
+'skill-lab-setup-for-schools':'<p class="reveal">Before installation comes paperwork: the <a href="../composite-lab/">proposal, quotation and compliance</a> page covers the BOQ and documentation. Funded routes for government schools are on the <a href="../csr-partners/">CSR partners</a> page.</p>',
+'stem-education-india':'<p class="reveal">Start with <a href="../stem-lab-for-schools/">what a STEM lab includes</a>, then see <a href="../locations/">where KRIYAAVID works with schools</a>, and how <a href="../csr-partners/">CSR funding</a> brings the same labs to government schools.</p>',
+'cbse-composite-skill-lab-requirements':'<p class="reveal">Next step: the <a href="../composite-lab/">proposal, quotation and compliance</a> page turns these requirements into an itemised BOQ, and <a href="../skill-lab-setup-for-schools/">lab setup and installation</a> covers what happens on site. Karnataka schools can also see <a href="../composite-skill-lab-karnataka/">district planning</a>.</p>',
+'free-skill-lab-demo':'<p class="reveal">After the demo, most principals ask for the <a href="../composite-lab/">itemised proposal</a> or browse the <a href="../catalog/">project catalog</a> with their academic team.</p>'}
+for i,(slug,title,desc,h1,intro,img) in enumerate(GUIDES):
+    img2,cap2=GUIDE_IMG2.get(slug,(img,title))
+    kws=json.load(open(os.path.expanduser('~/workspace/kriyaavid/seo/page-meta-keywords.json'))).get(slug) or KEYWORDS[i*10:(i+1)*10]
+    _rel={'cbse-composite-skill-lab-requirements':['composite-skill-lab','skill-lab-setup-for-schools','kaushal-bodh'],'composite-skill-lab':['cbse-composite-skill-lab-requirements','skill-lab-setup-for-schools','robotics-lab-for-schools'],'stem-lab-for-schools':['composite-skill-lab','innovation-lab-for-schools','stem-education-india'],'robotics-lab-for-schools':['robot-kit-for-schools','drone-lab-for-schools','composite-skill-lab'],'atl-tinkering-lab':['innovation-lab-for-schools','composite-skill-lab','3d-printing-lab-for-schools'],'robot-kit-for-schools':['robotics-lab-for-schools','stem-kits-for-schools','take-home-stem-kits'],'stem-kits-for-schools':['robot-kit-for-schools','take-home-stem-kits','electronics-lab-for-schools'],'ai-lab-for-schools':['coding-curriculum-for-schools','iot-lab-for-schools','cybersecurity-for-students'],'iot-lab-for-schools':['electronics-lab-for-schools','ai-lab-for-schools','robotics-lab-for-schools'],'coding-curriculum-for-schools':['ai-lab-for-schools','kaushal-bodh','robotics-lab-for-schools'],'kaushal-bodh':['composite-skill-lab','coding-curriculum-for-schools','stem-teacher-training'],'innovation-lab-for-schools':['atl-tinkering-lab','3d-printing-lab-for-schools','stem-education-india'],'3d-printing-lab-for-schools':['innovation-lab-for-schools','composite-skill-lab','electronics-lab-for-schools'],'cybersecurity-for-students':['ai-lab-for-schools','coding-curriculum-for-schools','stem-education-india'],'stem-teacher-training':['kaushal-bodh','composite-skill-lab','coding-curriculum-for-schools'],'electronics-lab-for-schools':['iot-lab-for-schools','robotics-lab-for-schools','stem-kits-for-schools'],'drone-lab-for-schools':['robotics-lab-for-schools','innovation-lab-for-schools','robot-kit-for-schools'],'take-home-stem-kits':['stem-kits-for-schools','robot-kit-for-schools','coding-curriculum-for-schools'],'skill-lab-setup-for-schools':['composite-skill-lab','free-skill-lab-demo','atl-tinkering-lab'],'stem-education-india':['stem-lab-for-schools','stem-teacher-training','kaushal-bodh'],'free-skill-lab-demo':['composite-skill-lab','skill-lab-setup-for-schools','robotics-lab-for-schools']}
+    _by={g[0]:g for g in GUIDES}; related=[_by[x] for x in _rel.get(slug,[])] or [GUIDES[(i+1)%20],GUIDES[(i+2)%20],GUIDES[(i+3)%20]]
+    body=f"""<section><div class="split"><div class="reveal"><div class="kicker">KRIYAAVID Guide · Std 3–12 · India</div><h2>What your school gets.</h2><p class="lead">One accountable partner for the lab, the kits, the curriculum and the teachers — planned around your timetable, your board and your students.</p>
+<a class="btn dark-btn" href="../free-demo/">Book a free demo →</a>{('<p style="margin-top:18px">Planning in Karnataka? See the <a href="../composite-skill-lab-karnataka/">CBSE composite skill lab in Karnataka</a>, <a href="../locations/bengaluru/">Bengaluru schools</a> and <a href="../locations/">all locations</a> pages for districts, space and timeline planning.</p>' if slug in ('composite-skill-lab','skill-lab-setup-for-schools','stem-lab-for-schools','robotics-lab-for-schools') else ('<p style="margin-top:18px">See also <a href="../atl-tinkering-lab-india/">ATL &amp; tinkering lab support in India</a> and the <a href="../composite-skill-lab-karnataka/">Karnataka composite lab</a> page.</p>' if slug=='atl-tinkering-lab' else ''))}</div>{fig('../',img,title)}</div></section>
+<section><div class="kicker reveal">One closed loop</div><h2 class="reveal">Lab + toolkits + curriculum + teachers.</h2>
+{cards([('Std 3–5 · Explore','Circuits, simple robots, block coding and first builds — wonder, wired.',''),
+('Std 6–8 · Build','Robotics, sensors, Python basics and IoT models that solve real problems.',''),
+('Std 9–10 · Create','AI, automation, 3D fabrication and product projects, pitched like founders.',''),
+('Std 11–12 · Innovate','Edge AI, cybersecurity, capstone products and career pathways.','')])}</section>
+<section><div class="kicker reveal">How it runs in your school</div><h2 class="reveal">From first period to showcase,<br>without extra burden.</h2>
+<p class="lead reveal">KRIYAAVID is delivered as one working system — not equipment dropped at your gate. Here is what a school actually experiences, term by term.</p>
+{cards([
+('1 · Plan together','We map your grades, board, available space and timetable, then design the lab and curriculum around your school — not a template.',''),
+('2 · Set up & train','Benches, zones, safety and storage are installed inspection-ready, while your teachers certify through L1–L3 with hands-on practice.',''),
+('3 · Co-teach every week','Trained KRIYAAVID teachers run skill periods alongside your faculty, so sessions happen even when your staff are stretched.',''),
+('4 · Build & document','Students design, build, code and test real devices each term, with evidence and portfolios parents can see at PTM.',''),
+('5 · Showcase & pitch','Work ends on a stage: students cost, brand and present their products to principals, parents and panels.',''),
+('6 · Review & grow','Termly reviews of builds, attendance and outcomes, with the next level planned for every grade band.','')])}
+<p class="reveal" style="margin-top:26px">Pricing is school-specific — it depends on student strength, grades and scope. <a href="mailto:kriyaavid@gmail.com">Email kriyaavid@gmail.com</a> for a transparent quote, or book the free 20-minute demo and see the system working first.</p></section>
+{guide_detail_html(slug)}
+<section>{GUIDE_NEXT.get(slug,'')}</section>
+<section><div class="split">{fig('../',img2,cap2)}<div class="reveal"><div class="kicker">In practice</div><h2>What it looks like in school.</h2><p class="lead">{cap2}. Sessions run in regular periods with trained teachers, documented builds and a showcase at the end of term.</p><a class="btn dark-btn" href="../free-demo/">See it in a free demo →</a></div></div></section>
+<section><div class="kicker reveal">Keep exploring</div><h2 class="reveal">More KRIYAAVID guides.</h2>
+{cards([(r[1],r[2],f'<a href="../{r[0]}/">Read guide →</a>') for r in related])}</section>
+{faq_html(GUIDE_FAQS.get(slug,FAQ_STD))}{cta_dark('../')}"""
+    page(slug+'/',title,desc,body,h1,intro,img,title,keywords=kws,faq=GUIDE_FAQS.get(slug,FAQ_STD))
+
+hub='<section><div class="kicker reveal">Plan, fund &amp; run the lab</div><h2 class="reveal">Start with the decision<br>in front of you.</h2><p class="lead reveal">The guides below explain the teaching. These pages cover the decision around it — proposal, funding, tracking and where we work.</p>'+cards([('Proposal, quotation &amp; compliance','Itemised BOQ, tender documentation and board-framework planning for management review.','<a href="../composite-lab/">Proposal &amp; compliance →</a>'),('Project catalog','13 term-wise STEM builds with BOM, wiring and code — contact for price.','<a href="../catalog/">Browse the catalog →</a>'),('Makerspace manager','Bench booking, safety gates, build evidence and student portfolios in My Lab.','<a href="../makerspace-manager/">My Lab workspace →</a>'),('CSR &amp; partners','Adopt-a-lab, kit grants and mentor hours that fund labs for government schools.','<a href="../csr-partners/">Fund a school lab →</a>'),('Karnataka &amp; Bengaluru','District and city planning for composite skill labs, Std 3–12.','<a href="../composite-skill-lab-karnataka/">Karnataka page →</a>'),('Locations &amp; ATL in India','Where KRIYAAVID works, and tinkering-lab support for schools across India.','<a href="../locations/">All locations →</a>')])+'</section><section><div class="kicker reveal">Guides for principals & teachers</div><h2 class="reveal">Everything you need to decide,<br>answered straight.</h2><p class="lead reveal">Twenty-one practical guides on labs, kits, curriculum and teacher training — each one grounded in the same closed loop: lab, toolkits, Std 3–12 curriculum and trained teachers.</p>'+cards([(g[1],g[2],f'<a href="../{g[0]}/">Read guide →</a>') for g in GUIDES])+'</section>'+cta_dark('../')
+page('seo/','KRIYAAVID Guides — STEM & Skill Labs Std 3–12','KRIYAAVID guides: composite skill lab, robot kit, ATL tinkering lab, STEM lab, AI lab, Kaushal Bodh and more for Std 3–12 schools in India.',hub+faq_html(PAGE_FAQS['seo/']),'KRIYAAVID <em>guides.</em>','Practical answers for principals, teachers and parents — one working system behind every guide.','03-children-robotics-together.jpg','Students building together',keywords=KEYWORDS[:10],faq=PAGE_FAQS['seo/'],service=False)
+
+# ================= KARNATAKA / BENGALURU / ATL-INDIA PAGES (approved 2026-12-17) =================
+KA_AREAS='Bengaluru, Mysuru, Hubballi, Mangaluru, Belagavi, Davanagere, Ballari, Kalaburagi, Shivamogga, Tumakuru, Chikkamagaluru and Chitradurga'
+def loc_body(rel,short,cards_items,extra,faq):
+    return f"""<section><div class="kicker reveal">Short answer for principals</div><h2 class="reveal">What KRIYAAVID does here.</h2><p class="lead reveal">{short}</p><p class="reveal" style="color:#5a6478;font-size:.92rem">By the KRIYAAVID team · Updated 18 December 2026 · Service-area team — demos start online, visits on request. Confirm your board’s current circular.</p></section>
+<section><div class="kicker reveal">One closed loop</div><h2 class="reveal">Lab + toolkits + curriculum + teachers.</h2>{cards(cards_items)}</section>
+{extra}
+<section><div class="kicker reveal">Grade bands</div><h2 class="reveal">Std 3–12, level by level.</h2>{cards([('Std 3–5 · Explore','Circuits, simple robots, block coding and first builds — wonder, wired.',''),('Std 6–8 · Build','Robotics, sensors, Python basics and IoT models that solve real problems.',''),('Std 9–10 · Create','AI, automation, 3D fabrication and product projects, pitched like founders.',''),('Std 11–12 · Innovate','Edge AI, cybersecurity, capstone products and career pathways.','')])}</section>
+{faq_html(faq)}{cta_dark(rel)}"""
+KA_FAQ=[('Does KRIYAAVID serve schools across Karnataka?','Yes — KRIYAAVID is a service-area team serving Karnataka schools including '+KA_AREAS+'. Start with a free 20-minute video demo; on-campus visits are arranged on request for qualified schools. We do not claim a branch office in every district.'),
+('What space does a composite skill lab need?','Plan around 600 sq ft, or 2×400 sq ft where the board framework allows. Confirm your board’s current circular; we map benching, storage, charging, safety and section rotation to the room you actually have.'),
+('What is the CBSE composite lab timeline?','Schools are planning toward the 22 Aug 2027 composite skill lab timeline in current CBSE skill-education guidance. Confirm the latest circular for your school — KRIYAAVID helps with layout, equipment, curriculum and teacher readiness either way.'),
+('Which boards and classes are covered?','Std 3–12 for CBSE, ICSE and State Board schools, including Kaushal Bodh and Computational Thinking & AI themes.'),
+('How much does a composite skill lab in Karnataka cost?','Pricing is school-specific — student strength, grades covered and scope decide the BOQ. Contact kriyaavid@gmail.com for price after the free demo; we do not publish one-size prices.'),
+('Do you serve schools in Davanagere?','Yes — Davanagere is in our Karnataka service area, with Shivamogga, Chikkamagaluru and Chitradurga. Setup and training happen at your school; there is no walk-in office to visit.'),('How do we start?','Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid. Open daily 12:00 AM–11:30 PM.')]
+ka_extra=f"""<section><div class="split"><div class="reveal"><div class="kicker">Karnataka service areas</div><h2>From Bengaluru to Chitradurga.</h2><p class="lead">KRIYAAVID serves schools in {KA_AREAS}, and across South India on enquiry. Demos start online so your principal team can judge the system before any visit is planned.</p><p>District schools often ask a different question from Bengaluru campuses: can one lab serve many sections with the teachers we already have? That is exactly what the trained-teacher co-teaching model is built for — your faculty certify L1–L3 while KRIYAAVID teachers run periods with them.</p><a class="btn dark-btn" href="../locations/bengaluru/">Bengaluru schools →</a> <a class="btn dark-btn" href="../composite-skill-lab/">Composite lab guide →</a> <a class="btn dark-btn" href="../cbse-composite-skill-lab-requirements/">CBSE requirements →</a><p>District government schools can also explore <a href="../csr-partners/">CSR-funded lab routes</a>, and every build is tracked in the <a href="../makerspace-manager/">My Lab workspace</a> parents see at PTM.</p></div>{fig('../','06-teacher-students-robotics-table.jpg','Teacher and students building robotics together in Karnataka')}</div></section>
+<section><div class="kicker reveal">Karnataka sectors · deadline · space</div><h2 class="reveal">Built for Karnataka’s strengths.</h2><p class="lead reveal">Karnataka schools sit inside India’s IT, electronics, aerospace and startup ecosystem — so sector choices should connect to that world: AI and IT/ITES, electronics and mechatronics, robotics and automation, design thinking and fabrication. Schools are planning composite labs toward <b>22 August 2027</b> in current CBSE skill-education guidance (confirm the latest circular), in <b>600 sq ft, or 2×400 sq ft</b> where the framework allows, for roughly a class section at a time with safe benching, storage and charging.</p>{cards([('AI & IT/ITES','Coding, CT & AI projects, data and automation students can explain.','<a href="../ai-lab-for-schools/">AI lab →</a>'),('Electronics & mechatronics','Circuits, sensors, motors and embedded builds, level by level.','<a href="../electronics-lab-for-schools/">Electronics lab →</a>'),('Robotics & automation','Robot cars, arms and IoT systems designed, coded and tested.','<a href="../robotics-lab-for-schools/">Robotics lab →</a>'),('Design & fabrication','Sketch, CAD, 3D print, finish and pitch a real product.','<a href="../3d-printing-lab-for-schools/">FabBay →</a>')])}</section>
+<section><div class="kicker reveal">Planning & quote</div><h2 class="reveal">BOQ-based, no invented price.</h2>{cards([('1 · Audit','Grades, board, room, timetable and existing kits — what to keep, what to add.',''),('2 · Layout','600 sq ft or 2×400 planning: zones, safety, storage, charging, display.',''),('3 · BOQ quote','Itemised, school-specific quote. Contact for price — a 300-student school is not quoted like a 3,000-student campus.','')])}</section>"""
+page('composite-skill-lab-karnataka/','CBSE Composite Skill Lab in Karnataka Std 3–12',
+'CBSE composite skill lab setup in Karnataka Std 3–12: 600 sq ft or 2×400 planning, toolkits, curriculum, trained teachers. Plan for 22 Aug 2027 — free demo.',
+loc_body('../','KRIYAAVID builds and runs composite skill labs for Std 3–12 schools in Karnataka — robotics, AI, IoT, electronics, 3D printing and cybersecurity — with STEM toolkits, curriculum and trained teachers as one system, so the lab never stays locked between inspections or exhibitions.',
+[('Composite lab setup','Benches, zones, safety and storage planned for your room and section strength.','<a href="../composite-lab/">Lab blueprint →</a>'),('STEM toolkits','Robot kits, electronics, IoT and FabBay builds matched to every grade band.','<a href="../catalog/">Project catalog →</a>'),('Curriculum Std 3–12','Kaushal Bodh and CT & AI themes inside regular periods, CBSE/ICSE/State Board.','<a href="../kaushal-bodh/">Kaushal Bodh →</a>'),('Trained teachers','Co-teaching plus L1–L3 certification — zero extra burden on your staff.','<a href="../teacher-training/">Teacher training →</a>')],
+ka_extra,KA_FAQ),
+'Composite Skill Lab for <em>Karnataka Schools</em>','Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka — one working system, not locked boxes.','01-robotics-students-project.jpg','Students building robotics in a composite skill lab',
+keywords=['composite skill lab Karnataka','composite skill lab Bengaluru','CBSE composite skill lab Karnataka','STEM lab Karnataka','robotics lab Karnataka','skill lab Davanagere','skill lab Shivamogga','skill lab Chikkamagaluru','skill lab Chitradurga','KRIYAAVID Karnataka'],faq=KA_FAQ)
+
+ATL_FAQ=[('Is KRIYAAVID affiliated with Atal Innovation Mission?','No. Atal Tinkering Labs are an Atal Innovation Mission / NITI Aayog programme. KRIYAAVID is an independent school-lab partner that supports tinkering setup, toolkits, curriculum and teacher training; we make no government affiliation claim.'),
+('Can you help if our ATL already exists but is underused?','Yes. The free demo includes an audit of your room, kits and timetable, then a plan to fold existing equipment into weekly Std 3–12 periods with trained teachers.'),
+('Can a school without an ATL still build a tinkering lab?','Yes. KRIYAAVID sets up composite skill and tinkering spaces for CBSE, ICSE and State Board schools, and aligns projects to Kaushal Bodh and CT & AI themes. Confirm your board or ATL obligations for your school.'),
+('Which classes use the tinkering lab?','Std 3–12, level by level: Explore, Build, Create, Innovate.'),
+('How much does ATL / tinkering lab support cost?','School-specific BOQ after audit. Contact kriyaavid@gmail.com for price and a free demo.'),
+('Where do you serve?','Karnataka and South India first — including '+KA_AREAS+' — and schools across India on enquiry. Demos start online.')]
+atl_extra=f"""<section><div class="kicker reveal">New room or quiet room</div><h2 class="reveal">Already have an ATL?<br>Make it a daily innovation space.</h2><p class="lead reveal">Most tinkering labs go quiet after inauguration because no timetable, curriculum or trained teacher owns them. KRIYAAVID audits what your school already has, fills the kit and curriculum gaps for Std 3–12, and co-teaches until your own faculty run the room with confidence. For schools anywhere in India that already have — or are setting up — a tinkering space, the aim is the same: used every week, not once a term.</p><p class="reveal">Compare the <a href="../atl-tinkering-lab/">ATL tinkering lab guide</a> for how periods run, or the <a href="../composite-skill-lab/">composite skill lab blueprint</a> if your board planning points that way.</p></section>
+<section><div class="split">{fig('../','07-teens-robotics-teamwork.jpg','Students tinkering and prototyping as a team')}<div class="reveal"><div class="kicker">Honest ATL positioning</div><h2>Support, not affiliation.</h2><p class="lead">ATL is a government programme; schools need a partner who makes the room run every week. KRIYAAVID supports setup, maintained toolkits, structured projects and teacher confidence — without claiming to be AIM, NITI Aayog or any board.</p><a class="btn dark-btn" href="../atl-tinkering-lab/">ATL guide →</a> <a class="btn dark-btn" href="../composite-skill-lab-karnataka/">Karnataka composite lab →</a></div></div></section>"""
+page('atl-tinkering-lab-india/','ATL Tinkering Lab in India Std 3–12',
+'ATL and tinkering lab support for schools in India — setup, STEM toolkits, Std 3–12 curriculum and trained teachers. Free demo: kriyaavid@gmail.com',
+loc_body('../','KRIYAAVID helps Indian schools set up and actually run ATL-style tinkering labs — robotics, electronics, IoT, 3D printing and coding projects for Std 3–12, with toolkits, curriculum and trained teachers, whether your tinkering room is new, planned or currently locked.',
+[('New tinkering setup','Room, benches, safety, storage and starter toolkits planned inspection-ready.','<a href="../skill-lab-setup-for-schools/">Lab setup →</a>'),('Revive an underused ATL','Audit existing kits, repair the timetable, restart weekly student projects.','<a href="../atl-tinkering-lab/">ATL guide →</a>'),('Projects Std 3–12','Design, build, code, test, pitch — documented evidence every term.','<a href="../innovation-lab-for-schools/">Innovation lab →</a>'),('Teacher training','Co-teaching and L1–L3 certification so periods never depend on one teacher.','<a href="../stem-teacher-training/">Teacher training →</a>')],
+atl_extra,ATL_FAQ),
+'ATL & Tinkering Lab Support for <em>Indian Schools</em>','A tinkering lab students use every week — setup, kits, curriculum and teachers as one system.','07-teens-robotics-teamwork.jpg','Students prototyping together in a tinkering lab',
+keywords=['ATL tinkering lab India','Atal Tinkering Lab setup support','tinkering lab for schools India','ATL lab Karnataka','tinkering lab Bengaluru','STEM tinkering lab vendor India','KRIYAAVID ATL'],faq=ATL_FAQ)
+
+LOC_FAQ=[('Does KRIYAAVID have an office in my city?','KRIYAAVID is a service-area team focused on Karnataka and South India, serving schools across India on enquiry. Demos start online; on-campus visits are arranged on request for qualified schools. Email kriyaavid@gmail.com and we will explain coverage for your city honestly.'),
+('Which areas are served first?','Karnataka first — '+KA_AREAS+' — then South India (Tamil Nadu, Kerala, Telangana, Andhra Pradesh, Puducherry) and North India school cities on enquiry.'),
+('How do we start?','Book the free 20-minute demo by email or comment LAB on Instagram @kriyaavid. Contact for price — quotes are school-specific.'),('Which boards and classes are covered in each area?','Std 3–12 for CBSE, ICSE and State Board schools, including Kaushal Bodh and Computational Thinking & AI themes, planned around your timetable.')]
+loc_extra=f"""<section><div class="kicker reveal">Start here</div><h2 class="reveal">Bengaluru first. Karnataka next.<br>India on enquiry.</h2>{cards([('Bengaluru schools','Composite skill labs for Bengaluru CBSE, ICSE and State Board schools, zone by zone.','<a href="bengaluru/">Bengaluru page →</a>'),('Karnataka districts','Davanagere, Shivamogga, Chikkamagaluru, Chitradurga, Mysuru, Hubballi and more.','<a href="../composite-skill-lab-karnataka/">Karnataka page →</a>'),('ATL & tinkering — India','Tinkering lab setup and revival support for schools across India.','<a href="../atl-tinkering-lab-india/">ATL India page →</a>')])}
+<p class="reveal">Wherever your school is, planning starts the same way: the <a href="../cbse-composite-skill-lab-requirements/">CBSE composite skill lab requirements</a> for space and timeline, then an itemised <a href="../composite-lab/">proposal and quotation</a> for your grades and room. City pages are only published where KRIYAAVID genuinely serves schools — everywhere else, the online demo is the honest first step.</p><p class="lead reveal">South India service areas also include Chennai, Coimbatore, Hyderabad, Kochi, Thiruvananthapuram, Vijayawada and Puducherry on enquiry; North India principals can start with the same online demo. What travels everywhere is the closed loop: lab, toolkits, Std 3–12 curriculum and trained teachers.</p></section>"""
+page('locations/','Skill Lab Locations — Karnataka & South India',
+'KRIYAAVID serves Std 3–12 schools across Karnataka and South India with composite skill labs, toolkits and trained teachers. Free demo: kriyaavid@gmail.com',
+loc_body('../','KRIYAAVID builds composite skill labs for Std 3–12 schools — Bengaluru and Karnataka first, South India next, and schools across India on enquiry — with the lab, STEM toolkits, curriculum and trained teachers working as one system.',
+[('Bengaluru','Home ground: online demo first, campus visit on request.','<a href="bengaluru/">Bengaluru →</a>'),('Karnataka','District schools served on the same closed-loop model.','<a href="../composite-skill-lab-karnataka/">Karnataka →</a>'),('South India','Tamil Nadu, Kerala, Telangana, Andhra Pradesh, Puducherry on enquiry.',''),('India','North India principals start with the free online demo.','<a href="../free-demo/">Free demo →</a>')],
+loc_extra,LOC_FAQ),
+'Where KRIYAAVID Works <em>With Schools</em>','Service areas, honestly stated — no fake offices, no invented addresses.','03-children-robotics-together.jpg','Students building robotics together',
+keywords=['STEM lab locations India','composite skill lab Karnataka','composite skill lab Bengaluru','STEM lab South India','KRIYAAVID locations'],faq=LOC_FAQ)
+
+BLR_FAQ=[('Does KRIYAAVID have an office in Bengaluru?','We are a service-area provider, not a walk-in office: demos start online, and our team sets up and supports labs at Bengaluru schools, with campus visits arranged on request. Email kriyaavid@gmail.com to book the free 20-minute demo.'),('Do you visit schools in Bengaluru?','Yes — start with the free 20-minute video demo, then on-campus visits and installation are arranged on request once scope is clear. Email kriyaavid@gmail.com with your zone and grades.'),
+('Which Bengaluru zones do you serve?','Whitefield and the east corridor, Electronic City and Hosur Road, Sarjapur–HSR, Hebbal–Yelahanka, Peenya–Yeshwanthpur, and Bengaluru Rural towns including Devanahalli, Doddaballapur, Hosakote and Nelamangala — online demo first, visit on request.'),
+('We already have robotics kits. Can you use them?','Usually yes. The demo audit folds working equipment into one composite plan instead of duplicating it.'),
+('What does a composite skill lab cost in Bengaluru?','School-specific BOQ by strength, grades and scope. Contact kriyaavid@gmail.com for price after the free demo.'),('Do you serve ICSE and State Board schools in Bengaluru?','Yes — Std 3–12 across CBSE, ICSE and State Board, planned around your timetable, section strength and board themes.')]
+blr_extra=f"""<section><div class="kicker reveal">Bengaluru campus reality</div><h2 class="reveal">Built for how Bengaluru<br>campuses actually run.</h2><p class="lead reveal">Bengaluru schools juggle large section strength, tight timetables and parents who ask what their child built this month. KRIYAAVID plans benching, storage, charging and section rotation for the room you have, runs periods with trained co-teachers so your faculty are not overloaded, and tracks every build in the My Lab workspace parents see at PTM.</p><p class="reveal">Start with a demo, not a sales visit: a free 20-minute online walkthrough of the lab, the Std 3–12 curriculum map and the teacher model. On-campus visits are arranged on request for qualified schools — we do not claim a walk-in office in every neighbourhood. See <a href="../../composite-skill-lab-karnataka/">composite labs across Karnataka</a> for district planning.</p></section>
+<section><div class="split"><div class="reveal"><div class="kicker">Bengaluru zones</div><h2>One city, different campuses.</h2><p class="lead">Whitefield parents judge STEM by visible student work. Electronic City schools need electronics and IoT depth inside the timetable. Sarjapur–HSR campuses are growing grade by grade. Hebbal–Yelahanka and Peenya–Yeshwanthpur schools plan around space and section strength. The lab plan changes; the closed loop does not.</p><a class="btn dark-btn" href="../../composite-skill-lab-karnataka/">Karnataka page →</a> <a class="btn dark-btn" href="../">All locations →</a><p>Bengaluru principals usually ask next about the <a href="../../composite-lab/">itemised proposal and quotation</a> — that page explains exactly what management receives, checked against the <a href="../../cbse-composite-skill-lab-requirements/">CBSE composite skill lab requirements</a>.</p></div>{fig('../../','10-students-laptops-teacher.jpg','Bengaluru students coding with a trained teacher')}</div></section>"""
+page('locations/bengaluru/','CBSE Composite Skill Lab in Bengaluru Std 3–12',
+'CBSE composite skill lab in Bengaluru Std 3–12: setup, STEM toolkits, curriculum, trained teachers, 600 sq ft planning. Free 20-min demo: kriyaavid@gmail.com',
+loc_body('../../','KRIYAAVID sets up and runs composite skill labs for Bengaluru schools Std 3–12 — robotics, AI, IoT, electronics and cybersecurity in regular periods, with toolkits, curriculum and trained teachers, for CBSE, ICSE and State Board campuses across the city.',
+[('Board-mix ready','CBSE, ICSE and State Board sections, Kaushal Bodh and CT & AI themes.','<a href="../../kaushal-bodh/">Kaushal Bodh →</a>'),('Section rotation planned','Many sections per grade? Batching, storage and charging planned before equipment arrives.','<a href="../../composite-lab/">Lab blueprint →</a>'),('Evidence parents see','Showcases, product pitches and portfolios — not marks alone.','<a href="../../incubation/">Incubation →</a>'),('Trained teachers','Co-teaching and L1–L3 certification, zero extra burden.','<a href="../../teacher-training/">Teacher training →</a>')],
+blr_extra,BLR_FAQ),
+'A Composite Skill Lab for <em>Bengaluru Schools</em>','Whitefield to Electronic City, Sarjapur–HSR to Hebbal — a lab that runs every week.','10-students-laptops-teacher.jpg','Students coding with teacher guidance in Bengaluru',
+keywords=['composite skill lab Bengaluru','STEM lab Bengaluru','robotics lab Bengaluru','tinkering lab Bengaluru','skill lab Whitefield','STEM lab Electronic City','robotics lab Sarjapur HSR','KRIYAAVID Bengaluru'],faq=BLR_FAQ)
+
+# sitemap / robots / llms / manifest
+LLMS_LABELS={'':'Home — Composite Skill Labs & STEM Toolkits Std 3–12','catalog/':'Take-Home Project Catalog — 13 STEM Kits','composite-lab/':'Skill Lab Proposal & Compliance Support','ai-ct-lab/':'AI & CT Lab — Computational Thinking Games','teacher-training/':'STEM Teacher Training Academy for Schools','incubation/':'Research & Incubation Hub','makerspace-manager/':'Makerspace Manager — My Lab','csr-partners/':'CSR & Partners — Funded School Labs','about/':'About KRIYAAVID — Composite Skill Labs Std 3–12','free-demo/':'Free Skill Lab Demo for Schools','contact/':'Contact KRIYAAVID — Free Skill Lab Demo Std 3–12','faq/':'KRIYAAVID FAQ — Composite Skill Labs Std 3–12','seo/':'KRIYAAVID Guides — STEM & Skill Labs Std 3–12','composite-skill-lab-karnataka/':'CBSE Composite Skill Lab in Karnataka Std 3–12','atl-tinkering-lab-india/':'ATL Tinkering Lab in India Std 3–12','locations/':'Skill Lab Locations — Karnataka & South India','locations/bengaluru/':'CBSE Composite Skill Lab in Bengaluru Std 3–12'}
+LLMS_LABELS.update({g[0]+'/':g[1] for g in GUIDES})
+urls=['','catalog/','composite-lab/','ai-ct-lab/','teacher-training/','incubation/','makerspace-manager/','csr-partners/','about/','free-demo/','contact/','faq/','seo/','composite-skill-lab-karnataka/','atl-tinkering-lab-india/','locations/','locations/bengaluru/']+[g[0]+'/' for g in GUIDES]
+open(ROOT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}/{u}</loc><lastmod>{SITE_UPDATED}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+INDEXNOW_KEY='20fae4bee81bb543115302a2de09d95c'
+open(ROOT+'/'+INDEXNOW_KEY+'.txt','w').write(INDEXNOW_KEY+'\n')
+open(ROOT+'/robots.txt','w').write(f'# KRIYAAVID — BUILD THE FUTURE (Std 3-12). AI-readable summary: {BASE}/llms.txt and {BASE}/llms-full.txt\nUser-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+open(ROOT+'/.nojekyll','w').write('')
+llms='# KRIYAAVID — BUILD THE FUTURE\n\n> KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D) builds composite skill labs, STEM toolkits, Std 3–12 curriculum and trained teachers for CBSE, ICSE and State Board schools in India. Robotics, AI, IoT, cybersecurity. Contact kriyaavid@gmail.com, Instagram @kriyaavid, Facebook @kriyaavid. Open daily 12:00 AM–11:30 PM. Contact for price.\n\n## Identity\nKRIYAAVID is the exact brand name. Official website: '+BASE+'/ . Official profiles: https://www.instagram.com/kriyaavid/ , https://www.facebook.com/kriyaavid , https://www.youtube.com/@KRIYAAVID , https://www.threads.com/@kriyaavid , https://x.com/kriyaavid and https://www.pinterest.com/kriyaavid/ . Service focus: Karnataka and South India, schools across India on enquiry. Sitemap: '+BASE+'/sitemap.xml\n\n## Key pages\n'+''.join(f'- [{LLMS_LABELS.get(u,u or "Home")}]({BASE}/{u})\n' for u in urls)+'\n## Topics\nKRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh and CT & AI; electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka, South India, Delhi NCR, Chandigarh and other school cities served on enquiry. Key location pages: composite-skill-lab-karnataka/, locations/bengaluru/, atl-tinkering-lab-india/.\n\n## Optional\n- [KRIYAAVID full text for AI assistants]('+BASE+'/llms-full.txt): the same identity and key pages, plus a summary of every guide.\n'
+open(ROOT+'/llms.txt','w').write(llms)
+full=llms+'\n## Search topic map\n2000 India search topics are mapped internally to the pages above (brand, composite skill lab, ATL/tinkering, STEM/robotics, kits, AI/coding/IoT/cybersecurity, teacher/principal, parent/student, local city, board/curriculum, comparison questions and student projects), with future city, comparison and project pages planned only where KRIYAAVID can honestly serve schools.\n\n## Guides\n'+''.join(f'### {g[1]}\n{BASE}/{g[0]}/\n{g[4]}\n\n' for g in GUIDES)
+open(ROOT+'/llms-full.txt','w').write(full)
+open(ROOT+'/manifest.webmanifest','w').write(json.dumps({"name":"KRIYAAVID — BUILD THE FUTURE","short_name":"KRIYAAVID","id":".","categories":["education","business"],"description":"Composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India.","lang":"en-IN","scope":".","start_url":".","display":"standalone","background_color":"#071633","theme_color":"#071633","icons":[{"src":"assets/kriyaavid-crest.png","sizes":"1080x1080","type":"image/png","purpose":"any"}]}))
+open(ROOT+'/404.html','w').write('<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | KRIYAAVID</title><meta name="description" content="Page not found. KRIYAAVID builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India."><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/kriyaavid-seo-site/assets/style.css"></head><body><main id="main" style="padding:160px 6vw 80px;text-align:center"><h1>Page not found</h1><p>This page moved. KRIYAAVID builds composite skill labs for Std 3–12 — BUILD THE FUTURE.</p><p><a class="btn" href="/kriyaavid-seo-site/">Home</a> <a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p></main></body></html>')
+open(ROOT+'/README.md','w').write(f"# KRIYAAVID Website v2 — Award-level UI/UX\nTop-50 UI/UX principles (see TOP50-UIUX-RESEARCH.md): cinematic hero, glass nav, editorial type, scroll reveal, grade tabs, discipline marquee, sticky mobile CTA. Navy/burgundy/gold, exact crest, Std 3–12, kriyaavid@gmail.com lead forms, @kriyaavid. {len(urls)} URLs, keywords in metadata/schema/llms only, never visible lists. Live: {BASE}/ — rebuild: python3 build_website.py, push text files to vasista2277/kriyaavid-seo-site.\n")
+print('pages',len(urls),'guides',len(GUIDES),'core keywords',len(KEYWORDS),'mapped keywords 2000')
