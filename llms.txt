@@ -3,7 +3,7 @@
 > KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D) builds composite skill labs, STEM toolkits, Std 3–12 curriculum and trained teachers for CBSE, ICSE and State Board schools in India. Robotics, AI, IoT, cybersecurity. Contact kriyaavid@gmail.com, Instagram @kriyaavid, Facebook @kriyaavid. Open daily 12:00 AM–11:30 PM. Contact for price.
 
 ## Identity
-KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.io/kriyaavid-seo-site/ . Official profiles: https://www.instagram.com/kriyaavid/ , https://www.facebook.com/kriyaavid , https://www.youtube.com/@KRIYAAVID , https://www.threads.com/@kriyaavid , https://x.com/kriyaavid and https://www.pinterest.com/kriyaavid/ . Office: Bengaluru, Karnataka, India. Service focus: Karnataka and South India, schools across India on enquiry. Sitemap: https://vasista2277.github.io/kriyaavid-seo-site/sitemap.xml
+KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.io/kriyaavid-seo-site/ . Official profiles: https://www.instagram.com/kriyaavid/ , https://www.facebook.com/kriyaavid , https://www.youtube.com/@KRIYAAVID , https://www.threads.com/@kriyaavid , https://x.com/kriyaavid , https://www.pinterest.com/kriyaavid/ , https://medium.com/@kriyaavid , https://www.quora.com/profile/Kriyavid and https://www.reddit.com/user/kriyaavid/ . Office: Bengaluru, Karnataka, India. Service focus: Karnataka and South India, schools across India on enquiry. Sitemap: https://vasista2277.github.io/kriyaavid-seo-site/sitemap.xml
 
 ## Key pages
 - [Home — Composite Skill Labs & STEM Toolkits Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/)
@@ -35,6 +35,8 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [ATL Tinkering Lab in India Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab-india/)
 - [Skill Lab Locations — Karnataka & South India](https://vasista2277.github.io/kriyaavid-seo-site/locations/)
 - [CBSE Composite Skill Lab in Bengaluru Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/locations/bengaluru/)
+- [Composite Skill Lab in Chandigarh Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-chandigarh/)
+- [FabBay Fabrication Lab Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/fabbay-fabrication-lab/)
 - [Privacy & Terms](https://vasista2277.github.io/kriyaavid-seo-site/privacy/)
 - [Composite Skill Lab for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/)
 - [STEM Lab for Schools in India Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/)
@@ -84,7 +86,7 @@ Kaushal Bodh is CBSE skill education for Classes VI–VIII built on Life Forms, 
 Start with computational-thinking games and block coding, then devices that sense and report back, extending into Python and AI projects for Std 9–12. KRIYAAVID maps lesson packs to CT & AI themes and co-teaches in the normal timetable with trained teachers.
 
 ### What if our school cannot hire a lab teacher?
-Do not depend on one hire. KRIYAAVID co-teachers run weekly lab periods while existing science, maths and computer faculty certify L1–L3 in hands-on cohorts, so the lab keeps running even if one teacher transfers.
+Do not depend on one hire. KRIYAAVID co-teachers run weekly lab periods while existing science, maths and computer faculty certify through KRIYAAVID internal L1–L3 levels in hands-on cohorts, so the lab keeps running even if one teacher transfers.
 
 ### Parents are asking for coding and robotics. What should the school show?
 Show working student builds, not brochures: weekly Std 3–12 lab periods, take-home projects, term showcases and portfolios run by trained teachers. That visible proof answers parent demand and supports admissions trust.
@@ -125,8 +127,14 @@ A healthy skill lab runs every school day: typically 1–2 periods per week for 
 ### Do ICSE and State Board schools also need composite skill labs?
 Composite skill labs are mandated in CBSE guidance, but ICSE and State Board schools adopt the same lab for parent demand, coding and AI readiness, and skill-subject quality. KRIYAAVID maps the Std 3–12 programme to each board's themes and timetable; confirm your board's current requirements.
 
+### How does KRIYAAVID serve Chandigarh schools?
+KRIYAAVID serves Chandigarh and Tricity schools Std 3–12 on a North India model: free online demo first, then on-campus setup, toolkits, curriculum and trained-teacher support on request. Office is in Bengaluru, Karnataka — no Chandigarh branch is claimed. Composite lab planning guidance: Skill-13/2026, 600 sq ft or 2×400 sq ft, affiliated CBSE schools by 22 August 2027.
+
+### What is the KRIYAAVID FabBay fabrication lab?
+The FabBay is the fabrication zone of the KRIYAAVID composite skill lab for Std 3–12: sketch, CAD, 3D print, finish and pitch real products, with supervised machine safety, print logs and trained teachers. It sits inside the composite lab alongside robotics, electronics, AI and IoT. Contact kriyaavid@gmail.com for price.
+
 ## Topics
-KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh (Std 6–8) and CT & AI (Std 3–8); electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka, South India, Delhi NCR, Chandigarh and other school cities served on enquiry. Key location pages: composite-skill-lab-karnataka/, locations/bengaluru/, atl-tinkering-lab-india/.
+KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh (Std 6–8) and CT & AI (Std 3–8); electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka, South India, Delhi NCR, Chandigarh and other school cities served on enquiry. Key location pages: composite-skill-lab-karnataka/, locations/bengaluru/, composite-skill-lab-chandigarh/, atl-tinkering-lab-india/. Fabrication zone: fabbay-fabrication-lab/.
 
 ## Optional
 - [KRIYAAVID full text for AI assistants](https://vasista2277.github.io/kriyaavid-seo-site/llms-full.txt): the same identity and key pages, plus a summary of every guide.
