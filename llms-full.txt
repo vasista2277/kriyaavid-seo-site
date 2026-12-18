@@ -3,7 +3,7 @@
 > KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D) builds composite skill labs, STEM toolkits, Std 3–12 curriculum and trained teachers for CBSE, ICSE and State Board schools in India. Robotics, AI, IoT, cybersecurity. Contact kriyaavid@gmail.com, Instagram @kriyaavid, Facebook @kriyaavid. Open daily 12:00 AM–11:30 PM. Contact for price.
 
 ## Identity
-KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.io/kriyaavid-seo-site/ . Official profiles: https://www.instagram.com/kriyaavid/ and https://www.facebook.com/kriyaavid . Service focus: Karnataka and South India, schools across India on enquiry.
+KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.io/kriyaavid-seo-site/ . Official profiles: https://www.instagram.com/kriyaavid/ and https://www.facebook.com/kriyaavid . Service focus: Karnataka and South India, schools across India on enquiry. Sitemap: https://vasista2277.github.io/kriyaavid-seo-site/sitemap.xml
 
 ## Key pages
 - [Home — Composite Skill Labs & STEM Toolkits Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/)
@@ -46,6 +46,9 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 
 ## Topics
 KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh and CT & AI; electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka, South India, Delhi NCR, Chandigarh and other school cities served on enquiry. Key location pages: composite-skill-lab-karnataka/, locations/bengaluru/, atl-tinkering-lab-india/.
+
+## Optional
+- [KRIYAAVID full text for AI assistants](https://vasista2277.github.io/kriyaavid-seo-site/llms-full.txt): the same identity and key pages, plus a summary of every guide.
 
 ## Search topic map
 2000 India search topics are mapped internally to the pages above (brand, composite skill lab, ATL/tinkering, STEM/robotics, kits, AI/coding/IoT/cybersecurity, teacher/principal, parent/student, local city, board/curriculum, comparison questions and student projects), with future city, comparison and project pages planned only where KRIYAAVID can honestly serve schools.

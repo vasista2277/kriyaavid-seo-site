@@ -1,3 +1,4 @@
+# KRIYAAVID — BUILD THE FUTURE (Std 3-12). AI-readable summary: https://vasista2277.github.io/kriyaavid-seo-site/llms.txt and https://vasista2277.github.io/kriyaavid-seo-site/llms-full.txt
 User-agent: *
 Allow: /
 Sitemap: https://vasista2277.github.io/kriyaavid-seo-site/sitemap.xml
