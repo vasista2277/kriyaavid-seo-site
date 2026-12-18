@@ -7,6 +7,12 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 
 ## Key pages
 - [Home — Composite Skill Labs & STEM Toolkits Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/)
+- [Principal Situations — Skill Lab Help](https://vasista2277.github.io/kriyaavid-seo-site/school-situations/)
+- [Inspection-Ready Skill Lab Checklist](https://vasista2277.github.io/kriyaavid-seo-site/inspection-ready-skill-lab/)
+- [Composite Skill Lab Cost & BOQ Guide](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-cost/)
+- [Locked School Lab Revival](https://vasista2277.github.io/kriyaavid-seo-site/locked-school-lab/)
+- [Parents Asking for Coding & Robotics](https://vasista2277.github.io/kriyaavid-seo-site/parents-coding-robotics-school/)
+- [How to Choose a STEM Lab Partner](https://vasista2277.github.io/kriyaavid-seo-site/how-to-choose-stem-lab-partner/)
 - [Take-Home Project Catalog — 13 STEM Kits](https://vasista2277.github.io/kriyaavid-seo-site/catalog/)
 - [CBSE Composite Skill Lab Proposal, Quotation & Compliance](https://vasista2277.github.io/kriyaavid-seo-site/composite-lab/)
 - [CT & AI Curriculum Std 3–8 — AI & CT Lab](https://vasista2277.github.io/kriyaavid-seo-site/ai-ct-lab/)
