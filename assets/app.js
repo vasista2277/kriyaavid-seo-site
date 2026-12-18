@@ -1,11 +1,16 @@
 
-document.addEventListener('DOMContentLoaded',function(){
+(function(){
  var h=document.querySelector('header');
- var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){h.classList.toggle('scrolled',scrollY>40);tick=false})}},{passive:true});
+ var tick=false,sc=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){var v=scrollY>40;if(v!==sc){sc=v;h.classList.toggle('scrolled',v)}tick=false})}},{passive:true});
  var bg=document.querySelector('.burger'),nv=document.querySelector('nav');
  if(bg)bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 80px 0px'});
  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+ var _b=document.currentScript&&document.currentScript.getAttribute('data-img-bundle');
+ if(_b){var _done=false,_load=function(){if(_done)return;_done=true;var sc=document.createElement('script');sc.src=_b;document.body.appendChild(sc)};
+  var _imgs=document.querySelectorAll('img[data-img]');
+  if('IntersectionObserver' in window&&_imgs.length){var _io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){_load();_io.disconnect()}})},{rootMargin:'800px'});_imgs.forEach(function(el){_io.observe(el)});setTimeout(_load,4000)}else _load();}
+ var mq=document.querySelector('.marquee');if(mq){new IntersectionObserver(function(es){es.forEach(function(e){mq.classList.toggle('paused',!e.isIntersecting)})}).observe(mq)}
  document.querySelectorAll('.tabs').forEach(function(t){
    var btns=t.querySelectorAll('button');
    btns.forEach(function(btn){btn.addEventListener('click',function(){
@@ -23,4 +28,4 @@ document.addEventListener('DOMContentLoaded',function(){
    .catch(function(){btn.disabled=false;btn.textContent='Send to kriyaavid@gmail.com →';if(note)note.textContent='Sending failed — please email kriyaavid@gmail.com directly.';});return;}
   var b=['Name: '+f.name.value.trim(),'School: '+f.school.value.trim(),'City: '+(f.city?f.city.value.trim():''),'Email: '+f.email.value.trim(),'Situation: '+(f.situation?f.situation.value:''),'Message: '+f.message.value.trim()].join('\n');
   window.location.href='mailto:kriyaavid@gmail.com?subject='+encodeURIComponent('KRIYAAVID Lead Enquiry - '+f.school.value.trim())+'&body='+encodeURIComponent(b);});
-});
+})();
