@@ -33,7 +33,7 @@ IMGS={}
 for f in PHOTOS:
     fp=f'{ROOT}/assets/{f}'
     assert os.path.exists(fp), 'missing photo '+fp
-    IMGS[f]=data_uri(fp,720,66)
+    IMGS[f]=data_uri(fp,640,60)
 crest_im=Image.open(f'{ROOT}/assets/kriyaavid-crest.png').convert('RGBA').resize((144,144),Image.LANCZOS)
 b=io.BytesIO(); crest_im.save(b,'WEBP',quality=85,method=6)
 IMGS['kriyaavid-crest.png']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
@@ -161,7 +161,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .game button{background:var(--cream);border:2px solid var(--gold);color:var(--navy);padding:11px 20px;border-radius:999px;font-weight:800;cursor:pointer;margin:5px 6px 5px 0;transition:background-color .2s,color .2s}
 .game button:hover{background:var(--gold2)}
 /* reveal motion */
-.reveal{opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
+.reveal{opacity:1;transform:none}img[data-img]{background:linear-gradient(135deg,#0b1e3f,#5b1020)}
 .reveal.in{opacity:1;transform:none}
 footer{background:linear-gradient(130deg,#050f27,var(--burg));color:#e7dfca;padding:70px 4vw 110px;margin-top:40px}
 footer a{color:var(--gold2);text-decoration:none}footer a:hover{text-decoration:underline}
@@ -200,6 +200,10 @@ JS=r"""
  if(bg)bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 80px 0px'});
  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+ var _b=document.currentScript&&document.currentScript.getAttribute('data-img-bundle');
+ if(_b){var _done=false,_load=function(){if(_done)return;_done=true;var sc=document.createElement('script');sc.src=_b;document.body.appendChild(sc)};
+  var _imgs=document.querySelectorAll('img[data-img]');
+  if('IntersectionObserver' in window&&_imgs.length){var _io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){_load();_io.disconnect()}})},{rootMargin:'800px'});_imgs.forEach(function(el){_io.observe(el)});setTimeout(_load,4000)}else _load();}
  var mq=document.querySelector('.marquee');if(mq){new IntersectionObserver(function(es){es.forEach(function(e){mq.classList.toggle('paused',!e.isIntersecting)})}).observe(mq)}
  document.querySelectorAll('.tabs').forEach(function(t){
    var btns=t.querySelectorAll('button');
@@ -339,10 +343,11 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <a class="btn" href="{rel}free-demo/">Book a free 20-min demo →</a><a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>
 <p style="font-size:.98rem;margin:2px 0 0">Free · online · no obligation · Std 3–12 curriculum map included</p>
 <div class="badge-row"><span class="pill">Composite Skill Labs</span><span class="pill">STEM Toolkits</span><span class="pill">Trained Teachers</span><span class="pill">CBSE · ICSE · State Board</span></div>
-</div><figure class="hero-photo"><img data-img="{hero_img}" src="{rel}assets/{hero_img}" alt="{esc(hero_cap)} — KRIYAAVID composite skill lab, Std 3–12"{img_attrs(hero_img)} fetchpriority="high">
+</div><figure class="hero-photo"><img src="{IMGS[hero_img]}" alt="{esc(hero_cap)} — KRIYAAVID composite skill lab, Std 3–12"{img_attrs(hero_img)} fetchpriority="high">
 <figcaption><b>{esc(hero_cap)}</b></figcaption></figure></div></div>
 <div class="marquee" aria-hidden="true"><div class="track">{mq}{mq}</div></div>"""
-    needed=set(re.findall(r'data-img="([^"]+)"',hero+body))|{'kriyaavid-crest.png'}
+    needed=set(re.findall(r'data-img="([^"]+)"',body))-{hero_img,'kriyaavid-crest.png'}
+    body=re.sub(r'(<img data-img="[^"]+" src=")[^"]+(")',r'\g<1>data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\g<2>',body)
     bundle,bundle_v=img_bundle(slug,needed)
     prefetch='' if slug=='free-demo/' else f'<link rel="prefetch" href="{rel}free-demo/">'
     kw_meta=f'<meta name="keywords" content="{esc(", ".join(keywords))}">' if keywords else ''
@@ -354,12 +359,12 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/{slug}"><meta property="og:image" content="{BASE}/assets/kriyaavid-cover.jpg"><meta property="og:image:width" content="1640"><meta property="og:image:height" content="924"><meta property="og:image:alt" content="KRIYAAVID — BUILD THE FUTURE, composite skill labs for Std 3-12">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full_title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/assets/kriyaavid-cover.jpg"><meta name="theme-color" content="#071633">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' mailto: https://script.google.com; frame-ancestors 'none'">
-<link rel="icon" type="image/png" sizes="1080x1080" href="{rel}assets/kriyaavid-crest.png"><link rel="manifest" href="{rel}manifest.webmanifest">
+<link rel="icon" type="image/webp" href="{IMGS['kriyaavid-crest.png']}"><link rel="manifest" href="{rel}manifest.webmanifest">
 <link rel="alternate" type="text/plain" title="KRIYAAVID llms.txt" href="{BASE}/llms.txt">
-{prefetch}<link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="stylesheet" href="{rel}assets/style.css?v={CSS_V}"><script src="{rel}assets/img/{bundle}?v={bundle_v}" defer></script><script src="{rel}assets/analytics.js?v={AN_V}" defer></script><noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
+<link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="stylesheet" href="{rel}assets/style.css?v={CSS_V}"><script src="{rel}assets/analytics.js?v={AN_V}" defer></script><noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False,separators=(',',':'))}</script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" data-img="kriyaavid-crest.png" src="{rel}assets/kriyaavid-crest.png" alt="KRIYAAVID crest logo" width="52" height="52"></a>
+<header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" src="{IMGS['kriyaavid-crest.png']}" alt="KRIYAAVID crest logo" width="52" height="52"></a>
 <a class="brand" href="{rel}">KRIYAAVID<small>BUILD THE FUTURE</small></a>
 <button class="burger" aria-expanded="false" aria-label="Open menu">☰</button><nav aria-label="Main">{nav}</nav></header>
 {hero}<main id="main">{crumb_html}{answer_html(slug)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
@@ -370,7 +375,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <div><h3>Contact</h3><p><a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p><p><a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid</a></p><p><a href="https://www.facebook.com/kriyaavid" rel="noopener noreferrer">Facebook @kriyaavid</a></p><p><a href="https://www.youtube.com/@KRIYAAVID" rel="noopener noreferrer">YouTube @KRIYAAVID</a></p><p>Office: Bengaluru, Karnataka, India</p><p>Open daily 12:00 AM–11:30 PM</p><p>Contact for price — school-specific quotes.</p></div></div>
 <div class="fine">This site uses Google Analytics to understand visits. Photography is illustrative of KRIYAAVID lab programmes. Board requirements: confirm the current circular for your board. © KRIYAAVID — BUILD THE FUTURE.</div></footer>
 <div class="sticky-cta"><a class="a" href="{rel}free-demo/">Free Demo</a><a class="b" href="mailto:kriyaavid@gmail.com">Email Us</a></div>
-<script src="{rel}assets/app.js?v={JS_V}" defer></script>
+<script src="{rel}assets/app.js?v={JS_V}" data-img-bundle="{rel}assets/img/{bundle}?v={bundle_v}" defer></script>
 </body></html>"""
     path=os.path.join(ROOT,slug,'index.html') if slug else ROOT+'/index.html'
     os.makedirs(os.path.dirname(path),exist_ok=True); open(path,'w').write(doc)
