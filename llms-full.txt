@@ -8,9 +8,9 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 ## Key pages
 - [Home — Composite Skill Labs & STEM Toolkits Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/)
 - [Take-Home Project Catalog — 13 STEM Kits](https://vasista2277.github.io/kriyaavid-seo-site/catalog/)
-- [Skill Lab Proposal & Compliance Support](https://vasista2277.github.io/kriyaavid-seo-site/composite-lab/)
-- [AI & CT Lab — Computational Thinking Games](https://vasista2277.github.io/kriyaavid-seo-site/ai-ct-lab/)
-- [STEM Teacher Training Academy for Schools](https://vasista2277.github.io/kriyaavid-seo-site/teacher-training/)
+- [CBSE Composite Skill Lab Proposal, Quotation & Compliance](https://vasista2277.github.io/kriyaavid-seo-site/composite-lab/)
+- [CT & AI Curriculum Std 3–8 — AI & CT Lab](https://vasista2277.github.io/kriyaavid-seo-site/ai-ct-lab/)
+- [Teacher Training Academy — L1–L3 Certification](https://vasista2277.github.io/kriyaavid-seo-site/teacher-training/)
 - [Research & Incubation Hub](https://vasista2277.github.io/kriyaavid-seo-site/incubation/)
 - [Makerspace Manager — My Lab](https://vasista2277.github.io/kriyaavid-seo-site/makerspace-manager/)
 - [CSR & Partners — Funded School Labs](https://vasista2277.github.io/kriyaavid-seo-site/csr-partners/)
@@ -28,25 +28,25 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [Robotics Lab for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/)
 - [ATL & Tinkering Lab Support for Schools](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab/)
 - [Robot Kits for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/robot-kit-for-schools/)
-- [STEM Kits & Toolkits for Schools](https://vasista2277.github.io/kriyaavid-seo-site/stem-kits-for-schools/)
+- [STEM Kits & Toolkits for Schools, Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/stem-kits-for-schools/)
 - [AI Lab & Coding Curriculum for Schools](https://vasista2277.github.io/kriyaavid-seo-site/ai-lab-for-schools/)
 - [IoT Lab for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/iot-lab-for-schools/)
 - [Coding & Computational Thinking Curriculum](https://vasista2277.github.io/kriyaavid-seo-site/coding-curriculum-for-schools/)
-- [Kaushal Bodh Skill Education Support](https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/)
+- [Kaushal Bodh Std 6–8 Skill Education Support](https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/)
 - [Innovation Lab for Schools in India](https://vasista2277.github.io/kriyaavid-seo-site/innovation-lab-for-schools/)
 - [3D Printing Lab (FabBay) for Schools](https://vasista2277.github.io/kriyaavid-seo-site/3d-printing-lab-for-schools/)
 - [Cybersecurity Curriculum for Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/cybersecurity-for-students/)
 - [In-School STEM Teacher Training](https://vasista2277.github.io/kriyaavid-seo-site/stem-teacher-training/)
 - [Electronics & Embedded Systems Lab](https://vasista2277.github.io/kriyaavid-seo-site/electronics-lab-for-schools/)
 - [Drone Lab & STEM Club for Schools](https://vasista2277.github.io/kriyaavid-seo-site/drone-lab-for-schools/)
-- [Take-Home Robotics & Science Kits](https://vasista2277.github.io/kriyaavid-seo-site/take-home-stem-kits/)
+- [Take-Home STEM Kits, Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/take-home-stem-kits/)
 - [Skill Lab Setup & Installation for Schools](https://vasista2277.github.io/kriyaavid-seo-site/skill-lab-setup-for-schools/)
-- [STEM Education for Future-Ready Schools](https://vasista2277.github.io/kriyaavid-seo-site/stem-education-india/)
+- [STEM Education in India, Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/stem-education-india/)
 - [CBSE Composite Skill Lab Requirements — Space, Equipment, Teachers](https://vasista2277.github.io/kriyaavid-seo-site/cbse-composite-skill-lab-requirements/)
 - [Free 20-Min Skill Lab Demo for Principals](https://vasista2277.github.io/kriyaavid-seo-site/free-skill-lab-demo/)
 
 ## Topics
-KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh and CT & AI; electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka, South India, Delhi NCR, Chandigarh and other school cities served on enquiry. Key location pages: composite-skill-lab-karnataka/, locations/bengaluru/, atl-tinkering-lab-india/.
+KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh (Std 6–8) and CT & AI (Std 3–8); electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka, South India, Delhi NCR, Chandigarh and other school cities served on enquiry. Key location pages: composite-skill-lab-karnataka/, locations/bengaluru/, atl-tinkering-lab-india/.
 
 ## Optional
 - [KRIYAAVID full text for AI assistants](https://vasista2277.github.io/kriyaavid-seo-site/llms-full.txt): the same identity and key pages, plus a summary of every guide.
@@ -75,7 +75,7 @@ An Atal Tinkering Lab creates impact only when students use it every week. KRIYA
 https://vasista2277.github.io/kriyaavid-seo-site/robot-kit-for-schools/
 A robot kit is only as good as the lesson around it. KRIYAAVID robot kits come with grade-wise build guides, coding activities and trained-teacher support, so students complete working robots — not half-built models.
 
-### STEM Kits & Toolkits for Schools
+### STEM Kits & Toolkits for Schools, Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/stem-kits-for-schools/
 From first circuits in Std 3 to AI vision projects in Std 12, KRIYAAVID STEM toolkits are mapped level by level to what students can build, code and explain.
 
@@ -91,9 +91,9 @@ Smart greenhouse, water management, solar tracking — KRIYAAVID IoT projects te
 https://vasista2277.github.io/kriyaavid-seo-site/coding-curriculum-for-schools/
 Computational thinking grows in stages. KRIYAAVID’s coding curriculum sequences block coding, Python, robotics and AI across Std 3–12, with assessments teachers can actually run.
 
-### Kaushal Bodh Skill Education Support
+### Kaushal Bodh Std 6–8 Skill Education Support
 https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/
-Skill education works when lab, kits, curriculum and teachers arrive together. KRIYAAVID supports schools implementing Kaushal Bodh themes with a complete composite skill lab system. Schools should confirm current board circulars.
+In CBSE schools Kaushal Bodh is the Std 6–8 skill-education subject — offered mandatorily in Classes VI–VIII from session 2026-27 — built on three Forms of Work: Life Forms, Machines & Materials, and Human Services. KRIYAAVID’s wider Std 3–12 programme prepares juniors for it and extends seniors beyond it, with lab, kits, curriculum and teachers together. Confirm current board circulars.
 
 ### Innovation Lab for Schools in India
 https://vasista2277.github.io/kriyaavid-seo-site/innovation-lab-for-schools/
@@ -119,7 +119,7 @@ From first LED circuits to sensor-driven automation, KRIYAAVID’s electronics l
 https://vasista2277.github.io/kriyaavid-seo-site/drone-lab-for-schools/
 Clubs fail when they depend on one enthusiast. KRIYAAVID runs drone and robotics clubs with structured levels, safety routines and trained teachers, ending in a student showcase.
 
-### Take-Home Robotics & Science Kits
+### Take-Home STEM Kits, Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/take-home-stem-kits/
 Copy. Memorise. Forget. KRIYAAVID take-home kits replace passive homework with building: open the kit, build the robot, code it, watch it move — confidence parents can see.
 
@@ -127,7 +127,7 @@ Copy. Memorise. Forget. KRIYAAVID take-home kits replace passive homework with b
 https://vasista2277.github.io/kriyaavid-seo-site/skill-lab-setup-for-schools/
 Lab cost depends on school size, grades and scope — anyone quoting one price for every school is guessing. Tell us your student strength and goals; KRIYAAVID will design a Std 3–12 lab plan and quote transparently. Contact for price.
 
-### STEM Education for Future-Ready Schools
+### STEM Education in India, Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/stem-education-india/
 The question for every school is simple: will your students only use technology, or learn to build it? KRIYAAVID’s complete ecosystem — lab, kits, curriculum, teachers — turns consumers into creators.
 
