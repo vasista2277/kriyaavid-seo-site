@@ -30,8 +30,8 @@ def data_uri(path,w,q=68,fmt='JPEG'):
 imgs={}
 for f in PHOTOS:
     p=f'{ROOT}/assets/{f}'
-    if os.path.exists(p): imgs[f]=data_uri(p,880,60)
-crest_im=Image.open(f'{ROOT}/assets/kriyaavid-crest.png').convert('RGBA').resize((256,256),Image.LANCZOS)
+    if os.path.exists(p): imgs[f]=data_uri(p,720,52)
+crest_im=Image.open(f'{ROOT}/assets/kriyaavid-crest.png').convert('RGBA').resize((160,160),Image.LANCZOS)
 b=io.BytesIO(); crest_im.save(b,'PNG',optimize=True)
 imgs['kriyaavid-crest.png']='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 open(ROOT+'/assets/images.js','w').write('window.KV_IMGS='+json.dumps(imgs)+';\n'
@@ -64,7 +64,7 @@ h3{color:var(--navy);line-height:1.25}.lead{font-size:1.22rem;color:#39445c;max-
 .kicker:before{content:"";width:38px;height:2px;background:var(--gold)}
 .dark .kicker,.hero .kicker{color:var(--gold2)}
 /* nav — Linear/Stripe glass */
-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 4vw;background:rgba(7,22,51,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(243,201,107,.25);transition:padding .3s,background .3s}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 4vw;background:rgba(7,22,51,.96);border-bottom:1px solid rgba(243,201,107,.25);transition:padding .3s,background .3s}
 header.scrolled{padding:7px 4vw;background:rgba(7,22,51,.94)}
 header .crest{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid var(--gold);flex:none}
 .brand{color:var(--cream);text-decoration:none;font-size:1.28rem;letter-spacing:.14em;font-weight:800;line-height:1.05}
@@ -83,7 +83,7 @@ nav a.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(
 .hero p{font-size:1.26rem;color:#e7dfca;max-width:640px}
 .hero-photo{position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(243,201,107,.45);transform:rotate(1.6deg)}
 .hero-photo img{width:100%;height:520px;object-fit:cover;display:block}
-.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(7,22,51,.86);color:var(--cream);padding:10px 16px;border-radius:14px;font-size:.86rem;backdrop-filter:blur(8px)}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(7,22,51,.86);color:var(--cream);padding:10px 16px;border-radius:14px;font-size:.86rem;}
 .hero-photo figcaption b{color:var(--gold2)}
 .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(243,201,107,.55);color:#f6ead0;border-radius:999px;padding:7px 15px;font-size:.85rem;font-weight:600;background:rgba(255,250,240,.06)}
@@ -146,7 +146,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .game button{background:var(--cream);border:2px solid var(--gold);color:var(--navy);padding:11px 20px;border-radius:999px;font-weight:800;cursor:pointer;margin:5px 6px 5px 0;transition:.2s}
 .game button:hover{background:var(--gold2)}
 /* reveal motion */
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
 .reveal.in{opacity:1;transform:none}
 footer{background:linear-gradient(130deg,#050f27,var(--burg));color:#e7dfca;padding:70px 4vw 110px;margin-top:40px}
 footer a{color:var(--gold2);text-decoration:none}footer a:hover{text-decoration:underline}
@@ -172,13 +172,14 @@ td{padding:16px 20px;border-top:1px solid var(--line);color:#39445c;vertical-ali
 .trust-strip b{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--navy)}
 .trust-strip span{color:var(--mut);font-size:.92rem}
 .evidence{background:linear-gradient(130deg,var(--cream),#fff);border-left:6px solid var(--burg2);border-radius:16px;padding:26px 30px;margin-top:30px;font-size:1.08rem;color:var(--ink)}
+section{content-visibility:auto;contain-intrinsic-size:auto 700px}img{content-visibility:auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 """
 open(ROOT+'/assets/style.css','w').write(CSS)
 JS=r"""
 document.addEventListener('DOMContentLoaded',function(){
  var h=document.querySelector('header');
- addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>40)},{passive:true});
+ var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){h.classList.toggle('scrolled',scrollY>40);tick=false})}},{passive:true});
  var bg=document.querySelector('.burger'),nv=document.querySelector('nav');
  if(bg)bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});

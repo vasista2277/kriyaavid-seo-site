@@ -1,7 +1,7 @@
 
 document.addEventListener('DOMContentLoaded',function(){
  var h=document.querySelector('header');
- addEventListener('scroll',function(){h.classList.toggle('scrolled',scrollY>40)},{passive:true});
+ var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){h.classList.toggle('scrolled',scrollY>40);tick=false})}},{passive:true});
  var bg=document.querySelector('.burger'),nv=document.querySelector('nav');
  if(bg)bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
