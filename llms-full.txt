@@ -42,6 +42,7 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [Take-Home Robotics & Science Kits](https://vasista2277.github.io/kriyaavid-seo-site/take-home-stem-kits/)
 - [Skill Lab Setup & Installation for Schools](https://vasista2277.github.io/kriyaavid-seo-site/skill-lab-setup-for-schools/)
 - [STEM Education for Future-Ready Schools](https://vasista2277.github.io/kriyaavid-seo-site/stem-education-india/)
+- [CBSE Composite Skill Lab Requirements — Space, Equipment, Teachers](https://vasista2277.github.io/kriyaavid-seo-site/cbse-composite-skill-lab-requirements/)
 - [Free 20-Min Skill Lab Demo for Principals](https://vasista2277.github.io/kriyaavid-seo-site/free-skill-lab-demo/)
 
 ## Topics
@@ -129,6 +130,10 @@ Lab cost depends on school size, grades and scope — anyone quoting one price f
 ### STEM Education for Future-Ready Schools
 https://vasista2277.github.io/kriyaavid-seo-site/stem-education-india/
 The question for every school is simple: will your students only use technology, or learn to build it? KRIYAAVID’s complete ecosystem — lab, kits, curriculum, teachers — turns consumers into creators.
+
+### CBSE Composite Skill Lab Requirements — Space, Equipment, Teachers
+https://vasista2277.github.io/kriyaavid-seo-site/cbse-composite-skill-lab-requirements/
+Board guidance changes. Confirm the latest CBSE circular for your school before finalising space, equipment or timelines — this guide explains how to plan, it does not replace the circular. KRIYAAVID helps principals turn the requirements into a running lab: space, equipment zones, Std 3–12 curriculum and trained teachers as one system.
 
 ### Free 20-Min Skill Lab Demo for Principals
 https://vasista2277.github.io/kriyaavid-seo-site/free-skill-lab-demo/
