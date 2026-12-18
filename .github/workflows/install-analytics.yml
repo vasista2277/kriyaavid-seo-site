@@ -1,0 +1,47 @@
+name: Install Google Analytics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the Google tag to every page
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          root = pathlib.Path('.')
+          js = "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','GTM-P3J9HGTG');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=GTM-P3J9HGTG';document.head.appendChild(s);\n"
+          (root / 'assets' / 'analytics.js').write_text(js)
+          csp = {
+              "script-src 'self';": "script-src 'self' https://www.googletagmanager.com;",
+              "connect-src 'self';": "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com;",
+              "img-src 'self' data:;": "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com;",
+          }
+          files = sorted(root.rglob('*.html')) + [root / 'build_website.py']
+          for path in files:
+              text = path.read_text()
+              new = text
+              if 'assets/analytics.js' not in text:
+                  new = re.sub(r'(<link rel="stylesheet" href="((?:\./|\.\./|/kriyaavid-seo-site/)*)assets/style\.css">)', r'\1<script src="\2assets/analytics.js" defer></script>', new)
+                  new = new.replace('<link rel="stylesheet" href="{rel}assets/style.css">', '<link rel="stylesheet" href="{rel}assets/style.css"><script src="{rel}assets/analytics.js" defer></script>')
+              for old, replacement in csp.items():
+                  new = new.replace(old, replacement)
+              if 'uses Google Analytics' not in new:
+                  new = new.replace('Photography is illustrative', 'This site uses Google Analytics to understand visits. Photography is illustrative')
+              if new != text:
+                  path.write_text(new)
+                  print('updated', path)
+          PY
+      - name: Commit the installation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Install Google Analytics on every page"
+          git push
