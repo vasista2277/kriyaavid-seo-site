@@ -339,7 +339,7 @@ def answer_html(slug,desc=''):
     src=''
     if any(k in slug for k in ('cbse','composite','kaushal','atl','skill-lab','inspection','locked','cost','equipment')):
         src='<p>Sources: CBSE Circular Skill-75/2024 (23 Aug 2024) and Circular Skill-13/2026 (20 Mar 2026), CBSE Composite Skill Lab guidelines — confirm the current circular on the official CBSE Academic website before approving space or spend.</p>'
-    return f'<section class="reveal" aria-label="Direct answer"><div class="kicker">Direct answer</div><h2>{q}</h2><p class="lead">{a}</p>{src}<p>By Pavan H P, Co-founder, KRIYAAVID · Updated 18 December 2026 · Office: Bengaluru, Karnataka, India · <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p></section>'
+    return f'<section class="reveal" aria-label="Direct answer"><div class="kicker">Direct answer</div><h2>{q}</h2><p class="lead">{a}</p>{src}<p>By Pavan H P, Co-founder, KRIYAAVID · Updated 19 December 2026 · Office: Bengaluru, Karnataka, India · <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p></section>'
 
 RELATED={'cbse-composite-skill-lab-requirements/':[('cbse-skill-lab-deadline-2027/','the term-by-term timeline to August 2027')],
 'composite-skill-lab/':[('composite-skill-lab-equipment-list/','equipment list by zone')],
@@ -1133,7 +1133,7 @@ page('seo/','KRIYAAVID Guides — STEM & Skill Labs Std 3–12','KRIYAAVID guide
 # ================= KARNATAKA / BENGALURU / ATL-INDIA PAGES (approved 2026-12-17) =================
 KA_AREAS='Bengaluru, Mysuru, Hubballi, Mangaluru, Belagavi, Davanagere, Ballari, Kalaburagi, Shivamogga, Tumakuru, Chikkamagaluru and Chitradurga'
 def loc_body(rel,short,cards_items,extra,faq):
-    return f"""<section><div class="kicker reveal">Short answer for principals</div><h2 class="reveal">What KRIYAAVID does here.</h2><p class="lead reveal">{short}</p><p class="reveal" style="color:#5a6478;font-size:.92rem">By the KRIYAAVID team · Updated 18 December 2026 · Service-area team — demos start online, visits on request. Confirm your board’s current circular.</p></section>
+    return f"""<section><div class="kicker reveal">Short answer for principals</div><h2 class="reveal">What KRIYAAVID does here.</h2><p class="lead reveal">{short}</p><p class="reveal" style="color:#5a6478;font-size:.92rem">By the KRIYAAVID team · Updated 19 December 2026 · Service-area team — demos start online, visits on request. Confirm your board’s current circular.</p></section>
 <section><div class="kicker reveal">One closed loop</div><h2 class="reveal">Lab + toolkits + curriculum + teachers.</h2>{cards(cards_items)}</section>
 {extra}
 <section><div class="kicker reveal">Grade bands</div><h2 class="reveal">Std 3–12, level by level.</h2>{cards([('Std 3–5 · Explore','Circuits, simple robots, block coding and first builds — wonder, wired.',''),('Std 6–8 · Build','Robotics, sensors, Python basics and IoT models that solve real problems.',''),('Std 9–10 · Create','AI, automation, 3D fabrication and product projects, pitched like founders.',''),('Std 11–12 · Innovate','Edge AI, cybersecurity, capstone products and career pathways.','')])}</section>
