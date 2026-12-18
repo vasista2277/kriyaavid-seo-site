@@ -35,6 +35,7 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [ATL Tinkering Lab in India Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab-india/)
 - [Skill Lab Locations — Karnataka & South India](https://vasista2277.github.io/kriyaavid-seo-site/locations/)
 - [CBSE Composite Skill Lab in Bengaluru Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/locations/bengaluru/)
+- [Privacy & Terms](https://vasista2277.github.io/kriyaavid-seo-site/privacy/)
 - [Composite Skill Lab for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/)
 - [STEM Lab for Schools in India Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/)
 - [Robotics Lab for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/)

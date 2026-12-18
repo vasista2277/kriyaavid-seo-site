@@ -36,11 +36,13 @@
    var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){place(t.querySelector('[aria-selected=true]')||btns[0],false)},120)},{passive:true});
  });
  document.querySelectorAll('[data-answer]').forEach(function(b){b.addEventListener('click',function(){var ok={'32':1,'10':1,'1 north, 1 east':1,'Banana':1};b.parentElement.querySelector('.msg').textContent=ok[b.getAttribute('data-answer')]?'✓ Correct — builder thinking!':'Try again — debug it like an engineer.';});});
+ document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;var h=a.getAttribute('href')||'';var ev=h.indexOf('free-demo')>-1?'cta_free_demo_click':(h.indexOf('mailto:')===0?'cta_email_click':(h.indexOf('instagram.com')>-1||h.indexOf('facebook.com')>-1||h.indexOf('youtube.com')>-1?'cta_social_click':null));if(ev){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,lead_source:location.pathname});}});
  var lf=document.getElementById('lead-form');
  if(lf){var sending=false;
-  lf.addEventListener('submit',function(e){e.preventDefault();if(sending)return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',lead_source:location.pathname});
+  lf.addEventListener('submit',function(e){e.preventDefault();if(sending)return;
    if(!lf.checkValidity()){lf.reportValidity();return;}
    var f=lf.elements;if(f.website&&f.website.value)return;
+   window.dataLayer=window.dataLayer||[];
    var btn=lf.querySelector('button[type=submit]'),lab=btn.querySelector('.btn-label'),note=document.getElementById('lead-note');
    var ep=(lf.getAttribute('data-endpoint')||'').trim();
    if(ep){sending=true;btn.setAttribute('aria-disabled','true');lf.setAttribute('aria-busy','true');
@@ -48,7 +50,7 @@
     var ctl=('AbortController' in window)?new AbortController():null;
     var to=ctl?setTimeout(function(){ctl.abort()},15000):null;
     fetch(ep,{method:'POST',mode:'no-cors',body:new FormData(lf),signal:ctl?ctl.signal:undefined})
-     .then(function(){if(to)clearTimeout(to);btn.classList.remove('is-sending');btn.classList.add('is-done');
+     .then(function(){if(to)clearTimeout(to);window.dataLayer.push({event:'generate_lead',lead_method:'form_endpoint',lead_source:location.pathname});btn.classList.remove('is-sending');btn.classList.add('is-done');
        lab.textContent='\u2713 Request sent';lf.removeAttribute('aria-busy');
        if(note)note.textContent='Thank you — we reply from kriyaavid@gmail.com.';lf.reset();})
      .catch(function(){if(to)clearTimeout(to);sending=false;btn.classList.remove('is-sending');
@@ -56,7 +58,7 @@
        lab.textContent='Send to kriyaavid@gmail.com \u2192';
        if(note)note.innerHTML='Sending failed — please email <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> directly.';
        btn.focus();});return;}
-   sending=true;btn.setAttribute('aria-disabled','true');lab.textContent='Opening your mail app…';
+   window.dataLayer.push({event:'lead_mailto_opened',lead_source:location.pathname});sending=true;btn.setAttribute('aria-disabled','true');lab.textContent='Opening your mail app…';
    if(note)note.textContent='Your details are filled in — press Send in your mail app to reach kriyaavid@gmail.com. Nothing is sent yet.';
    var restore=function(){sending=false;btn.removeAttribute('aria-disabled');
      lab.textContent='Send to kriyaavid@gmail.com \u2192';};

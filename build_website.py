@@ -64,18 +64,22 @@ def img_attrs(fname):
             with Image.open(f'{ROOT}/assets/{fname}') as im: _DIMS[fname]=im.size
         except Exception: _DIMS[fname]=None
     d=_DIMS[fname]
-    return f' width="{d[0]}" height="{d[1]}"' if d else ''
+    if not d: return ''
+    w,h=d
+    if h>w*1.2: h=int(w*2/3)
+    if w>640: h=int(h*640/w); w=640
+    return f' width="{w}" height="{h}"'
 
 CSS=r"""
 :root{--navy:#071633;--navy2:#0b1e3f;--burg:#5b1020;--burg2:#7a1020;--gold:#c9972f;--gold2:#f3c96b;--cream:#fffaf0;--paper:#fffdf7;--ink:#16233f;--mut:#5a6478;--line:#e8dcc0;--r:22px;--shadow:0 24px 60px -18px rgba(7,22,51,.28)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-size:16px;font-family:-apple-system,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-size:1rem;font-family:-apple-system,'Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--gold);color:var(--navy)}a{color:var(--burg2)}img{max-width:100%}
 .skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--navy);padding:10px 18px;z-index:99;font-weight:700}.skip:focus{left:12px;top:12px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--burg2);outline-offset:2px;box-shadow:0 0 0 6px var(--gold2);border-radius:6px}html{scroll-padding-top:96px}
 h1,h2,.display{font-family:Georgia,'Playfair Display','Times New Roman',serif;font-weight:700;letter-spacing:-.015em}
 h2{font-size:3.2rem;line-height:1.06;color:var(--navy);margin:.25em 0 .45em}
 h3{color:var(--navy);line-height:1.25}.lead{font-size:1.22rem;color:#39445c;max-width:760px}
-.kicker{letter-spacing:.24em;text-transform:uppercase;color:var(--burg2);font-weight:800;font-size:.76rem;display:flex;align-items:center;gap:12px}
+.kicker{letter-spacing:.24em;text-transform:uppercase;color:var(--burg2);font-weight:800;font-size:.8rem;display:flex;align-items:center;gap:12px}
 .kicker:before{content:"";width:38px;height:2px;background:var(--gold)}
 .dark .kicker,.hero .kicker{color:var(--gold2)}
 /* nav — Linear/Stripe glass */
@@ -83,11 +87,11 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:cente
 header.scrolled{padding:7px 4vw;background:rgba(7,22,51,.94)}
 header .crest{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid var(--gold);flex:none}
 .brand{color:var(--cream);text-decoration:none;font-size:1.28rem;letter-spacing:.14em;font-weight:800;line-height:1.05}
-.brand small{display:block;font-size:.58rem;letter-spacing:.34em;color:var(--gold2);font-weight:700}
-nav{margin-left:auto;display:flex;gap:4px;align-items:center}
-nav a{white-space:nowrap;color:#e9e2cf;text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 13px;border-radius:999px;transition:background-color .25s,color .25s}
-nav a:hover{background:rgba(243,201,107,.16);color:var(--gold2)}
-nav a.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);font-weight:800;box-shadow:0 8px 24px -8px rgba(201,151,47,.8)}
+.brand small{display:block;font-size:.68rem;letter-spacing:.34em;color:var(--gold2);font-weight:700}
+#main-nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+#main-nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;color:#e9e2cf;text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 13px;border-radius:999px;transition:background-color .25s,color .25s}
+#main-nav a:hover{background:rgba(243,201,107,.16);color:var(--gold2)}
+#main-nav a.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);font-weight:800;box-shadow:0 8px 24px -8px rgba(201,151,47,.8)}
 .burger{display:none;margin-left:auto;background:none;border:1px solid rgba(243,201,107,.5);color:var(--gold2);border-radius:10px;padding:9px 14px;font-size:1.05rem;cursor:pointer}
 /* hero — Apple cinematic + Stripe mesh */
 .hero{position:relative;color:var(--cream);padding:168px 4vw 90px;overflow:hidden;background:radial-gradient(900px 520px at 88% -10%,rgba(201,151,47,.42),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(122,16,32,.85),transparent 62%),linear-gradient(125deg,#050f27 0%,var(--navy2) 48%,var(--burg) 115%)}
@@ -110,7 +114,7 @@ nav a.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(
 /* discipline marquee */
 .marquee{background:var(--navy);color:#d9cfb2;overflow:hidden;padding:15px 0;border-block:1px solid rgba(243,201,107,.35)}
 .marquee .track{display:flex;gap:0;width:max-content;animation:scroll 46s linear infinite}
-.marquee span{padding:0 26px;white-space:nowrap;font-weight:700;letter-spacing:.06em;font-size:.92rem;text-transform:uppercase}
+.marquee:hover .track,.marquee:focus-within .track{animation-play-state:paused}.marquee span{padding:0 26px;white-space:nowrap;font-weight:700;letter-spacing:.06em;font-size:.92rem;text-transform:uppercase}
 .marquee b{color:var(--gold2)}
 @keyframes scroll{to{transform:translateX(-50%)}}
 main{max-width:1280px;margin:auto;padding:10px 4vw 30px}
@@ -127,14 +131,14 @@ figcaption{font-size:.85rem;color:var(--mut);padding:10px 4px}
 .gallery .wide{grid-column:span 2}.gallery .wide img{height:290px}
 @media(max-width:980px){.gallery{grid-template-columns:1fr 1fr}.gallery .wide{grid-column:span 2}}
 @media(max-width:620px){.gallery{grid-template-columns:1fr}.gallery .wide{grid-column:span 1}.gallery figure img{height:250px}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:22px;margin-top:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:22px;margin-top:34px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:0 10px 34px -16px rgba(7,22,51,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;position:relative;overflow:hidden}
 .card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--gold),var(--burg2))}
 .card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
-.card .num{font-family:Georgia,serif;font-size:2rem;color:var(--gold);line-height:1}
-.card h3{font-size:1.28rem;margin:.5em 0 .4em}.card p{color:#46516a;margin:.3em 0}
-.card a{font-weight:800;text-decoration:none}.card a:hover{text-decoration:underline}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:36px}
+.card .num{font-family:Georgia,serif;font-size:2rem;color:#8a6420;line-height:1}
+.card h2,.card h3{font-size:1.28rem;font-family:inherit;letter-spacing:0;margin:.5em 0 .4em}.card p{color:#46516a;margin:.3em 0}
+.card a{font-weight:800;text-decoration:underline;text-underline-offset:3px}.card a:hover{text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:18px;margin-top:36px}
 .stat{background:linear-gradient(150deg,var(--navy2),var(--burg));color:var(--cream);border-radius:var(--r);padding:32px 24px;text-align:center;box-shadow:var(--shadow)}
 .stat b{font-family:Georgia,serif;font-size:2.7rem;color:var(--gold2);display:block;line-height:1.05}
 .dark{background:radial-gradient(700px 420px at 100% 0,rgba(201,151,47,.35),transparent 60%),linear-gradient(130deg,var(--navy),var(--burg));color:var(--cream);border-radius:32px;padding:64px 5vw;margin:30px 0;box-shadow:var(--shadow)}
@@ -146,7 +150,7 @@ figcaption{font-size:.85rem;color:var(--mut);padding:10px 4px}
 .tabpanel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px;margin-top:20px;box-shadow:0 14px 40px -20px rgba(7,22,51,.25)}
 .tabpanel[hidden]{display:none}
 /* loop steps */
-.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:36px;counter-reset:step}
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:18px;margin-top:36px;counter-reset:step}
 .step{background:var(--cream);border:1px dashed var(--gold);border-radius:var(--r);padding:28px}
 .step b{display:block;font-family:Georgia,serif;font-size:1.25rem;color:var(--burg2);margin-bottom:6px}
 details{border-bottom:1px solid var(--line);padding:6px 4px}summary{font-weight:800;cursor:pointer;color:var(--navy);font-size:1.05rem;min-height:48px;display:flex;align-items:center}
@@ -154,8 +158,8 @@ details p{color:#46516a}
 /* form — Airbnb trust + Stripe clarity */
 .form-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px;box-shadow:var(--shadow)}
 label{font-weight:700;color:var(--navy);display:block;margin-top:16px}
-input,textarea,select{width:100%;padding:15px 17px;margin-top:7px;border:1.5px solid #d8cba6;border-radius:14px;font:inherit;background:var(--paper);transition:border .2s,box-shadow .2s}
-input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,151,47,.18);outline:none}
+input,textarea,select{width:100%;padding:15px 17px;margin-top:7px;border:1.5px solid #8a7a52;border-radius:14px;font:inherit;background:var(--paper);transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:#77683f;box-shadow:0 0 0 4px rgba(201,151,47,.35);outline:2px solid var(--burg2);outline-offset:1px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .game{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:0 10px 30px -16px rgba(7,22,51,.2)}
 .game button{background:var(--cream);border:2px solid var(--gold);color:var(--navy);padding:11px 20px;border-radius:999px;font-weight:800;cursor:pointer;margin:5px 6px 5px 0;transition:background-color .2s,color .2s}
@@ -164,7 +168,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .reveal{opacity:1;transform:none}img[data-img]{background:linear-gradient(135deg,#0b1e3f,#5b1020)}
 .reveal.in{opacity:1;transform:none}
 footer{background:linear-gradient(130deg,#050f27,var(--burg));color:#e7dfca;padding:70px 4vw 110px;margin-top:40px}
-footer a{color:var(--gold2);text-decoration:none}footer a:hover{text-decoration:underline}
+footer a{color:var(--gold2);text-decoration:none;overflow-wrap:anywhere}footer p{overflow-wrap:anywhere}footer a:hover{text-decoration:underline}
 footer h3{color:var(--gold2);letter-spacing:.08em}
 .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;max-width:1280px;margin:auto}
 footer .fine{max-width:1280px;margin:44px auto 0;border-top:1px solid rgba(243,201,107,.3);padding-top:22px;font-size:.86rem;color:#cbbfa3}
@@ -173,21 +177,26 @@ footer .fine{max-width:1280px;margin:44px auto 0;border-top:1px solid rgba(243,2
 .sticky-cta .a{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy)}
 .sticky-cta .b{background:var(--navy);color:var(--gold2);border:1px solid var(--gold)}
 @media(max-width:980px){.hero h1{font-size:3.6rem}h2{font-size:2.5rem}.hero .wrap,.split{grid-template-columns:1fr}.hero-photo img{height:360px}.cols{grid-template-columns:1fr 1fr}}
-@media(max-width:820px){.hero h1{font-size:2.75rem}h2{font-size:2.05rem}.lead{font-size:1.08rem}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(7,22,51,.98);padding:16px 5vw 24px}nav.open{display:flex}nav a{padding:14px}.burger{display:block}.sticky-cta{display:flex}body{padding-bottom:96px}section{padding:52px 0}.f2{grid-template-columns:1fr}.form-card{padding:28px 22px}.hero{padding-top:132px}}
+@media(max-width:980px){#main-nav{display:flex;max-height:calc(100dvh - 76px);overflow-y:auto;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(7,22,51,.98);padding:16px 5vw 24px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px) scale(.98);transform-origin:calc(100% - 4vw - 24px) -8px;transition:opacity .18s ease-out,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s linear .22s}#main-nav.open{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s}#main-nav a{padding:14px}.burger{display:block}}@media(max-width:820px){.hero h1{font-size:2.75rem}h2{font-size:2.05rem}.lead{font-size:1.08rem}.sticky-cta{display:flex}body{padding-bottom:96px}section{padding:52px 0}.f2{grid-template-columns:1fr}.form-card{padding:28px 22px}.hero{padding-top:132px}}
 
 .crumbs{max-width:1280px;margin:auto;padding:26px 0 0;font-size:.9rem;color:var(--mut)}.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}.crumbs li+li:before{content:'›';margin-right:8px;color:var(--gold)}.crumbs a{color:var(--burg2);font-weight:700;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs [aria-current]{color:var(--navy);font-weight:700}
-.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;margin-top:30px}
 .spec{background:var(--cream);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:18px;padding:24px}
 .spec h3{margin:.1em 0 .4em;font-size:1.12rem}.spec p{color:#46516a;margin:0}
 .table-wrap{overflow-x:auto;margin-top:30px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 14px 40px -24px rgba(7,22,51,.3)}
 table{width:100%;border-collapse:collapse;min-width:560px}th{background:var(--navy);color:var(--gold2);text-align:left;padding:16px 20px;letter-spacing:.04em}
 td{padding:16px 20px;border-top:1px solid var(--line);color:#39445c;vertical-align:top}td:first-child{font-weight:800;color:var(--navy);white-space:nowrap}
-.trust-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:34px 0 6px}
+.trust-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:14px;margin:34px 0 6px}
 .trust-strip div{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:16px;padding:20px;text-align:center}
 .trust-strip b{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--navy)}
 .trust-strip span{color:var(--mut);font-size:.92rem}
 .evidence{background:linear-gradient(130deg,var(--cream),#fff);border-left:6px solid var(--burg2);border-radius:16px;padding:26px 30px;margin-top:30px;font-size:1.08rem;color:var(--ink)}
 main section,[id]{scroll-margin-top:90px}.marquee.paused .track{animation-play-state:paused}@media(max-width:820px){:root{--shadow:0 12px 30px -14px rgba(7,22,51,.28)}}
+.tabs{position:relative}.tabs button{position:relative;z-index:1}.tabs .glide{position:absolute;z-index:0;background:var(--navy);border-radius:999px;pointer-events:none;transition:left .42s cubic-bezier(.65,0,.25,1),width .42s cubic-bezier(.65,0,.25,1),top .3s ease}.tabs .glide.no-anim{transition:none}.tabs.has-glide button{background:transparent;border-color:transparent;transition:color .15s}.tabs.has-glide button:hover{color:var(--burg2)}.tabs.has-glide button[aria-selected=true]{background:transparent;transition-delay:.16s}
+#main-nav a[aria-current=page]{color:var(--gold2);background:rgba(243,201,107,.16)}
+.btn-submit{position:relative;overflow:hidden;isolation:isolate;min-height:56px}.btn-submit .btn-label{position:relative;z-index:1}.btn-submit .btn-bar{position:absolute;left:0;bottom:0;height:4px;width:40%;background:var(--navy);opacity:0;transform:translateX(-100%)}.btn-submit.is-sending{cursor:wait;transform:none}.btn-submit.is-sending .btn-bar{opacity:1;animation:btn-slide 1.1s ease-in-out infinite}@keyframes btn-slide{to{transform:translateX(250%)}}.btn-submit.is-done .btn-bar{width:100%;opacity:1;animation:none;transform:none}
+@media(prefers-reduced-motion:reduce){.btn-submit .btn-bar{display:none}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.hero h1{font-size:2.3rem;overflow-wrap:break-word}h2{font-size:1.8rem}.tabpanel{padding:24px 18px}figure img{height:300px}.form-card{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 """
 open(ROOT+'/assets/style.css','w',encoding='utf-8').write(CSS)
@@ -196,32 +205,69 @@ JS=r"""
 (function(){
  var h=document.querySelector('header');
  var tick=false,sc=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){var v=scrollY>40;if(v!==sc){sc=v;h.classList.toggle('scrolled',v)}tick=false})}},{passive:true});
- var bg=document.querySelector('.burger'),nv=document.querySelector('nav');
- if(bg)bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 80px 0px'});
- document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+ var bg=document.querySelector('.burger'),nv=document.getElementById('main-nav');
+ function setMenu(o){nv.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu')}
+ if(bg){bg.addEventListener('click',function(){setMenu(!nv.classList.contains('open'))});
+ nv.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&nv.classList.contains('open')){setMenu(false);bg.focus()}});}
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 80px 0px'});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});}
  var _b=document.currentScript&&document.currentScript.getAttribute('data-img-bundle');
  if(_b){var _done=false,_load=function(){if(_done)return;_done=true;var sc=document.createElement('script');sc.src=_b;document.body.appendChild(sc)};
   var _imgs=document.querySelectorAll('img[data-img]');
   if('IntersectionObserver' in window&&_imgs.length){var _io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){_load();_io.disconnect()}})},{rootMargin:'800px'});_imgs.forEach(function(el){_io.observe(el)});setTimeout(_load,4000)}else _load();}
- var mq=document.querySelector('.marquee');if(mq){new IntersectionObserver(function(es){es.forEach(function(e){mq.classList.toggle('paused',!e.isIntersecting)})}).observe(mq)}
+ var mq=document.querySelector('.marquee');if(mq&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){mq.classList.toggle('paused',!e.isIntersecting)})}).observe(mq)}
  document.querySelectorAll('.tabs').forEach(function(t){
-   var btns=t.querySelectorAll('button');
-   btns.forEach(function(btn){btn.addEventListener('click',function(){
-     btns.forEach(function(x){x.setAttribute('aria-selected','false')});btn.setAttribute('aria-selected','true');
-     var wrap=t.parentElement;wrap.querySelectorAll('.tabpanel').forEach(function(p){p.hidden=p.id!==btn.getAttribute('aria-controls')});
-   })});
+   var btns=[].slice.call(t.querySelectorAll('button'));
+   var g=document.createElement('span');g.className='glide';g.setAttribute('aria-hidden','true');t.insertBefore(g,t.firstChild);
+   function place(b,anim){var dx=b.offsetLeft-parseFloat(g.style.left||b.offsetLeft),dy=b.offsetTop-parseFloat(g.style.top||b.offsetTop);
+     g.style.transitionDelay=!anim?'0s':(dy?'0s,0s,0s':(dx>0?'.12s,0s,0s':'0s,.12s,0s'));
+     if(!anim)g.classList.add('no-anim');
+     g.style.left=b.offsetLeft+'px';g.style.top=b.offsetTop+'px';g.style.width=b.offsetWidth+'px';g.style.height=b.offsetHeight+'px';
+     if(!anim){void g.offsetWidth;g.classList.remove('no-anim');}}
+   function select(btn,focus){btns.forEach(function(x){var on=x===btn;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});
+     place(btn,true);t.parentElement.querySelectorAll('.tabpanel').forEach(function(p){p.hidden=p.id!==btn.getAttribute('aria-controls')});
+     if(focus)btn.focus();}
+   var sel=t.querySelector('[aria-selected=true]')||btns[0];
+   btns.forEach(function(x){x.tabIndex=x===sel?0:-1});
+   place(sel,false);t.classList.add('has-glide');
+   btns.forEach(function(btn,i){btn.addEventListener('click',function(){select(btn,false)});
+     btn.addEventListener('keydown',function(e){var n=null;
+       if(e.key==='ArrowRight'||e.key==='ArrowDown')n=btns[(i+1)%btns.length];
+       else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=btns[(i-1+btns.length)%btns.length];
+       else if(e.key==='Home')n=btns[0];else if(e.key==='End')n=btns[btns.length-1];
+       if(n){e.preventDefault();select(n,true);}});});
+   var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){place(t.querySelector('[aria-selected=true]')||btns[0],false)},120)},{passive:true});
  });
  document.querySelectorAll('[data-answer]').forEach(function(b){b.addEventListener('click',function(){var ok={'32':1,'10':1,'1 north, 1 east':1,'Banana':1};b.parentElement.querySelector('.msg').textContent=ok[b.getAttribute('data-answer')]?'✓ Correct — builder thinking!':'Try again — debug it like an engineer.';});});
+ document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a'):null;if(!a)return;var h=a.getAttribute('href')||'';var ev=h.indexOf('free-demo')>-1?'cta_free_demo_click':(h.indexOf('mailto:')===0?'cta_email_click':(h.indexOf('instagram.com')>-1||h.indexOf('facebook.com')>-1||h.indexOf('youtube.com')>-1?'cta_social_click':null));if(ev){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:ev,lead_source:location.pathname});}});
  var lf=document.getElementById('lead-form');
- if(lf)lf.addEventListener('submit',function(e){e.preventDefault();if(!lf.checkValidity()){lf.reportValidity();return;}
-  var f=lf.elements;if(f.website&&f.website.value)return;
-  var ep=(lf.getAttribute('data-endpoint')||'').trim();
-  if(ep){var btn=lf.querySelector('button[type=submit]'),note=document.getElementById('lead-note');btn.disabled=true;btn.textContent='Sending…';
-   fetch(ep,{method:'POST',mode:'no-cors',body:new FormData(lf)}).then(function(){btn.textContent='Sent — we reply from kriyaavid@gmail.com';if(note)note.textContent='Thank you. Your demo request reached KRIYAAVID.';lf.reset();})
-   .catch(function(){btn.disabled=false;btn.textContent='Send to kriyaavid@gmail.com →';if(note)note.textContent='Sending failed — please email kriyaavid@gmail.com directly.';});return;}
-  var b=['Name: '+f.name.value.trim(),'School: '+f.school.value.trim(),'City: '+(f.city?f.city.value.trim():''),'Email: '+f.email.value.trim(),'Situation: '+(f.situation?f.situation.value:''),'Message: '+f.message.value.trim()].join('\n');
-  window.location.href='mailto:kriyaavid@gmail.com?subject='+encodeURIComponent('KRIYAAVID Lead Enquiry - '+f.school.value.trim())+'&body='+encodeURIComponent(b);});
+ if(lf){var sending=false;
+  lf.addEventListener('submit',function(e){e.preventDefault();if(sending)return;
+   if(!lf.checkValidity()){lf.reportValidity();return;}
+   var f=lf.elements;if(f.website&&f.website.value)return;
+   window.dataLayer=window.dataLayer||[];
+   var btn=lf.querySelector('button[type=submit]'),lab=btn.querySelector('.btn-label'),note=document.getElementById('lead-note');
+   var ep=(lf.getAttribute('data-endpoint')||'').trim();
+   if(ep){sending=true;btn.setAttribute('aria-disabled','true');lf.setAttribute('aria-busy','true');
+    btn.classList.add('is-sending');lab.textContent='Sending…';if(note)note.textContent='Sending your demo request…';
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var to=ctl?setTimeout(function(){ctl.abort()},15000):null;
+    fetch(ep,{method:'POST',mode:'no-cors',body:new FormData(lf),signal:ctl?ctl.signal:undefined})
+     .then(function(){if(to)clearTimeout(to);window.dataLayer.push({event:'generate_lead',lead_method:'form_endpoint',lead_source:location.pathname});btn.classList.remove('is-sending');btn.classList.add('is-done');
+       lab.textContent='\u2713 Request sent';lf.removeAttribute('aria-busy');
+       if(note)note.textContent='Thank you — we reply from kriyaavid@gmail.com.';lf.reset();})
+     .catch(function(){if(to)clearTimeout(to);sending=false;btn.classList.remove('is-sending');
+       btn.removeAttribute('aria-disabled');lf.removeAttribute('aria-busy');
+       lab.textContent='Send to kriyaavid@gmail.com \u2192';
+       if(note)note.innerHTML='Sending failed — please email <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> directly.';
+       btn.focus();});return;}
+   window.dataLayer.push({event:'lead_mailto_opened',lead_source:location.pathname});sending=true;btn.setAttribute('aria-disabled','true');lab.textContent='Opening your mail app…';
+   if(note)note.textContent='Your details are filled in — press Send in your mail app to reach kriyaavid@gmail.com. Nothing is sent yet.';
+   var restore=function(){sending=false;btn.removeAttribute('aria-disabled');
+     lab.textContent='Send to kriyaavid@gmail.com \u2192';};
+   addEventListener('pageshow',restore,{once:true});setTimeout(restore,1500);
+   var b=['Name: '+f.name.value.trim(),'School: '+f.school.value.trim(),'City: '+(f.city?f.city.value.trim():''),'Email: '+f.email.value.trim(),'Situation: '+(f.situation?f.situation.value:''),'Message: '+f.message.value.trim()].join('\n');
+   window.location.href='mailto:kriyaavid@gmail.com?subject='+encodeURIComponent('KRIYAAVID Lead Enquiry - '+f.school.value.trim())+'&body='+encodeURIComponent(b);});}
 })();
 """
 open(ROOT+'/assets/app.js','w',encoding='utf-8').write(JS)
@@ -259,7 +305,7 @@ def situation_html(slug,rel):
     d=SITUATIONS.get(slug)
     if not d: return ''
     t,a=d
-    return f'<section><div class="kicker reveal">Principal situation</div><h2 class="reveal">{t}</h2><p class="lead reveal">{a}</p>{cards([("1 · Audit","Grades, board, room, timetable and existing kits — what to keep, what to add.",""),("2 · Plan","Layout, curriculum map and teacher model written for management approval.",""),("3 · Run weekly","Co-taught periods, student evidence and term showcase — Std 3–12.","")])}<p class="reveal">Office: Bengaluru, Karnataka, India · <a href="{rel}school-situations/">All 12 principal situations →</a> · <a href="{rel}free-demo/">Free 20-min demo →</a> · kriyaavid@gmail.com</p></section>'
+    return f'<section><div class="kicker reveal">Principal situation</div><h2 class="reveal">{t}</h2><p class="lead reveal">{a}</p>{cards([("1 · Audit","Grades, board, room, timetable and existing kits — what to keep, what to add.",""),("2 · Plan","Layout, curriculum map and teacher model written for management approval.",""),("3 · Run weekly","Co-taught periods, student evidence and term showcase — Std 3–12.","")])}<p class="reveal">Office: Bengaluru, Karnataka, India · <a href="{rel}school-situations/">All 19 principal situations →</a> · <a href="{rel}free-demo/">Free 20-min demo →</a> · kriyaavid@gmail.com</p></section>'
 
 # Direct answers for AI search (ChatGPT/Gemini/Perplexity/Google AI): one question,
 # one 40-60 word answer, visible on page and mirrored as WebPage abstract schema.
@@ -326,10 +372,10 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
         if _parent: _items.append(f'<li><a href="{rel}{_parent[1]}">{_parent[0]}</a></li>')
         _items.append(f'<li aria-current="page">{esc(_label)}</li>')
         crumb_html='<nav class="crumbs" aria-label="Breadcrumb"><ol>'+''.join(_items)+'</ol></nav>'
-    nav=''.join(f'<a href="{rel}{u}">{n}</a>' for n,u in NAV)+f'<a class="cta" href="{rel}free-demo/">Free Demo</a>'
-    graph=[{"@type":"Organization","@id":BASE+"/#organization","name":"KRIYAAVID","alternateName":"Kriyaavid","slogan":"BUILD THE FUTURE","email":"kriyaavid@gmail.com","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/assets/kriyaavid-crest.png"},"description":"KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D), with its office in Bengaluru, Karnataka, builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India.","location":{"@type":"Place","name":"KRIYAAVID Office, Bengaluru","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}},"disambiguatingDescription":"KRIYAAVID, spelled K-R-I-Y-A-A-V-I-D, BUILD THE FUTURE, is a composite skill lab, STEM toolkit, curriculum and trained-teacher provider for Std 3-12 schools in India, office in Bengaluru, Karnataka; free demos online for schools across India.","knowsAbout":["Composite skill labs","CBSE composite skill lab","Atal Tinkering Lab support","STEM labs for schools","Robotics labs","Robot kits","AI labs for schools","IoT labs","Coding and computational thinking","Kaushal Bodh","Cybersecurity education","STEM teacher training"],"contactPoint":{"@type":"ContactPoint","email":"kriyaavid@gmail.com","contactType":"sales","areaServed":"IN","availableLanguage":["en","hi","kn"]},"sameAs":["https://www.instagram.com/kriyaavid/","https://www.facebook.com/kriyaavid","https://www.youtube.com/@KRIYAAVID","https://www.threads.com/@kriyaavid","https://x.com/kriyaavid","https://www.pinterest.com/kriyaavid/"],"openingHours":"Mo-Su 00:00-23:30","areaServed":[{"@type":"City","name":"Bengaluru"},{"@type":"State","name":"Karnataka"},{"@type":"Country","name":"India"}]},
+    nav=''.join(f'<a href="{rel}{u}"'+(' aria-current="page"' if slug==u else '')+f'>{n}</a>' for n,u in NAV)+f'<a class="cta" href="{rel}free-demo/"'+(' aria-current="page"' if slug=='free-demo/' else '')+'>Free Demo</a>'
+    graph=[{"@type":["Organization","EducationalOrganization"],"@id":BASE+"/#organization","name":"KRIYAAVID","alternateName":"Kriyaavid","slogan":"BUILD THE FUTURE","email":"kriyaavid@gmail.com","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/assets/kriyaavid-crest.png"},"description":"KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D), with its office in Bengaluru, Karnataka, builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India.","location":{"@type":"Place","name":"KRIYAAVID Office, Bengaluru","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}},"disambiguatingDescription":"KRIYAAVID, spelled K-R-I-Y-A-A-V-I-D, BUILD THE FUTURE, is a composite skill lab, STEM toolkit, curriculum and trained-teacher provider for Std 3-12 schools in India, office in Bengaluru, Karnataka; free demos online for schools across India.","knowsAbout":["Composite skill labs","CBSE composite skill lab","Atal Tinkering Lab support","STEM labs for schools","Robotics labs","Robot kits","AI labs for schools","IoT labs","Coding and computational thinking","Kaushal Bodh","Cybersecurity education","STEM teacher training"],"contactPoint":{"@type":"ContactPoint","email":"kriyaavid@gmail.com","contactType":"sales","areaServed":"IN","availableLanguage":["en","hi","kn"]},"sameAs":["https://www.instagram.com/kriyaavid/","https://www.facebook.com/kriyaavid","https://www.youtube.com/@KRIYAAVID","https://www.threads.com/@kriyaavid","https://x.com/kriyaavid","https://www.pinterest.com/kriyaavid/"],"openingHours":"Mo-Su 00:00-23:30","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:30"}],"founder":{"@type":"Person","name":"Pavan H P","jobTitle":"Co-founder"},"areaServed":[{"@type":"City","name":"Bengaluru"},{"@type":"State","name":"Karnataka"},{"@type":"Country","name":"India"}]},
            {"@type":"WebSite","@id":BASE+"/#website","name":"KRIYAAVID","alternateName":"Kriyaavid","url":BASE+"/","inLanguage":"en-IN","publisher":{"@id":BASE+"/#organization"}},
-           {"@type":"WebPage","@id":f"{BASE}/{slug}#webpage","name":full_title,"dateModified":SITE_UPDATED,"description":desc,"keywords":", ".join(keywords or []),"url":f"{BASE}/{slug}","inLanguage":"en-IN","isPartOf":{"@id":BASE+"/#website"},"about":{"@id":BASE+"/#organization"},"abstract":(AI_ANSWERS.get(slug,('',desc))[1])},
+           {"@type":"WebPage","@id":f"{BASE}/{slug}#webpage","name":full_title,"dateModified":SITE_UPDATED,"description":desc,"keywords":", ".join(keywords or []),"url":f"{BASE}/{slug}","inLanguage":"en-IN","isPartOf":{"@id":BASE+"/#website"},"about":{"@id":BASE+"/#organization"},"author":{"@type":"Person","name":"Pavan H P","jobTitle":"Co-founder, KRIYAAVID"},"abstract":(AI_ANSWERS.get(slug,('',desc))[1])},
            {"@type":"BreadcrumbList","@id":f"{BASE}/{slug}#breadcrumb","itemListElement":crumbs}]
     if service: graph.insert(3,{"@type":"Service","@id":f"{BASE}/{slug}#service","url":f"{BASE}/{slug}","name":title,"serviceType":title,"keywords":", ".join(keywords or []),"provider":{"@id":BASE+"/#organization"},"areaServed":[{"@type":"State","name":"Karnataka"},{"@type":"Country","name":"India"}],"audience":{"@type":"EducationalAudience","educationalRole":"principal"}})
     if faq: graph.append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]})
@@ -343,10 +389,17 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <a class="btn" href="{rel}free-demo/">Book a free 20-min demo →</a><a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>
 <p style="font-size:.98rem;margin:2px 0 0">Free · online · no obligation · Std 3–12 curriculum map included</p>
 <div class="badge-row"><span class="pill">Composite Skill Labs</span><span class="pill">STEM Toolkits</span><span class="pill">Trained Teachers</span><span class="pill">CBSE · ICSE · State Board</span></div>
-</div><figure class="hero-photo"><img src="{IMGS[hero_img]}" alt="{esc(hero_cap)} — KRIYAAVID composite skill lab, Std 3–12"{img_attrs(hero_img)} fetchpriority="high">
+</div><figure class="hero-photo"><img src="{IMGS[hero_img]}" alt="{esc(hero_cap)}"{img_attrs(hero_img)} fetchpriority="high">
 <figcaption><b>{esc(hero_cap)}</b></figcaption></figure></div></div>
 <div class="marquee" aria-hidden="true"><div class="track">{mq}{mq}</div></div>"""
-    needed=set(re.findall(r'data-img="([^"]+)"',body))-{hero_img,'kriyaavid-crest.png'}
+    body=body.replace('<div class="table-wrap">','<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">')
+    def _ext(m):
+        tag=m.group(0)
+        if 'target=' in tag: return tag
+        return tag[:-1]+' target="_blank"'+('' if 'rel=' in tag else ' rel="noopener noreferrer"')+'>'
+    body=re.sub(r'<a href="https?://(?!vasista2277\.github\.io)[^"]+"[^>]*>',_ext,body)
+    needed=set(re.findall(r'data-img="([^"]+)"',body))-{ 'kriyaavid-crest.png'}
+    assert needed<=set(IMGS), (slug,needed-set(IMGS))
     body=re.sub(r'(<img data-img="[^"]+" src=")[^"]+(")',r'\g<1>data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\g<2>',body)
     bundle,bundle_v=img_bundle(slug,needed)
     prefetch='' if slug=='free-demo/' else f'<link rel="prefetch" href="{rel}free-demo/">'
@@ -358,7 +411,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <meta property="og:type" content="website"><meta property="og:site_name" content="KRIYAAVID"><meta property="og:locale" content="en_IN"><meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/{slug}"><meta property="og:image" content="{BASE}/assets/kriyaavid-cover.jpg"><meta property="og:image:width" content="1640"><meta property="og:image:height" content="924"><meta property="og:image:alt" content="KRIYAAVID — BUILD THE FUTURE, composite skill labs for Std 3-12">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full_title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/assets/kriyaavid-cover.jpg"><meta name="theme-color" content="#071633">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' mailto: https://script.google.com; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' mailto: https://script.google.com">
 <link rel="icon" type="image/webp" href="{IMGS['kriyaavid-crest.png']}"><link rel="manifest" href="{rel}manifest.webmanifest">
 <link rel="alternate" type="text/plain" title="KRIYAAVID llms.txt" href="{BASE}/llms.txt">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="stylesheet" href="{rel}assets/style.css?v={CSS_V}"><script src="{rel}assets/analytics.js?v={AN_V}" defer></script><noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
@@ -366,13 +419,13 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" src="{IMGS['kriyaavid-crest.png']}" alt="KRIYAAVID crest logo" width="52" height="52"></a>
 <a class="brand" href="{rel}">KRIYAAVID<small>BUILD THE FUTURE</small></a>
-<button class="burger" aria-expanded="false" aria-label="Open menu">☰</button><nav aria-label="Main">{nav}</nav></header>
-{hero}<main id="main">{crumb_html}{answer_html(slug)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
+<button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button><nav id="main-nav" aria-label="Main">{nav}</nav></header>
+{hero}<main id="main" tabindex="-1">{crumb_html}{answer_html(slug)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
 <footer><div class="cols">
 <div><h3>KRIYAAVID</h3><p>The Complete School Innovation Ecosystem for Std 3–12. Composite skill labs, STEM toolkits, curriculum and trained teachers — robotics, AI, IoT and cybersecurity for CBSE, ICSE and State Board schools in India.</p><p><b>BUILD THE FUTURE</b></p></div>
-<div><h3>Explore</h3><p><a href="{rel}catalog/">Project Catalog</a></p><p><a href="{rel}composite-lab/">Proposal &amp; Compliance</a></p><p><a href="{rel}teacher-training/">Teacher Training</a></p><p><a href="{rel}about/">About KRIYAAVID</a></p><p><a href="{rel}faq/">FAQ</a></p><p><a href="{rel}contact/">Contact</a></p></div>
+<div><h3>Explore</h3><p><a href="{rel}catalog/">Project Catalog</a></p><p><a href="{rel}composite-lab/">Proposal &amp; Compliance</a></p><p><a href="{rel}teacher-training/">Teacher Training</a></p><p><a href="{rel}about/">About KRIYAAVID</a></p><p><a href="{rel}faq/">FAQ</a></p><p><a href="{rel}contact/">Contact</a></p><p><a href="{rel}privacy/">Privacy &amp; Terms</a></p></div>
 <div><h3>Guides</h3><p><a href="{rel}composite-skill-lab/">Composite Skill Lab</a></p><p><a href="{rel}cbse-composite-skill-lab-requirements/">CBSE Lab Requirements</a></p><p><a href="{rel}composite-skill-lab-karnataka/">Composite Lab in Karnataka</a></p><p><a href="{rel}locations/bengaluru/">Bengaluru Schools</a></p><p><a href="{rel}atl-tinkering-lab/">ATL Tinkering Lab</a></p><p><a href="{rel}seo/">All guides</a></p></div>
-<div><h3>Contact</h3><p><a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p><p><a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid</a></p><p><a href="https://www.facebook.com/kriyaavid" rel="noopener noreferrer">Facebook @kriyaavid</a></p><p><a href="https://www.youtube.com/@KRIYAAVID" rel="noopener noreferrer">YouTube @KRIYAAVID</a></p><p>Office: Bengaluru, Karnataka, India</p><p>Open daily 12:00 AM–11:30 PM</p><p>Contact for price — school-specific quotes.</p></div></div>
+<div><h3>Contact</h3><p><a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p><p><a href="https://www.instagram.com/kriyaavid/" target="_blank" rel="noopener noreferrer">Instagram @kriyaavid</a></p><p><a href="https://www.facebook.com/kriyaavid" target="_blank" rel="noopener noreferrer">Facebook @kriyaavid</a></p><p><a href="https://www.youtube.com/@KRIYAAVID" target="_blank" rel="noopener noreferrer">YouTube @KRIYAAVID</a></p><p>Office: Bengaluru, Karnataka, India</p><p>Open daily 12:00 AM–11:30 PM</p><p>Contact for price — school-specific quotes.</p><p><a href="https://g.page/r/Cbtujj6_QVneEBM/review" target="_blank" rel="noopener noreferrer">Review KRIYAAVID on Google</a> — genuine customers only, please.</p></div></div>
 <div class="fine">This site uses Google Analytics to understand visits. Photography is illustrative of KRIYAAVID lab programmes. Board requirements: confirm the current circular for your board. © KRIYAAVID — BUILD THE FUTURE.</div></footer>
 <div class="sticky-cta"><a class="a" href="{rel}free-demo/">Free Demo</a><a class="b" href="mailto:kriyaavid@gmail.com">Email Us</a></div>
 <script src="{rel}assets/app.js?v={JS_V}" data-img-bundle="{rel}assets/img/{bundle}?v={bundle_v}" defer></script>
@@ -389,7 +442,7 @@ def gallery(rel,items):
     return '<div class="gallery">'+''.join(f'<figure class="reveal{" wide" if w else ""}"><img data-img="{img}" src="{rel}assets/{img}" alt="{esc(t)} — {esc(d)}"{img_attrs(img)} loading="lazy" decoding="async"><figcaption><b>{esc(t)}</b>{esc(d)}</figcaption></figure>' for img,t,d,w in items)+'</div>'
 def cta_dark(rel='./',h='Your lab should never stay locked.'):
     return f"""<section class="dark reveal"><div class="kicker">Free 20-minute demo</div><h2>{h}</h2>
-<p class="lead" style="color:#e7dfca">See the composite skill lab, Std 3–12 curriculum map and trained-teacher model working as one loop. Email <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> or comment <b>LAB</b> on Instagram <a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">@kriyaavid</a>.</p>
+<p class="lead" style="color:#e7dfca">See the composite skill lab, Std 3–12 curriculum map and trained-teacher model working as one loop. Email <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> or comment <b>LAB</b> on Instagram <a href="https://www.instagram.com/kriyaavid/" target="_blank" rel="noopener noreferrer">@kriyaavid</a>.</p>
 <p style="color:#e7dfca">Free 20 minutes · online · no obligation · Std 3–12 curriculum map included.</p><a class="btn" href="{rel}free-demo/">Book my free demo →</a><a class="btn alt" href="mailto:kriyaavid@gmail.com?subject=Free%20Skill%20Lab%20Demo%20—%20KRIYAAVID">Email kriyaavid@gmail.com</a></section>"""
 FAQ_STD=[('What is KRIYAAVID?','KRIYAAVID builds composite skill labs for schools in India — the lab, STEM toolkits, Std 3–12 curriculum and trained teachers working as one system for robotics, AI, IoT and cybersecurity.'),
 ('Which classes does KRIYAAVID cover?','Std 3–12: Explorer in Std 3–5, Builder in Std 6–8, Innovator in Std 9–10, Founder in Std 11–12.'),
@@ -409,7 +462,7 @@ PAGE_FAQS={
 'ai-ct-lab/':[('What do students play in the AI & CT Lab?','Playable computational-thinking games — patterns, binary, robot steps and logic — that teach sequencing, decomposition and data thinking before students build real devices.'),
 ('Does it need install or accounts?','No install and no account for the browser games. In school, the same concepts continue with toolkits, robotics and trained teachers in regular periods.'),
 ('How does it progress Std 3–12?','Block coding and logic games in junior bands, Python and data projects in middle school, then applied AI, vision and capstone products for seniors.'),
-('How does it link to Kaushal Bodh / CT & AI?','Games and lesson packs map to Kaushal Bodh (Std 6–8) and the CT & AI curriculum (Std 3–8) inside the timetable. Confirm your board’s current circular.'),('Which classes is CT & AI for?','CBSE Computational Thinking & AI runs Classes 3–8 from session 2026-27. KRIYAAVID maps games and builds to it, then extends Std 9–12 into Python, AI projects and capstones inside our Std 3–12 programme. Confirm the latest CBSE circular.'),('Can parents try the games at home?','Yes — the browser games need no install or account, so families can see the thinking skills students then apply to real devices in school periods.')],
+('How does it link to Kaushal Bodh / CT & AI?','Games and lesson packs map to Kaushal Bodh (Std 6–8) and the CT & AI curriculum (Std 3–8) inside the timetable. Confirm your board’s current circular.'),('Which classes are CT & AI for?','CBSE Computational Thinking & AI runs Classes 3–8 from session 2026-27. KRIYAAVID maps games and builds to it, then extends Std 9–12 into Python, AI projects and capstones inside our Std 3–12 programme. Confirm the latest CBSE circular.'),('Can parents try the games at home?','Yes — the browser games need no install or account, so families can see the thinking skills students then apply to real devices in school periods.')],
 'teacher-training/':[('What are L1–L3?','L1 makes a teacher confident to run guided builds. L2 adds coding, sensors and project mentoring. L3 prepares faculty to lead showcases, competitions and the lab timetable independently.'),
 ('Who can join the academy?','Science, maths, computer and skill-subject teachers from Std 3–12 schools — no prior robotics experience needed.'),
 ('Is training hands-on in a real lab?','Yes. Small cohorts build with the exact kits students will use, practise debugging, and co-teach real periods with KRIYAAVID teachers.'),
@@ -445,7 +498,7 @@ FAQ_HUB=[('What is a composite skill lab?','One timetable-ready space where Std 
 ('Who teaches in the lab?','Trained KRIYAAVID co-teachers plus L1–L3 certification for your existing faculty, so the lab never stays locked.'),
 ('Which boards and classes?','Std 3–12, CBSE / ICSE / State Board, including Kaushal Bodh and CT & AI themes.'),
 ('Do you serve our city?','Karnataka service areas including Bengaluru, Mysuru, Hubballi, Mangaluru, Belagavi, Davanagere, Ballari, Kalaburagi, Shivamogga, Tumakuru, Chikkamagaluru and Chitradurga; across South India / India on enquiry. Our office is in Bengaluru, Karnataka; demos start online and campus visits are arranged on request.'),
-('How do we start?','Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid for a free 20-minute demo.'),('What is the CBSE composite skill lab deadline?','Schools already affiliated to CBSE must establish the lab by 22 August 2027 (Circular Skill-13/2026, following Skill-75/2024). Schools seeking fresh affiliation need it as a prerequisite. Confirm the latest CBSE circular for your school.'),('Which classes is Kaushal Bodh for?','Kaushal Bodh is the CBSE Std 6–8 skill-education subject (mandatory in Classes VI–VIII from 2026-27). KRIYAAVID supports it inside our Std 3–12 programme, and serves ICSE and State Board schools with equivalent skill-education planning. Confirm your board’s current circular.')]
+('How do we start?','Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid for a free 20-minute demo.'),('What is the CBSE composite skill lab deadline?','Schools already affiliated to CBSE must establish the lab by 22 August 2027 (Circular Skill-13/2026, following Skill-75/2024). Schools seeking fresh affiliation need it as a prerequisite. Confirm the latest CBSE circular for your school.'),('Which classes are Kaushal Bodh for?','Kaushal Bodh is the CBSE Std 6–8 skill-education subject (mandatory in Classes VI–VIII from 2026-27). KRIYAAVID supports it inside our Std 3–12 programme, and serves ICSE and State Board schools with equivalent skill-education planning. Confirm your board’s current circular.')]
 
 # ================= HOME =================
 home=f"""
@@ -496,14 +549,14 @@ home=f"""
 
 <section><div class="kicker reveal">04 · Grade bands</div><h2 class="reveal">From first circuit to founder.</h2>
 <div class="tabs" role="tablist">
-<button role="tab" aria-selected="true" aria-controls="g1">Std 3–5 · Explorer</button>
-<button role="tab" aria-selected="false" aria-controls="g2">Std 6–8 · Builder</button>
-<button role="tab" aria-selected="false" aria-controls="g3">Std 9–10 · Innovator</button>
-<button role="tab" aria-selected="false" aria-controls="g4">Std 11–12 · Founder</button></div>
-<div class="tabpanel" id="g1"><h3>Explorer — wonder, wired</h3><p>Circuits, simple machines, block coding and first robot builds. Homework that moves, confidence parents can see.</p></div>
-<div class="tabpanel" id="g2" hidden><h3>Builder — robotics & sensors</h3><p>Robot cars, IoT models, Kaushal Bodh projects, CT & AI foundations and Python basics.</p></div>
-<div class="tabpanel" id="g3" hidden><h3>Innovator — products, not files</h3><p>AI, automation, 3D fabrication, data and product design — costed, branded and pitched.</p></div>
-<div class="tabpanel" id="g4" hidden><h3>Founder — capstone & careers</h3><p>Edge AI, cybersecurity, capstone products, incubation and future-career pathways in STEM.</p></div></section>
+<button role="tab" id="tab-g1" aria-selected="true" aria-controls="g1">Std 3–5 · Explorer</button>
+<button role="tab" id="tab-g2" aria-selected="false" aria-controls="g2">Std 6–8 · Builder</button>
+<button role="tab" id="tab-g3" aria-selected="false" aria-controls="g3">Std 9–10 · Innovator</button>
+<button role="tab" id="tab-g4" aria-selected="false" aria-controls="g4">Std 11–12 · Founder</button></div>
+<div class="tabpanel" role="tabpanel" id="g1" aria-labelledby="tab-g1"><h3>Explorer — wonder, wired</h3><p>Circuits, simple machines, block coding and first robot builds. Homework that moves, confidence parents can see.</p></div>
+<div class="tabpanel" role="tabpanel" id="g2" aria-labelledby="tab-g2" hidden><h3>Builder — robotics & sensors</h3><p>Robot cars, IoT models, Kaushal Bodh projects, CT & AI foundations and Python basics.</p></div>
+<div class="tabpanel" role="tabpanel" id="g3" aria-labelledby="tab-g3" hidden><h3>Innovator — products, not files</h3><p>AI, automation, 3D fabrication, data and product design — costed, branded and pitched.</p></div>
+<div class="tabpanel" role="tabpanel" id="g4" aria-labelledby="tab-g4" hidden><h3>Founder — capstone & careers</h3><p>Edge AI, cybersecurity, capstone products, incubation and future-career pathways in STEM.</p></div></section>
 
 <section><div class="kicker reveal">Inside the lab</div><h2 class="reveal">Real benches. Real builds.<br>Real skills.</h2>
 <p class="lead reveal">What a skill period actually looks like — measuring, wiring, coding, printing and growing, with a trained teacher in the room.</p>
@@ -521,7 +574,7 @@ home=f"""
 <section><div class="kicker reveal">Proof, not promises</div><h2 class="reveal">Judge any lab partner<br>by evidence.</h2>
 <p class="lead reveal">KRIYAAVID does not publish star ratings or testimonials it cannot evidence, and photography on this site is illustrative of lab programmes — not claimed as our own students. Here is the proof you can check before you decide:</p>
 {cards([
-('Watch the builds','Reels of locked labs, homework that moves and consumers becoming builders — send one to your principal.','<a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid →</a>'),
+('Watch the builds','Reels of locked labs, homework that moves and consumers becoming builders — send one to your principal.','<a href="https://www.instagram.com/kriyaavid/" target="_blank" rel="noopener noreferrer">Instagram @kriyaavid →</a>'),
 ('Use the inspection checklist','Layout, equipment list, curriculum map, trained teachers, safety routines and student evidence — the same checklist we plan against.','<a href="inspection-ready-skill-lab/">Inspection-ready checklist →</a>'),
 ('See it live, free','Twenty minutes online: lab, curriculum map and teacher model, with your questions answered straight.','<a href="free-demo/">Book the free demo →</a>')])}
 <p class="reveal">When partner schools give permission, named reviews and case stories will appear here with school, city and scope. Until then, no invented proof — ever.</p></section>
@@ -547,7 +600,7 @@ home=f"""
 
 <section class="dark reveal"><div class="kicker">07 · Watch</div><h2>Locked labs. Homework that moves.<br>Consumers → builders.</h2>
 <p class="lead" style="color:#e7dfca">Watch KRIYAAVID reels, send one to your principal, and comment <b>LAB</b> for a free demo.</p>
-<a class="btn" href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid</a><a class="btn alt" href="https://www.facebook.com/kriyaavid" rel="noopener noreferrer">Facebook @kriyaavid</a></section>
+<a class="btn" href="https://www.instagram.com/kriyaavid/" target="_blank" rel="noopener noreferrer">Instagram @kriyaavid</a><a class="btn alt" href="https://www.facebook.com/kriyaavid" target="_blank" rel="noopener noreferrer">Facebook @kriyaavid</a></section>
 
 <section><div class="kicker reveal">08 · Guides for school leaders</div><h2 class="reveal">Start with the question<br>your school is asking.</h2>
 <p class="lead reveal">Practical guides written for principals and teachers — what to build, how it runs in the timetable, and what to check before you invest.</p>
@@ -603,12 +656,12 @@ PAGE_EXTRA={
 'incubation/':'<section><div class="kicker reveal">How incubation runs</div><h2 class="reveal">A term inside<br>the incubation hub.</h2><p class="lead reveal">Teams start from a named user with a real problem — an elder who needs a voice assistant, a farmer watching water levels, a classroom that wastes energy. They prototype in the lab, test with evidence, log failures honestly, and iterate until the device works outside the demo table.</p><p class="reveal">Senior students cost and brand their product before pitching it; younger bands showcase guided builds with the same discipline at their level. Builds grow out of the <a href="../catalog/">13-project catalog</a> sequences and the <a href="../innovation-lab-for-schools/">innovation lab</a> periods, so incubation is a pathway, not an annual event.</p></section>',
 'makerspace-manager/':'<section><div class="kicker reveal">A week in My Lab</div><h2 class="reveal">Booked benches.<br>Evidence every period.</h2><p class="lead reveal">A teacher reserves benches and printers for Tuesday\u2019s Std 7 period. Students log each build step with photos, code and test data. Safety certification gates the machines that need it. By Friday, the principal can see exactly which teams shipped, which are stuck, and what the showcase will hold.</p><p class="reveal">That record is what turns a <a href="../composite-skill-lab/">composite skill lab</a> from equipment into proof — portfolios parents see at PTM and progress a school can show inspectors, without extra registers for teachers to maintain.</p></section>',
 'csr-partners/':'<section><div class="kicker reveal">What partners actually fund</div><h2 class="reveal">The whole loop,<br>not just the ribbon-cutting.</h2><p class="lead reveal">A funded lab that stays locked helps no one. CSR support through KRIYAAVID covers the working system — setup, STEM toolkits, Std 3–12 curriculum, trained teachers and termly showcases — with reporting on devices shipped, lab hours booked and teacher certification.</p><p class="reveal">Government schools in <a href="../composite-skill-lab-karnataka/">Karnataka districts</a> and across South India are prioritised, and every funded build is tracked in the <a href="../makerspace-manager/">My Lab workspace</a> so partners see evidence, not just photographs of an inauguration.</p></section>',
-'about/':'<section><div class="kicker reveal">Why KRIYAAVID exists</div><h2 class="reveal">Locked labs teach nothing.</h2><p class="lead reveal">Indian schools do not lack ambition — they lack a system that survives the timetable. Equipment without curriculum gathers dust; curriculum without trained teachers becomes a project file. KRIYAAVID was built to close that loop: lab, toolkits, Std 3–12 curriculum and trained teachers, running every week.</p><p class="reveal">We serve CBSE, ICSE and State Board schools, Karnataka and South India first and schools across India on enquiry, with demos that start online. Principals usually begin with the <a href="../composite-skill-lab/">composite skill lab guide</a> or the <a href="../free-skill-lab-demo/">20-minute principal demo</a>.</p></section>'}
+'about/':'<section><div class="kicker reveal">Who is behind KRIYAAVID</div><h2 class="reveal">Pavan H P, Co-founder.</h2><p class="lead reveal">KRIYAAVID is led by its co-founder Pavan H P, who signs school outreach personally. Demos, proposals and lab planning start with a direct conversation — email <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>. Named school reviews and case studies will appear here only with each school\'s permission; none are claimed before they exist.</p></section><section><div class="kicker reveal">Why KRIYAAVID exists</div><h2 class="reveal">Locked labs teach nothing.</h2><p class="lead reveal">Indian schools do not lack ambition — they lack a system that survives the timetable. Equipment without curriculum gathers dust; curriculum without trained teachers becomes a project file. KRIYAAVID was built to close that loop: lab, toolkits, Std 3–12 curriculum and trained teachers, running every week.</p><p class="reveal">We serve CBSE, ICSE and State Board schools, Karnataka and South India first and schools across India on enquiry, with demos that start online. Principals usually begin with the <a href="../composite-skill-lab/">composite skill lab guide</a> or the <a href="../free-skill-lab-demo/">20-minute principal demo</a>.</p></section>'}
 
 for slug,(title,desc,hh,hp,img,items) in PAGES.items():
     img2,cap2=PAGE_IMG2.get(slug,(img,title))
     _faq=PROPOSAL_FAQ if slug=='composite-lab/' else PAGE_FAQS.get(slug,FAQ_STD)
-    b=f'<section>{fig("../",img,title)}'+cards([(t,d,'') for t,d in items])+PAGE_NEXT.get(slug,'')+'</section><section><div class="split"><div class="reveal"><div class="kicker">In practice</div><h2>Seen in a real school week.</h2><p class="lead">'+cap2+'. KRIYAAVID programmes are built around timetabled periods, trained teachers and evidence of learning — not one-off events.</p><a class="btn dark-btn" href="../free-demo/">Book a free demo →</a></div>'+fig('../',img2,cap2)+'</div></section>'+PAGE_EXTRA.get(slug,'')+faq_html(_faq)+cta_dark('../')
+    b=f'<section>{fig("../",img,title)}'+cards([(t,d,'') for t,d in items])+PAGE_NEXT.get(slug,'')+'</section><section><div class="split"><div class="reveal"><div class="kicker">In practice</div><h2>In a timetabled school week.</h2><p class="lead">'+cap2+'. KRIYAAVID programmes are built around timetabled periods, trained teachers and evidence of learning — not one-off events.</p><a class="btn dark-btn" href="../free-demo/">Book a free demo →</a></div>'+fig('../',img2,cap2)+'</div></section>'+PAGE_EXTRA.get(slug,'')+faq_html(_faq)+cta_dark('../')
     page(slug,title,desc,b,hh,hp,img,title,faq=_faq,service=(slug!='about/'))
 
 games="""<section><div class="kicker reveal">Live playground — no install, no account</div><h2 class="reveal">Think like a machine.<br>Play like a kid.</h2>
@@ -625,15 +678,16 @@ def lead_form(heading):
     return f"""<section><div class="split"><div class="reveal"><div class="kicker">Free 20-minute demo</div><h2>{heading}</h2>
 <p class="lead">Tell us your school and we reply from <b>kriyaavid@gmail.com</b> with a demo slot and the Std 3–12 curriculum map.</p>
 <p>✓ Composite skill lab walkthrough &nbsp; ✓ Curriculum map Std 3–12<br>✓ Trained-teacher model &nbsp; ✓ School-specific quote — contact for price</p>
-<p>Prefer social? Comment <b>LAB</b> on <a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid</a> or message <a href="https://www.facebook.com/kriyaavid" rel="noopener noreferrer">Facebook @kriyaavid</a>. Open daily 12:00 AM–11:30 PM.</p></div>
+<p>Prefer social? Comment <b>LAB</b> on <a href="https://www.instagram.com/kriyaavid/" target="_blank" rel="noopener noreferrer">Instagram @kriyaavid</a> or message <a href="https://www.facebook.com/kriyaavid" target="_blank" rel="noopener noreferrer">Facebook @kriyaavid</a>. Open daily 12:00 AM–11:30 PM.</p></div>
 <div class="form-card reveal"><form id="lead-form" data-endpoint="" action="mailto:kriyaavid@gmail.com" method="post" enctype="text/plain">
-<label style="position:absolute;left:-9999px" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
-<div class="f2"><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><label>School<input name="school" required maxlength="120" autocomplete="organization"></label></div>
-<div class="f2"><label>City (optional)<input name="city" maxlength="80" autocomplete="address-level2"></label><label>Email<input type="email" name="email" required maxlength="120" autocomplete="email"></label></div>
+<label style="display:none">Leave blank<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
+<div class="f2"><label>Your name *<input name="name" required maxlength="80" autocomplete="name"></label><label>School *<input name="school" required maxlength="120" autocomplete="organization"></label></div>
+<label>Email *<input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+<details><summary style="cursor:pointer;font-weight:700;padding:12px 0">Optional: city, situation, message</summary><label>City (optional)<input name="city" maxlength="80" autocomplete="address-level2"></label>
 <label>Your situation (optional)<select name="situation"><option value="">Choose one…</option><option>CBSE composite lab deadline</option><option>Lab locked / no trained teacher</option><option>ATL exists, rarely used</option><option>Kaushal Bodh / CT &amp; AI</option><option>Cost, equipment &amp; BOQ</option><option>Parents asking for coding &amp; robotics</option><option>Inspection readiness</option><option>Other</option></select></label>
-<label>Message (optional)<textarea name="message" rows="3" maxlength="1200" placeholder="Board, grades, available space — or just say demo"></textarea></label>
-<button class="btn" type="submit" style="width:100%;margin-top:22px">Send to kriyaavid@gmail.com →</button>
-<p><small id="lead-note">Opens your mail app addressed to kriyaavid@gmail.com — tap send and your lead reaches us directly.</small></p></form></div></div></section>"""
+<label>Message (optional)<textarea name="message" rows="3" maxlength="1200" placeholder="Board, grades, available space — or just say demo"></textarea></label></details>
+<button class="btn btn-submit" type="submit" style="width:100%;margin-top:22px"><span class="btn-label">Send to kriyaavid@gmail.com →</span><span class="btn-bar" aria-hidden="true"></span></button>
+<p><small id="lead-note" role="status" aria-live="polite">Opens your mail app addressed to kriyaavid@gmail.com — tap send and your lead reaches us directly.</small></p></form></div></div></section>"""
 page('free-demo/','Free Skill Lab Demo for Schools','Book a free 20-minute KRIYAAVID composite skill lab demo for Std 3–12 — lab, curriculum map and teacher model. Email kriyaavid@gmail.com.',lead_form('See the lab working.')+faq_html(FREE_DEMO_FAQ)+'<section><p class="reveal">Principals short on time: the <a href="../free-skill-lab-demo/">20-minute principal demo guide</a> explains exactly what happens in the session, who should attend, and what you receive afterwards — no obligation.</p></section>','Free Skill Lab Demo <em>for Schools</em>','Lab, kits, curriculum and teachers — one loop, twenty minutes, zero obligation.','new-student-presentation.jpg','Student presenting her robot to the principal',faq=FREE_DEMO_FAQ)
 page('contact/','Contact KRIYAAVID — Free Skill Lab Demo Std 3–12','Contact KRIYAAVID for composite skill labs Std 3–12: kriyaavid@gmail.com, Instagram and Facebook @kriyaavid. Open daily 12:00 AM–11:30 PM.',lead_form('Talk to KRIYAAVID.'),'Contact <em>KRIYAAVID.</em>','Principals, teachers, parents and partners welcome. Open daily 12:00 AM–11:30 PM.','15-science-students-lab.jpg','Students in a science lab',service=False)
 page('faq/','KRIYAAVID FAQ — Composite Skill Labs Std 3–12','Frequently asked questions about KRIYAAVID composite skill labs, STEM toolkits, trained teachers and free demos for Std 3–12.',faq_html(FAQ_HUB)+'<section><p class="reveal">Planning a lab now? Read the <a href="../cbse-composite-skill-lab-requirements/">CBSE composite skill lab requirements</a> guide, or book the <a href="../free-demo/">free 20-minute demo for principals</a>.</p></section>'+cta_dark('../'),'Questions, <em>answered straight.</em>','Everything principals, teachers and parents ask us first.','16-science-girl-experiment.jpg','Curiosity, experiment, build',faq=FAQ_HUB,service=False)
@@ -1007,7 +1061,7 @@ _f=GUIDE_FAQS['atl-tinkering-lab']
 GUIDE_FAQS['atl-tinkering-lab']=_f[:3]+[('What projects do students build in the ATL?','Std 3–5 explore circuits and simple robots; Std 6–8 build sensor and IoT models; Std 9–10 create AI/automation and 3D-fabricated products; Std 11–12 run capstone innovations with costing and pitching — documented every term for PTM and exhibitions.')]
 # Kaushal: precise classes + hours FAQs
 _f=GUIDE_FAQS['kaushal-bodh']
-GUIDE_FAQS['kaushal-bodh']=_f[:2]+[('Which classes is Kaushal Bodh for?','Kaushal Bodh is the CBSE Std 6–8 skill-education subject (mandatory in Classes VI–VIII from 2026-27). KRIYAAVID supports it inside our Std 3–12 programme, and serves ICSE and State Board schools with equivalent skill-education planning. Confirm your board’s current circular.'),('How many hours does Kaushal Bodh need?','Plan around three projects a year at roughly 30 hours each. We map those hours into your existing timetable with trained co-teachers, so no period is borrowed from core subjects without a plan.')]+_f[3:]
+GUIDE_FAQS['kaushal-bodh']=_f[:2]+[('Which classes are Kaushal Bodh for?','Kaushal Bodh is the CBSE Std 6–8 skill-education subject (mandatory in Classes VI–VIII from 2026-27). KRIYAAVID supports it inside our Std 3–12 programme, and serves ICSE and State Board schools with equivalent skill-education planning. Confirm your board’s current circular.'),('How many hours does Kaushal Bodh need?','Plan around three projects a year at roughly 30 hours each. We map those hours into your existing timetable with trained co-teachers, so no period is borrowed from core subjects without a plan.')]+_f[3:]
 # Requirements: circular-cited space + deadline + internet FAQs
 _f=GUIDE_FAQS['cbse-composite-skill-lab-requirements']
 GUIDE_FAQS['cbse-composite-skill-lab-requirements']=[('What space is needed for a CBSE composite skill lab?','CBSE Circular Skill-75/2024 (23 Aug 2024), restated in Skill-13/2026 (20 Mar 2026): one Composite Skill Lab of 600 sq ft for Classes VI–XII, or two labs of 400 sq ft each — one for VI–X, one for XI–XII. Confirm the latest CBSE circular for your school.')]+_f[1:]+[('What is the CBSE composite skill lab deadline?','Schools already affiliated to CBSE must establish the lab by 22 August 2027 (Circular Skill-13/2026, following Skill-75/2024). Schools seeking fresh affiliation need it as a prerequisite. Confirm the latest CBSE circular for your school.'),('What internet does a composite skill lab need?','Coding/AI stations and IoT builds need reliable connectivity and charging points planned into benching; offline-first activities keep periods running during outages.')]
@@ -1058,7 +1112,7 @@ for i,(slug,title,desc,h1,intro,img) in enumerate(GUIDES):
 <p class="reveal" style="margin-top:26px">Pricing is school-specific — it depends on student strength, grades and scope. <a href="mailto:kriyaavid@gmail.com">Email kriyaavid@gmail.com</a> for a transparent quote, or book the free 20-minute demo and see the system working first.</p></section>
 {guide_detail_html(slug)}{GUIDE_EXTRA.get(slug,'')}
 <section>{GUIDE_NEXT.get(slug,'')}</section>
-<section><div class="split">{fig('../',img2,cap2)}<div class="reveal"><div class="kicker">In practice</div><h2>What it looks like in school.</h2><p class="lead">{cap2}. Sessions run in regular periods with trained teachers, documented builds and a showcase at the end of term.</p><a class="btn dark-btn" href="../free-demo/">See it in a free demo →</a></div></div></section>
+<section><div class="split">{fig('../',img2,cap2)}<div class="reveal"><div class="kicker">In practice</div><h2>In a timetabled school week.</h2><p class="lead">{cap2}. Sessions run in regular periods with trained teachers, documented builds and a showcase at the end of term.</p><a class="btn dark-btn" href="../free-demo/">See it in a free demo →</a></div></div></section>
 <section><div class="kicker reveal">Keep exploring</div><h2 class="reveal">More KRIYAAVID guides.</h2>
 {cards([(r[1],r[2],f'<a href="../{r[0]}/">{r[1]} →</a>') for r in related])}</section>
 {faq_html(GUIDE_FAQS.get(slug,FAQ_STD))}{cta_dark('../')}"""
@@ -1136,7 +1190,7 @@ blr_extra,BLR_FAQ),
 keywords=['composite skill lab Bengaluru','STEM lab Bengaluru','robotics lab Bengaluru','tinkering lab Bengaluru','skill lab Whitefield','STEM lab Electronic City','robotics lab Sarjapur HSR','KRIYAAVID Bengaluru'],faq=BLR_FAQ)
 
 
-INSP_FAQ=[('What documents should a skill lab keep ready?','Layout, zoned equipment list, curriculum map, teacher arrangement, safety and storage routines, timetable and student project evidence. Confirm your board current circular; this is planning guidance, not legal advice.'),('Does KRIYAAVID help before inspection?','Yes — audit, gap plan, teacher readiness and evidence files, then weekly periods so readiness is real, not staged. Email kriyaavid@gmail.com for a free demo.'),('Which classes and boards?','Std 3–12, CBSE, ICSE and State Board, including Kaushal Bodh Std 6–8 and CT & AI Std 3–8 themes.')]
+INSP_FAQ=[('What documents should a skill lab keep ready?','Layout, zoned equipment list, curriculum map, teacher arrangement, safety and storage routines, timetable and student project evidence. Confirm your board’s current circular; this is planning guidance, not legal advice.'),('Does KRIYAAVID help before inspection?','Yes — audit, gap plan, teacher readiness and evidence files, then weekly periods so readiness is real, not staged. Email kriyaavid@gmail.com for a free demo.'),('Which classes and boards?','Std 3–12, CBSE, ICSE and State Board, including Kaushal Bodh Std 6–8 and CT & AI Std 3–8 themes.')]
 page('inspection-ready-skill-lab/','Inspection-Ready Skill Lab Checklist Std 3–12','Inspection-ready skill lab checklist: layout, equipment, curriculum, trained teachers, safety, student evidence. Std 3–12. kriyaavid@gmail.com',
 loc_body('../','An inspection-ready lab is not a decorated room. It is a timetable-ready space with zoned equipment, a Std 3–12 curriculum map, trained teachers, safety routines and student work that proves weekly use.',
 [('Layout & safety','Benching, storage, charging, PPE, signage and student flow documented.','<a href="../skill-lab-setup-for-schools/">Lab setup →</a>'),('Equipment list','Zoned BOQ matched to grades and sections, maintained termly.','<a href="../composite-lab/">Proposal & BOQ →</a>'),('Curriculum evidence','Lesson packs, portfolios and showcases across Std 3–12.','<a href="../kaushal-bodh/">Kaushal Bodh →</a>'),('Trained teachers','Co-teaching plus L1–L3 certification for your faculty.','<a href="../teacher-training/">Teacher training →</a>')],
@@ -1144,9 +1198,10 @@ loc_body('../','An inspection-ready lab is not a decorated room. It is a timetab
 'Inspection-Ready <em>Skill Lab</em>','Layout, equipment, curriculum, teachers and evidence — together.','01-robotics-students-project.jpg','Students building in an inspection-ready lab',keywords=['inspection ready skill lab','composite skill lab inspection','school lab documentation checklist','KRIYAAVID inspection'],faq=INSP_FAQ)
 SIT_LINKS=[('CBSE deadline','cbse-composite-skill-lab-requirements/'),('Locked lab, no teacher','locked-school-lab/'),('ATL not utilised','atl-tinkering-lab-india/'),('Kaushal Bodh Std 6–8','kaushal-bodh/'),('CT & AI Std 3–8','ai-ct-lab/'),('600 sq ft / 2×400 layout','skill-lab-setup-for-schools/'),('Cost, equipment & BOQ','composite-skill-lab-cost/'),('Bengaluru setup','locations/bengaluru/'),('Karnataka setup','composite-skill-lab-karnataka/'),('No lab teacher','teacher-training/'),('Parent demand','parents-coding-robotics-school/'),('Choosing a partner','how-to-choose-stem-lab-partner/'),('Inspection-ready','inspection-ready-skill-lab/')]
 SIT_LINKS += [('CBSE deadline timeline','cbse-skill-lab-deadline-2027/'),('Equipment list by zone','composite-skill-lab-equipment-list/'),('ATL vs composite lab','atl-vs-composite-skill-lab/'),('Robotics vs composite','robotics-lab-vs-composite-skill-lab/'),('Utilisation timetable','school-lab-utilisation-timetable/'),('ICSE & State Board','composite-skill-lab-icse-state-board/')]
+SIT_FAQ=[('Where should a principal start?','Start with the situation closest to your school — deadline, locked lab, teacher shortage, ATL use, cost or inspection — then book a free 20-minute demo to map it to your rooms, sections and timetable.'),('Does KRIYAAVID only sell equipment?','No. KRIYAAVID builds the running lab: space and equipment, STEM toolkits, Std 3–12 curriculum and trained teachers, so periods happen every week.'),('Which boards and classes?','Std 3–12 for CBSE, ICSE and State Board schools, including Kaushal Bodh Std 6–8 and CT & AI Std 3–8 themes. Office in Bengaluru, Karnataka; demos online across India.')]
 page('school-situations/','Principal Situations — Skill Lab Help Std 3–12','Principal situations: CBSE deadline, locked lab, ATL, Kaushal Bodh, CT & AI, BOQ, Bengaluru, teachers, parents, inspection. Std 3–12.',
-'<section><div class="kicker reveal">Start with your situation</div><h2 class="reveal">Principals search the problem first.</h2><p class="lead reveal">Choose the situation closest to your school. Each page gives the answer first, a step plan, and the KRIYAAVID running-lab model — lab, toolkits, curriculum and trained teachers, Std 3–12, office in Bengaluru, Karnataka.</p>'+cards([(t,'Answer-first plan for this exact situation.','<a href="../'+u+'">Open →</a>') for t,u in SIT_LINKS])+'</section>'+cta_dark('../'),
-'What Situation Is <em>Your School In?</em>','Deadline, locked lab, ATL, teachers, parents or inspection — start there.','03-children-robotics-together.jpg','Students building robotics together',keywords=['school skill lab situations','composite skill lab help principals','KRIYAAVID situations'],faq=INSP_FAQ)
+'<section><div class="kicker reveal">Start with your situation</div><h2 class="reveal">Principals search the problem first.</h2><p class="lead reveal">Choose the situation closest to your school. Each page gives the answer first, a step plan, and the KRIYAAVID running-lab model — lab, toolkits, curriculum and trained teachers, Std 3–12, office in Bengaluru, Karnataka.</p>'+cards([(t,'Answer-first plan for this exact situation.','<a href="../'+u+'" aria-label="Open: '+t+'">Open →</a>') for t,u in SIT_LINKS])+'</section>'+faq_html(SIT_FAQ)+cta_dark('../'),
+'What Situation Is <em>Your School In?</em>','Deadline, locked lab, ATL, teachers, parents or inspection — start there.','03-children-robotics-together.jpg','Students building robotics together',keywords=['school skill lab situations','composite skill lab help principals','KRIYAAVID situations'],faq=SIT_FAQ)
 
 # ===== 4 dedicated situation pages (1000-keyword situation mapping, 2026-12-18) =====
 def sit_page(slug,title,desc,short,card_items,extra,faq,hero_h,hero_p,img,cap,keywords):
@@ -1302,7 +1357,7 @@ sit_page('robotics-lab-vs-composite-skill-lab/','Robotics Lab vs Composite Skill
 ROBCOMP_FAQ,'One Sector, <em>or the Whole Future?</em>','Robotics as the strongest zone of a composite lab.','05-teen-robotics-workshop.jpg','Students in a robotics workshop building and coding',
 ['robotics lab vs composite skill lab','robotics lab or STEM lab school','composite lab vs robotics lab India'])
 
-UTIL_FAQ=[('How many lab periods per week per class?','Typically 1–2 for Std 3–5, 2 for Std 6–8, and 2 plus a club for Std 9–12, adjusted to sections and benching. The lab itself should run every school day.'),('How do many sections share one lab?','Section rotation planned around team benches, labelled kit trays and charging, with parallel theory or coding tasks where needed.'),('How is utilisation proven?','Timetable records, student builds, portfolios, showcases and term reviews — evidence parents and inspectors can inspect.')]
+UTIL_FAQ=[('How many lab periods per week per class?','Typically 1–2 for Std 3–5, 2 for Std 6–8, and 2 plus a club for Std 9–12, adjusted to sections and benching. The lab itself should run every school day.'),('How can many sections share one lab?','Section rotation planned around team benches, labelled kit trays and charging, with parallel theory or coding tasks where needed.'),('How is utilisation proven?','Timetable records, student builds, portfolios, showcases and term reviews — evidence parents and inspectors can inspect.')]
 sit_page('school-lab-utilisation-timetable/','School Lab Utilisation & Timetable Plan Std 3–12',
 'School skill lab utilisation timetable: periods per grade band, section rotation, kit trays, trained teachers, evidence. KRIYAAVID Std 3–12: kriyaavid@gmail.com',
 'A lab used only for exhibitions is a showroom. Healthy utilisation means the room runs every school day: grade-banded periods, section rotation around team benches, labelled kit trays that reset in minutes, and a named trained teacher accountable for the timetable. KRIYAAVID designs that operating system with your sections — then co-teaches until your faculty own it.',
@@ -1326,15 +1381,29 @@ sit_page('composite-skill-lab-icse-state-board/','Composite Skill Lab for ICSE &
 ('Parent-visible proof','Builds, take-home projects and showcases.','<a href="../parents-coding-robotics-school/">Parent demand →</a>'),
 ('Trained teachers','Co-teaching plus L1–L3 certification for faculty.','<a href="../teacher-training/">Teacher training →</a>'),
 ('Honest BOQ','Itemised, school-specific quote. Contact for price.','<a href="../composite-skill-lab-cost/">Cost & BOQ →</a>')],
-'<section><div class="kicker reveal">Every board, same loop</div><h2 class="reveal">Why non-CBSE schools build composite labs anyway.</h2><p class="lead reveal">Admissions tours now include the lab. Parents compare future readiness across boards, students expect AI and robotics, and skill subjects need hands-on evidence. A running composite lab answers all three — without waiting for a mandate. Confirm your board current requirements; KRIYAAVID plans space, equipment and teachers around them.</p><p class="reveal">Compare with the <a href="../cbse-composite-skill-lab-requirements/">CBSE requirements guide</a>, then book a <a href="../free-demo/">free 20-minute online demo</a>.</p></section>',
+'<section><div class="kicker reveal">Every board, same loop</div><h2 class="reveal">Why non-CBSE schools build composite labs anyway.</h2><p class="lead reveal">Admissions tours now include the lab. Parents compare future readiness across boards, students expect AI and robotics, and skill subjects need hands-on evidence. A running composite lab answers all three — without waiting for a mandate. Confirm your board’s current requirements; KRIYAAVID plans space, equipment and teachers around them.</p><p class="reveal">Compare with the <a href="../cbse-composite-skill-lab-requirements/">CBSE requirements guide</a>, then book a <a href="../free-demo/">free 20-minute online demo</a>.</p></section>',
 BOARD_FAQ,'Parent Demand <em>Does Not Check the Board.</em>','Composite labs for ICSE and State Board schools, Std 3–12.','10-students-laptops-teacher.jpg','Students coding with a trained teacher',
 ['composite skill lab ICSE','skill lab State Board schools','STEM lab ICSE school India','robotics lab ICSE State Board'])
 
 
+# Privacy & terms (Guide-64 AI #34): honest, no invented legal entity/address/phone.
+page('privacy/','Privacy & Terms — KRIYAAVID',
+'KRIYAAVID privacy and terms: demo enquiries by email, Google Analytics, illustrative photography, contact-for-price quotes for Std 3-12 schools.',
+'<section><div class="kicker reveal">Privacy</div><h2 class="reveal">What we collect, plainly.</h2>'
+'<p class="lead reveal">This website uses Google Analytics to understand visits in aggregate. The demo form opens your own mail app addressed to kriyaavid@gmail.com — nothing is sent until you press Send, and we use your name, school and email only to reply with a demo slot, curriculum map and quote. We do not sell enquiry details.</p>'
+'<p class="reveal">Social links go to Instagram, Facebook, YouTube, Threads, X and Pinterest, where those platforms\' own privacy policies apply. To ask what we hold about your enquiry, or to have it deleted, email <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>.</p></section>'
+'<section><div class="kicker reveal">Terms</div><h2 class="reveal">Demos, quotes and honest limits.</h2>'
+'<p class="lead reveal">The free demo is 20 minutes, online, with no obligation. Pricing is contact-for-price: every school receives an itemised, school-specific quote — no price on this site is a binding offer. Board requirements change; confirm the current circular for your board before approving space or spend.</p>'
+'<p class="reveal">Photography on this site is illustrative of KRIYAAVID lab programmes (licensed stock and generated imagery), not photographs of named client schools. Named reviews and case studies appear only with permission. KRIYAAVID office: Bengaluru, Karnataka, India. Open daily 12:00 AM–11:30 PM.</p>'
+'<p class="reveal">Watch a build before you book: <a href="https://youtube.com/shorts/CgOYpvKDAW4" target="_blank" rel="noopener noreferrer">KRIYAAVID AI Circuit Lab (YouTube Short)</a> and <a href="https://www.youtube.com/shorts/y1SEQyrbVUk" target="_blank" rel="noopener noreferrer">Smart Plant Thirst Alert (YouTube Short)</a> — students Std 3–12 design, code and test, then build for real. Captions are on the videos; scripts are summarised in the <a href="../free-skill-lab-demo/">principal demo guide</a>.</p></section>'+cta_dark('../'),
+'Privacy &amp; <em>Terms.</em>','How enquiries work, what analytics sees, and what our quotes do and do not promise.',
+'15-science-students-lab.jpg','Students in a science lab',service=False)
+
+
 # sitemap / robots / llms / manifest
-LLMS_LABELS={'cbse-skill-lab-deadline-2027/':'CBSE Skill Lab Deadline 2027 Timeline','composite-skill-lab-equipment-list/':'Composite Skill Lab Equipment List by Zone','atl-vs-composite-skill-lab/':'ATL vs Composite Skill Lab','robotics-lab-vs-composite-skill-lab/':'Robotics Lab vs Composite Skill Lab','school-lab-utilisation-timetable/':'School Lab Utilisation Timetable','composite-skill-lab-icse-state-board/':'Composite Skill Lab for ICSE & State Board','school-situations/':'Principal Situations — Skill Lab Help','composite-skill-lab-cost/':'Composite Skill Lab Cost & BOQ Guide','locked-school-lab/':'Locked School Lab Revival','parents-coding-robotics-school/':'Parents Asking for Coding & Robotics','how-to-choose-stem-lab-partner/':'How to Choose a STEM Lab Partner','inspection-ready-skill-lab/':'Inspection-Ready Skill Lab Checklist','':'Home — Composite Skill Labs & STEM Toolkits Std 3–12','catalog/':'Take-Home Project Catalog — 13 STEM Kits','composite-lab/':'Composite Skill Lab Proposal & Compliance','ai-ct-lab/':'CT & AI Curriculum Std 3–8 — AI & CT Lab','teacher-training/':'Teacher Training Academy — L1–L3 Certification','incubation/':'Research & Incubation Hub','makerspace-manager/':'Makerspace Manager — My Lab','csr-partners/':'CSR & Partners — Funded School Labs','about/':'About KRIYAAVID — Composite Skill Labs Std 3–12','free-demo/':'Free Skill Lab Demo for Schools','contact/':'Contact KRIYAAVID — Free Skill Lab Demo Std 3–12','faq/':'KRIYAAVID FAQ — Composite Skill Labs Std 3–12','seo/':'KRIYAAVID Guides — STEM & Skill Labs Std 3–12','composite-skill-lab-karnataka/':'CBSE Composite Skill Lab in Karnataka Std 3–12','atl-tinkering-lab-india/':'ATL Tinkering Lab in India Std 3–12','locations/':'Skill Lab Locations — Karnataka & South India','locations/bengaluru/':'CBSE Composite Skill Lab in Bengaluru Std 3–12'}
+LLMS_LABELS={'cbse-skill-lab-deadline-2027/':'CBSE Skill Lab Deadline 2027 Timeline','composite-skill-lab-equipment-list/':'Composite Skill Lab Equipment List by Zone','atl-vs-composite-skill-lab/':'ATL vs Composite Skill Lab','robotics-lab-vs-composite-skill-lab/':'Robotics Lab vs Composite Skill Lab','school-lab-utilisation-timetable/':'School Lab Utilisation Timetable','composite-skill-lab-icse-state-board/':'Composite Skill Lab for ICSE & State Board','school-situations/':'Principal Situations — Skill Lab Help','composite-skill-lab-cost/':'Composite Skill Lab Cost & BOQ Guide','locked-school-lab/':'Locked School Lab Revival','parents-coding-robotics-school/':'Parents Asking for Coding & Robotics','how-to-choose-stem-lab-partner/':'How to Choose a STEM Lab Partner','inspection-ready-skill-lab/':'Inspection-Ready Skill Lab Checklist','':'Home — Composite Skill Labs & STEM Toolkits Std 3–12','catalog/':'Take-Home Project Catalog — 13 STEM Kits','composite-lab/':'Composite Skill Lab Proposal & Compliance','ai-ct-lab/':'CT & AI Curriculum Std 3–8 — AI & CT Lab','teacher-training/':'Teacher Training Academy — L1–L3 Certification','incubation/':'Research & Incubation Hub','makerspace-manager/':'Makerspace Manager — My Lab','csr-partners/':'CSR & Partners — Funded School Labs','about/':'About KRIYAAVID — Composite Skill Labs Std 3–12','free-demo/':'Free Skill Lab Demo for Schools','contact/':'Contact KRIYAAVID — Free Skill Lab Demo Std 3–12','faq/':'KRIYAAVID FAQ — Composite Skill Labs Std 3–12','seo/':'KRIYAAVID Guides — STEM & Skill Labs Std 3–12','composite-skill-lab-karnataka/':'CBSE Composite Skill Lab in Karnataka Std 3–12','atl-tinkering-lab-india/':'ATL Tinkering Lab in India Std 3–12','locations/':'Skill Lab Locations — Karnataka & South India','locations/bengaluru/':'CBSE Composite Skill Lab in Bengaluru Std 3–12','privacy/':'Privacy & Terms'}
 LLMS_LABELS.update({g[0]+'/':g[1] for g in GUIDES})
-urls=['','school-situations/','cbse-skill-lab-deadline-2027/','composite-skill-lab-equipment-list/','atl-vs-composite-skill-lab/','robotics-lab-vs-composite-skill-lab/','school-lab-utilisation-timetable/','composite-skill-lab-icse-state-board/','inspection-ready-skill-lab/','composite-skill-lab-cost/','locked-school-lab/','parents-coding-robotics-school/','how-to-choose-stem-lab-partner/','catalog/','composite-lab/','ai-ct-lab/','teacher-training/','incubation/','makerspace-manager/','csr-partners/','about/','free-demo/','contact/','faq/','seo/','composite-skill-lab-karnataka/','atl-tinkering-lab-india/','locations/','locations/bengaluru/']+[g[0]+'/' for g in GUIDES]
+urls=['','school-situations/','cbse-skill-lab-deadline-2027/','composite-skill-lab-equipment-list/','atl-vs-composite-skill-lab/','robotics-lab-vs-composite-skill-lab/','school-lab-utilisation-timetable/','composite-skill-lab-icse-state-board/','inspection-ready-skill-lab/','composite-skill-lab-cost/','locked-school-lab/','parents-coding-robotics-school/','how-to-choose-stem-lab-partner/','catalog/','composite-lab/','ai-ct-lab/','teacher-training/','incubation/','makerspace-manager/','csr-partners/','about/','free-demo/','contact/','faq/','seo/','composite-skill-lab-karnataka/','atl-tinkering-lab-india/','locations/','locations/bengaluru/','privacy/']+[g[0]+'/' for g in GUIDES]
 open(ROOT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}/{u}</loc><lastmod>{SITE_UPDATED}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 INDEXNOW_KEY='20fae4bee81bb543115302a2de09d95c'
 open(ROOT+'/'+INDEXNOW_KEY+'.txt','w').write(INDEXNOW_KEY+'\n')
@@ -1346,6 +1415,6 @@ open(ROOT+'/llms.txt','w').write(llms)
 full=llms+'\n## Search topic map\n2000 India search topics are mapped internally to the pages above (brand, composite skill lab, ATL/tinkering, STEM/robotics, kits, AI/coding/IoT/cybersecurity, teacher/principal, parent/student, local city, board/curriculum, comparison questions and student projects), with future city, comparison and project pages planned only where KRIYAAVID can honestly serve schools.\n\n## Guides\n'+''.join(f'### {g[1]}\n{BASE}/{g[0]}/\n{g[4]}\n\n' for g in GUIDES)
 open(ROOT+'/llms-full.txt','w').write(full)
 open(ROOT+'/manifest.webmanifest','w').write(json.dumps({"name":"KRIYAAVID — BUILD THE FUTURE","short_name":"KRIYAAVID","id":".","categories":["education","business"],"description":"Composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India.","lang":"en-IN","scope":".","start_url":".","display":"standalone","background_color":"#071633","theme_color":"#071633","icons":[{"src":"assets/kriyaavid-crest.png","sizes":"1080x1080","type":"image/png","purpose":"any"}]}))
-open(ROOT+'/404.html','w',encoding='utf-8').write(f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | KRIYAAVID</title><meta name="description" content="Page not found. KRIYAAVID builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India."><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/kriyaavid-seo-site/assets/style.css?v={CSS_V}"><script src="/kriyaavid-seo-site/assets/analytics.js?v={AN_V}" defer></script></head><body><main id="main" style="padding:160px 6vw 80px;text-align:center"><h1>Page not found</h1><p>This page moved. KRIYAAVID builds composite skill labs for Std 3–12 — BUILD THE FUTURE.</p><p><a class="btn" href="/kriyaavid-seo-site/">Home</a> <a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p></main></body></html>')
+open(ROOT+'/404.html','w',encoding='utf-8').write(f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | KRIYAAVID</title><meta name="description" content="Page not found. KRIYAAVID builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India."><meta name="robots" content="noindex,follow"><link rel="icon" type="image/webp" href="{IMGS["kriyaavid-crest.png"]}"><link rel="manifest" href="/kriyaavid-seo-site/manifest.webmanifest"><link rel="stylesheet" href="/kriyaavid-seo-site/assets/style.css?v={CSS_V}"><script src="/kriyaavid-seo-site/assets/analytics.js?v={AN_V}" defer></script></head><body><main id="main" style="padding:160px 6vw 80px;text-align:center"><img src="{IMGS["kriyaavid-crest.png"]}" alt="KRIYAAVID crest logo" width="96" height="96" style="border-radius:50%"><h1>Page not found</h1><p>This page moved. KRIYAAVID builds composite skill labs for Std 3–12 — BUILD THE FUTURE.</p><p><a class="btn" href="/kriyaavid-seo-site/">Home</a> <a class="btn dark-btn" href="/kriyaavid-seo-site/free-demo/">Free Demo</a> <a class="btn dark-btn" href="/kriyaavid-seo-site/catalog/">Catalog</a> <a class="btn dark-btn" href="/kriyaavid-seo-site/contact/">Contact</a> <a class="btn dark-btn" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p></main></body></html>')
 open(ROOT+'/README.md','w').write(f"# KRIYAAVID Website v2 — Award-level UI/UX\nTop-50 UI/UX principles (see TOP50-UIUX-RESEARCH.md): cinematic hero, glass nav, editorial type, scroll reveal, grade tabs, discipline marquee, sticky mobile CTA. Navy/burgundy/gold, exact crest, Std 3–12, kriyaavid@gmail.com lead forms, @kriyaavid. {len(urls)} URLs, keywords in metadata/schema/llms only, never visible lists. Live: {BASE}/ — rebuild: python3 build_website.py, push text files to vasista2277/kriyaavid-seo-site.\n")
 print('pages',len(urls),'guides',len(GUIDES),'core keywords',len(KEYWORDS),'mapped keywords 2000')
