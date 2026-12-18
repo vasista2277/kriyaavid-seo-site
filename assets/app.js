@@ -16,6 +16,11 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('[data-answer]').forEach(function(b){b.addEventListener('click',function(){var ok={'32':1,'10':1,'1 north, 1 east':1,'Banana':1};b.parentElement.querySelector('.msg').textContent=ok[b.getAttribute('data-answer')]?'✓ Correct — builder thinking!':'Try again — debug it like an engineer.';});});
  var lf=document.getElementById('lead-form');
  if(lf)lf.addEventListener('submit',function(e){e.preventDefault();if(!lf.checkValidity()){lf.reportValidity();return;}
-  var f=lf.elements,b=['Name: '+f.name.value.trim(),'School: '+f.school.value.trim(),'City: '+(f.city?f.city.value.trim():''),'Email: '+f.email.value.trim(),'Message: '+f.message.value.trim()].join('\n');
+  var f=lf.elements;if(f.website&&f.website.value)return;
+  var ep=(lf.getAttribute('data-endpoint')||'').trim();
+  if(ep){var btn=lf.querySelector('button[type=submit]'),note=document.getElementById('lead-note');btn.disabled=true;btn.textContent='Sending…';
+   fetch(ep,{method:'POST',mode:'no-cors',body:new FormData(lf)}).then(function(){btn.textContent='Sent — we reply from kriyaavid@gmail.com';if(note)note.textContent='Thank you. Your demo request reached KRIYAAVID.';lf.reset();})
+   .catch(function(){btn.disabled=false;btn.textContent='Send to kriyaavid@gmail.com →';if(note)note.textContent='Sending failed — please email kriyaavid@gmail.com directly.';});return;}
+  var b=['Name: '+f.name.value.trim(),'School: '+f.school.value.trim(),'City: '+(f.city?f.city.value.trim():''),'Email: '+f.email.value.trim(),'Situation: '+(f.situation?f.situation.value:''),'Message: '+f.message.value.trim()].join('\n');
   window.location.href='mailto:kriyaavid@gmail.com?subject='+encodeURIComponent('KRIYAAVID Lead Enquiry - '+f.school.value.trim())+'&body='+encodeURIComponent(b);});
 });
