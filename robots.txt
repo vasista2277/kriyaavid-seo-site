@@ -45,6 +45,15 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
 User-agent: CCBot
 Allow: /
 
