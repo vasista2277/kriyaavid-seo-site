@@ -5,7 +5,7 @@ meshes + product storytelling, Linear dark precision + micro-interactions, Airbn
 warm photography + trust, Nike bold editorial, Notion clarity, Duolingo/Khan
 education warmth. Navy/burgundy/gold, exact crest, Std 3-12, keywords kept in metadata/schema/llms only — never shown as visible lists. Gmail lead forms.
 """
-import os, re, json, html, base64, io, shutil
+import os, re, json, html, base64, io, shutil, hashlib
 from PIL import Image
 ROOT=os.path.expanduser('~/workspace/kriyaavid/website')
 SRC=os.path.expanduser('~/workspace/kriyaavid')
@@ -22,22 +22,37 @@ PHOTOS=['01-robotics-students-project.jpg','02-teacher-children-electronics.jpg'
 '12-3d-printer-workshop.jpg','15-science-students-lab.jpg','16-science-girl-experiment.jpg',
 'new-hero-composite-lab.jpg','new-student-presentation.jpg','new-ai-robotics-coding.jpg','new-fabbay-3d-printing.jpg',
 '17-drone-flight-blue-sky.jpg','18-student-microscope-lab.jpg','19-solar-panels-closeup.jpg','20-teacher-training-workshop.jpg','21-student-soldering-circuit.jpg','22-breadboard-wires-closeup.jpg','23-girls-coding-laptop.jpg','24-teacher-guiding-coding.jpg','25-3d-printing-precision.jpg','26-hydroponics-greenhouse-india.jpg','27-greenhouse-plant-check.jpg','28-solar-system-project-home.jpg','29-students-presenting-science.jpg','30-children-science-class.jpg']
-def data_uri(path,w,q=68,fmt='JPEG'):
+def data_uri(path,w,q=66):
     im=Image.open(path).convert('RGB')
+    if im.height>im.width*1.2:  # portrait source, landscape slots: centre-crop to 3:2
+        th=int(im.width*2/3); y=(im.height-th)//2; im=im.crop((0,y,im.width,y+th))
     if im.width>w: im=im.resize((w,int(im.height*w/im.width)),Image.LANCZOS)
-    b=io.BytesIO(); im.save(b,fmt,quality=q,optimize=True)
-    return 'data:image/jpeg;base64,'+base64.b64encode(b.getvalue()).decode()
-imgs={}
+    b=io.BytesIO(); im.save(b,'WEBP',quality=q,method=6)
+    return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+IMGS={}
 for f in PHOTOS:
-    p=f'{ROOT}/assets/{f}'
-    if os.path.exists(p): imgs[f]=data_uri(p,720,52)
-crest_im=Image.open(f'{ROOT}/assets/kriyaavid-crest.png').convert('RGBA').resize((160,160),Image.LANCZOS)
-b=io.BytesIO(); crest_im.save(b,'PNG',optimize=True)
-imgs['kriyaavid-crest.png']='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
-open(ROOT+'/assets/images.js','w').write('window.KV_IMGS='+json.dumps(imgs)+';\n'
- "document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('[data-img]').forEach(function(el){var s=window.KV_IMGS[el.getAttribute('data-img')];if(s){if(el.tagName==='IMG')el.src=s;else el.style.backgroundImage='url('+s+')';}});"
- "var f=document.querySelector('link[rel=icon]');if(f&&window.KV_IMGS['kriyaavid-crest.png'])f.href=window.KV_IMGS['kriyaavid-crest.png'];});\n")
-print('images.js KB',os.path.getsize(ROOT+'/assets/images.js')//1024)
+    fp=f'{ROOT}/assets/{f}'
+    assert os.path.exists(fp), 'missing photo '+fp
+    IMGS[f]=data_uri(fp,720,66)
+crest_im=Image.open(f'{ROOT}/assets/kriyaavid-crest.png').convert('RGBA').resize((144,144),Image.LANCZOS)
+b=io.BytesIO(); crest_im.save(b,'WEBP',quality=85,method=6)
+IMGS['kriyaavid-crest.png']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+# Per-page image bundles (2026-12-18 speed): each page ships only the images it shows,
+# instead of all 31 on every page. Swap is IO-gated for lazy imgs; eager (crest/hero) swap at once.
+SWAP_JS=(";(function(){function sw(el){var s=window.KV_IMGS[el.getAttribute('data-img')];if(s){if(el.tagName==='IMG')el.src=s;else el.style.backgroundImage='url('+s+')';}}"
+"function go(){var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sw(e.target);io.unobserve(e.target)}})},{rootMargin:'400px'}):null;"
+"document.querySelectorAll('[data-img]').forEach(function(el){if(io&&el.loading==='lazy')io.observe(el);else sw(el)});"
+"var f=document.querySelector('link[rel=icon]');if(f&&window.KV_IMGS['kriyaavid-crest.png'])f.href=window.KV_IMGS['kriyaavid-crest.png'];}"
+"if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();\n")
+def img_bundle(slug,needed):
+    name=(slug.strip('/').replace('/','-') or 'home')+'.js'
+    subset={k:IMGS[k] for k in sorted(needed)}
+    assert len(subset)==len(needed), (slug,needed)
+    content='window.KV_IMGS='+json.dumps(subset,separators=(',',':'))+SWAP_JS
+    os.makedirs(ROOT+'/assets/img',exist_ok=True)
+    open(ROOT+'/assets/img/'+name,'w',encoding='utf-8').write(content)
+    return name,hashlib.sha256(content.encode()).hexdigest()[:10]
+print('images total KB',sum(len(v) for v in IMGS.values())//1024,'per-page bundles in assets/img/')
 # Real pixel dimensions for width/height attrs (aspect-ratio => no layout shift). Read from the
 # actual files so the attrs can never drift from the images. NOTE: image files are not yet in the
 # GitHub repo (connector is text-only) so their URLs 404 live and images render via images.js
@@ -64,13 +79,13 @@ h3{color:var(--navy);line-height:1.25}.lead{font-size:1.22rem;color:#39445c;max-
 .kicker:before{content:"";width:38px;height:2px;background:var(--gold)}
 .dark .kicker,.hero .kicker{color:var(--gold2)}
 /* nav — Linear/Stripe glass */
-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 4vw;background:rgba(7,22,51,.96);border-bottom:1px solid rgba(243,201,107,.25);transition:padding .3s,background .3s}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 4vw;background:rgba(7,22,51,.96);border-bottom:1px solid rgba(243,201,107,.25);transition:background .3s}
 header.scrolled{padding:7px 4vw;background:rgba(7,22,51,.94)}
 header .crest{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid var(--gold);flex:none}
 .brand{color:var(--cream);text-decoration:none;font-size:1.28rem;letter-spacing:.14em;font-weight:800;line-height:1.05}
 .brand small{display:block;font-size:.58rem;letter-spacing:.34em;color:var(--gold2);font-weight:700}
 nav{margin-left:auto;display:flex;gap:4px;align-items:center}
-nav a{white-space:nowrap;color:#e9e2cf;text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 13px;border-radius:999px;transition:.25s}
+nav a{white-space:nowrap;color:#e9e2cf;text-decoration:none;font-weight:600;font-size:.93rem;padding:9px 13px;border-radius:999px;transition:background-color .25s,color .25s}
 nav a:hover{background:rgba(243,201,107,.16);color:var(--gold2)}
 nav a.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);font-weight:800;box-shadow:0 8px 24px -8px rgba(201,151,47,.8)}
 .burger{display:none;margin-left:auto;background:none;border:1px solid rgba(243,201,107,.5);color:var(--gold2);border-radius:10px;padding:9px 14px;font-size:1.05rem;cursor:pointer}
@@ -88,7 +103,7 @@ nav a.cta{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(
 .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(243,201,107,.55);color:#f6ead0;border-radius:999px;padding:7px 15px;font-size:.85rem;font-weight:600;background:rgba(255,250,240,.06)}
 .pill:before{content:"◆";color:var(--gold2);font-size:.6rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy)!important;padding:16px 30px;border-radius:999px;font-weight:800;text-decoration:none;margin:10px 12px 10px 0;box-shadow:0 16px 36px -12px rgba(201,151,47,.85);transition:transform .25s,box-shadow .25s;border:0;cursor:pointer;font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy)!important;padding:16px 30px;border-radius:999px;font-weight:800;text-decoration:none;margin:10px 12px 10px 0;box-shadow:0 16px 36px -12px rgba(201,151,47,.85);transition:transform .25s;border:0;cursor:pointer;font-size:1rem}
 .btn:hover{transform:translateY(-3px);box-shadow:0 24px 44px -12px rgba(201,151,47,.95)}
 .btn.alt{background:transparent;color:var(--gold2)!important;border:2px solid rgba(243,201,107,.75);box-shadow:none}
 .btn.dark-btn{background:linear-gradient(135deg,var(--burg2),var(--burg));color:var(--cream)!important}
@@ -126,7 +141,7 @@ figcaption{font-size:.85rem;color:var(--mut);padding:10px 4px}
 .dark h2{color:var(--cream)}.dark p{color:#e7dfca}.dark a{color:var(--gold2)}
 /* grade tabs */
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 0}
-.tabs button{border:2px solid var(--line);background:#fff;color:var(--navy);padding:13px 24px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.98rem;transition:.25s}
+.tabs button{border:2px solid var(--line);background:#fff;color:var(--navy);padding:13px 24px;border-radius:999px;font-weight:800;cursor:pointer;font-size:.98rem;transition:background-color .25s,color .25s}
 .tabs button[aria-selected=true]{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
 .tabpanel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px;margin-top:20px;box-shadow:0 14px 40px -20px rgba(7,22,51,.25)}
 .tabpanel[hidden]{display:none}
@@ -143,7 +158,7 @@ input,textarea,select{width:100%;padding:15px 17px;margin-top:7px;border:1.5px s
 input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,151,47,.18);outline:none}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .game{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:0 10px 30px -16px rgba(7,22,51,.2)}
-.game button{background:var(--cream);border:2px solid var(--gold);color:var(--navy);padding:11px 20px;border-radius:999px;font-weight:800;cursor:pointer;margin:5px 6px 5px 0;transition:.2s}
+.game button{background:var(--cream);border:2px solid var(--gold);color:var(--navy);padding:11px 20px;border-radius:999px;font-weight:800;cursor:pointer;margin:5px 6px 5px 0;transition:background-color .2s,color .2s}
 .game button:hover{background:var(--gold2)}
 /* reveal motion */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
@@ -154,7 +169,7 @@ footer h3{color:var(--gold2);letter-spacing:.08em}
 .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;max-width:1280px;margin:auto}
 footer .fine{max-width:1280px;margin:44px auto 0;border-top:1px solid rgba(243,201,107,.3);padding-top:22px;font-size:.86rem;color:#cbbfa3}
 .sticky-cta{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:49;display:none;gap:10px}
-.sticky-cta a{flex:1;text-align:center;padding:16px;border-radius:16px;font-weight:800;text-decoration:none;box-shadow:var(--shadow)}
+.sticky-cta a{flex:1;text-align:center;padding:16px;border-radius:16px;font-weight:800;text-decoration:none;box-shadow:0 8px 24px -8px rgba(7,22,51,.35)}
 .sticky-cta .a{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy)}
 .sticky-cta .b{background:var(--navy);color:var(--gold2);border:1px solid var(--gold)}
 @media(max-width:980px){.hero h1{font-size:3.6rem}h2{font-size:2.5rem}.hero .wrap,.split{grid-template-columns:1fr}.hero-photo img{height:360px}.cols{grid-template-columns:1fr 1fr}}
@@ -172,18 +187,20 @@ td{padding:16px 20px;border-top:1px solid var(--line);color:#39445c;vertical-ali
 .trust-strip b{display:block;font-family:Georgia,serif;font-size:1.35rem;color:var(--navy)}
 .trust-strip span{color:var(--mut);font-size:.92rem}
 .evidence{background:linear-gradient(130deg,var(--cream),#fff);border-left:6px solid var(--burg2);border-radius:16px;padding:26px 30px;margin-top:30px;font-size:1.08rem;color:var(--ink)}
-section{content-visibility:auto;contain-intrinsic-size:auto 700px}img{content-visibility:auto}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+main section,[id]{scroll-margin-top:90px}.marquee.paused .track{animation-play-state:paused}@media(max-width:820px){:root{--shadow:0 12px 30px -14px rgba(7,22,51,.28)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 """
-open(ROOT+'/assets/style.css','w').write(CSS)
+open(ROOT+'/assets/style.css','w',encoding='utf-8').write(CSS)
+CSS_V=hashlib.sha256(CSS.encode()).hexdigest()[:10]
 JS=r"""
-document.addEventListener('DOMContentLoaded',function(){
+(function(){
  var h=document.querySelector('header');
- var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){h.classList.toggle('scrolled',scrollY>40);tick=false})}},{passive:true});
+ var tick=false,sc=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){var v=scrollY>40;if(v!==sc){sc=v;h.classList.toggle('scrolled',v)}tick=false})}},{passive:true});
  var bg=document.querySelector('.burger'),nv=document.querySelector('nav');
  if(bg)bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 80px 0px'});
  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+ var mq=document.querySelector('.marquee');if(mq){new IntersectionObserver(function(es){es.forEach(function(e){mq.classList.toggle('paused',!e.isIntersecting)})}).observe(mq)}
  document.querySelectorAll('.tabs').forEach(function(t){
    var btns=t.querySelectorAll('button');
    btns.forEach(function(btn){btn.addEventListener('click',function(){
@@ -201,9 +218,17 @@ document.addEventListener('DOMContentLoaded',function(){
    .catch(function(){btn.disabled=false;btn.textContent='Send to kriyaavid@gmail.com →';if(note)note.textContent='Sending failed — please email kriyaavid@gmail.com directly.';});return;}
   var b=['Name: '+f.name.value.trim(),'School: '+f.school.value.trim(),'City: '+(f.city?f.city.value.trim():''),'Email: '+f.email.value.trim(),'Situation: '+(f.situation?f.situation.value:''),'Message: '+f.message.value.trim()].join('\n');
   window.location.href='mailto:kriyaavid@gmail.com?subject='+encodeURIComponent('KRIYAAVID Lead Enquiry - '+f.school.value.trim())+'&body='+encodeURIComponent(b);});
-});
+})();
 """
-open(ROOT+'/assets/app.js','w').write(JS)
+open(ROOT+'/assets/app.js','w',encoding='utf-8').write(JS)
+JS_V=hashlib.sha256(JS.encode()).hexdigest()[:10]
+ANALYTICS_JS=("window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());"
+"(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;"
+"s.src='https://www.googletagmanager.com/gtm.js?id=GTM-P3J9HGTG';document.head.appendChild(s);}"
+"['pointerdown','keydown'].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true})});"
+"if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:2500});else addEventListener('load',function(){setTimeout(load,1200)});})();\n")
+open(ROOT+'/assets/analytics.js','w',encoding='utf-8').write(ANALYTICS_JS)
+AN_V=hashlib.sha256(ANALYTICS_JS.encode()).hexdigest()[:10]
 
 NAV=[('Catalog','catalog/'),('Proposal & Quote','composite-lab/'),('Teachers','teacher-training/'),('Guides','seo/'),('Contact','contact/')]
 MARQUEE=['Robotics','Artificial Intelligence','IoT','Cybersecurity','Electronics','3D Fabrication','Coding','Design Thinking','Std 3–12','Build The Future']
@@ -317,6 +342,9 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 </div><figure class="hero-photo"><img data-img="{hero_img}" src="{rel}assets/{hero_img}" alt="{esc(hero_cap)} — KRIYAAVID composite skill lab, Std 3–12"{img_attrs(hero_img)} fetchpriority="high">
 <figcaption><b>{esc(hero_cap)}</b></figcaption></figure></div></div>
 <div class="marquee" aria-hidden="true"><div class="track">{mq}{mq}</div></div>"""
+    needed=set(re.findall(r'data-img="([^"]+)"',hero+body))|{'kriyaavid-crest.png'}
+    bundle,bundle_v=img_bundle(slug,needed)
+    prefetch='' if slug=='free-demo/' else f'<link rel="prefetch" href="{rel}free-demo/">'
     kw_meta=f'<meta name="keywords" content="{esc(", ".join(keywords))}">' if keywords else ''
     verify='<meta name="google-site-verification" content="73xBOlEW2d31prcPwJn0dgYMV2UYkFQA8pM4TerFn-Q">' if not slug else ''
     doc=f"""<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{verify}
@@ -328,8 +356,8 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' mailto: https://script.google.com; frame-ancestors 'none'">
 <link rel="icon" type="image/png" sizes="1080x1080" href="{rel}assets/kriyaavid-crest.png"><link rel="manifest" href="{rel}manifest.webmanifest">
 <link rel="alternate" type="text/plain" title="KRIYAAVID llms.txt" href="{BASE}/llms.txt">
-<link rel="stylesheet" href="{rel}assets/style.css"><script src="{rel}assets/analytics.js" defer></script>
-<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body>
+{prefetch}<link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="stylesheet" href="{rel}assets/style.css?v={CSS_V}"><script src="{rel}assets/img/{bundle}?v={bundle_v}" defer></script><script src="{rel}assets/analytics.js?v={AN_V}" defer></script><noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
+<script type="application/ld+json">{json.dumps(schema,ensure_ascii=False,separators=(',',':'))}</script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" data-img="kriyaavid-crest.png" src="{rel}assets/kriyaavid-crest.png" alt="KRIYAAVID crest logo" width="52" height="52"></a>
 <a class="brand" href="{rel}">KRIYAAVID<small>BUILD THE FUTURE</small></a>
@@ -342,7 +370,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <div><h3>Contact</h3><p><a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p><p><a href="https://www.instagram.com/kriyaavid/" rel="noopener noreferrer">Instagram @kriyaavid</a></p><p><a href="https://www.facebook.com/kriyaavid" rel="noopener noreferrer">Facebook @kriyaavid</a></p><p><a href="https://www.youtube.com/@KRIYAAVID" rel="noopener noreferrer">YouTube @KRIYAAVID</a></p><p>Office: Bengaluru, Karnataka, India</p><p>Open daily 12:00 AM–11:30 PM</p><p>Contact for price — school-specific quotes.</p></div></div>
 <div class="fine">This site uses Google Analytics to understand visits. Photography is illustrative of KRIYAAVID lab programmes. Board requirements: confirm the current circular for your board. © KRIYAAVID — BUILD THE FUTURE.</div></footer>
 <div class="sticky-cta"><a class="a" href="{rel}free-demo/">Free Demo</a><a class="b" href="mailto:kriyaavid@gmail.com">Email Us</a></div>
-<script src="{rel}assets/images.js" defer></script><script src="{rel}assets/app.js" defer></script>
+<script src="{rel}assets/app.js?v={JS_V}" defer></script>
 </body></html>"""
     path=os.path.join(ROOT,slug,'index.html') if slug else ROOT+'/index.html'
     os.makedirs(os.path.dirname(path),exist_ok=True); open(path,'w').write(doc)
@@ -1313,6 +1341,6 @@ open(ROOT+'/llms.txt','w').write(llms)
 full=llms+'\n## Search topic map\n2000 India search topics are mapped internally to the pages above (brand, composite skill lab, ATL/tinkering, STEM/robotics, kits, AI/coding/IoT/cybersecurity, teacher/principal, parent/student, local city, board/curriculum, comparison questions and student projects), with future city, comparison and project pages planned only where KRIYAAVID can honestly serve schools.\n\n## Guides\n'+''.join(f'### {g[1]}\n{BASE}/{g[0]}/\n{g[4]}\n\n' for g in GUIDES)
 open(ROOT+'/llms-full.txt','w').write(full)
 open(ROOT+'/manifest.webmanifest','w').write(json.dumps({"name":"KRIYAAVID — BUILD THE FUTURE","short_name":"KRIYAAVID","id":".","categories":["education","business"],"description":"Composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India.","lang":"en-IN","scope":".","start_url":".","display":"standalone","background_color":"#071633","theme_color":"#071633","icons":[{"src":"assets/kriyaavid-crest.png","sizes":"1080x1080","type":"image/png","purpose":"any"}]}))
-open(ROOT+'/404.html','w').write('<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | KRIYAAVID</title><meta name="description" content="Page not found. KRIYAAVID builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India."><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/kriyaavid-seo-site/assets/style.css"><script src="/kriyaavid-seo-site/assets/analytics.js" defer></script></head><body><main id="main" style="padding:160px 6vw 80px;text-align:center"><h1>Page not found</h1><p>This page moved. KRIYAAVID builds composite skill labs for Std 3–12 — BUILD THE FUTURE.</p><p><a class="btn" href="/kriyaavid-seo-site/">Home</a> <a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p></main></body></html>')
+open(ROOT+'/404.html','w',encoding='utf-8').write(f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | KRIYAAVID</title><meta name="description" content="Page not found. KRIYAAVID builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India."><meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/kriyaavid-seo-site/assets/style.css?v={CSS_V}"><script src="/kriyaavid-seo-site/assets/analytics.js?v={AN_V}" defer></script></head><body><main id="main" style="padding:160px 6vw 80px;text-align:center"><h1>Page not found</h1><p>This page moved. KRIYAAVID builds composite skill labs for Std 3–12 — BUILD THE FUTURE.</p><p><a class="btn" href="/kriyaavid-seo-site/">Home</a> <a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p></main></body></html>')
 open(ROOT+'/README.md','w').write(f"# KRIYAAVID Website v2 — Award-level UI/UX\nTop-50 UI/UX principles (see TOP50-UIUX-RESEARCH.md): cinematic hero, glass nav, editorial type, scroll reveal, grade tabs, discipline marquee, sticky mobile CTA. Navy/burgundy/gold, exact crest, Std 3–12, kriyaavid@gmail.com lead forms, @kriyaavid. {len(urls)} URLs, keywords in metadata/schema/llms only, never visible lists. Live: {BASE}/ — rebuild: python3 build_website.py, push text files to vasista2277/kriyaavid-seo-site.\n")
 print('pages',len(urls),'guides',len(GUIDES),'core keywords',len(KEYWORDS),'mapped keywords 2000')
