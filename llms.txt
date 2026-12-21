@@ -119,6 +119,111 @@ Ask any vendor for 12 documents: itemised BOQ, room layout, Std 3-12 curriculum 
 ### How does a principal book a free KRIYAAVID demo?
 Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid to book a free 20-minute online demo of the composite skill lab, Std 3–12 curriculum map and trained-teacher model. Open daily 12:00 AM–11:30 PM; pricing is school-specific, contact for price.
 
+### What STEM projects do KRIYAAVID students build?
+Thirteen levelled builds from Std 3–12 — smart alarm, LED clock, solar street light, line follower, drip-irrigation monitor, energy meter, robotic arm, voice assistant and delivery robot — each with bill of materials, wiring, code and safety sheet, run in weekly timetabled lab periods. Contact kriyaavid@gmail.com for price.
+
+### How does KRIYAAVID turn student projects into products?
+Students follow idea, prototype, testing, showcase and pitch: they cost, brand and present a working device with test data and failure logs to principals and parents. The pipeline runs level by level across Std 3–12 inside the composite skill lab timetable.
+
+### How does a school track lab use and student evidence?
+Benches and machines are booked by period, certifications gate machine use, and every build records photos, code, test data and showcase results — so principals and parents see weekly utilisation and student progress, not exhibition-day staging.
+
+### How can CSR partners fund school skill labs?
+Adopt-a-lab, kit grants, expo sponsorship, mentor hours or cluster adoption fund the full loop — lab setup, STEM toolkits, Std 3–12 curriculum, trained teachers and showcases — with termly reporting on lab hours, devices shipped and teacher certification. Government and underserved schools first.
+
+### Who is KRIYAAVID?
+KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D) is an independent school-lab company with its office in Bengaluru, Karnataka, building and running composite skill labs for Std 3–12 CBSE, ICSE and State Board schools: lab, STEM toolkits, curriculum and trained teachers as one system. Contact kriyaavid@gmail.com.
+
+### What do principals ask KRIYAAVID most?
+Which classes (Std 3–12), which boards (CBSE, ICSE, State), whether teachers need robotics experience (no — trained co-teachers plus L1–L3 certification), cost (school-specific itemised BOQ, contact for price) and how to start (free 20-minute online demo via kriyaavid@gmail.com).
+
+### Where are KRIYAAVID guides for school principals?
+Guides cover composite skill lab setup, CBSE requirements and the 22 August 2027 timeline, ATL versus composite, Kaushal Bodh, cost drivers, equipment lists, vendor checklists and city pages — each with a direct answer, tables and FAQs for Std 3–12 schools.
+
+### What do students learn in a school 3D-printing FabBay lab?
+Std 6–8 model simple parts to measured dimensions; Std 9–12 iterate on fit, strength and print time, recording failed prints and what changed. Hot-end safety is taught before any machine runs, inside the composite skill lab timetable.
+
+### What is an AI lab for schools, Std 3–12?
+Students start with computational-thinking games and block coding, then sensors and data, then Python and applied AI projects with vision and capstones. KRIYAAVID maps AI and CT & AI themes into weekly periods with toolkits and trained teachers — not screen-only coding.
+
+### Who helps schools set up and run an ATL tinkering lab?
+KRIYAAVID is an independent partner (not affiliated with Atal Innovation Mission, CBSE or ATL) that audits existing kits, repairs the timetable, adds Std 3–12 curriculum and co-teaches weekly until school faculty run projects with documented evidence. An ATL cannot be counted as a Composite Skill Lab.
+
+### How should coding be taught in school, Std 3–12?
+Std 3–5 sequence and debug with blocks; Std 6–8 write conditions and loops controlling lights, motors and buzzers; Std 9–12 move to text code and versioned projects they can explain. Assessment checks debugging on real devices, not memorised syntax.
+
+### What cybersecurity should school students learn?
+Defence and ethics only: strong passwords, phishing recognition, privacy choices and safe sharing in a closed classroom environment, with responsible reporting. KRIYAAVID never teaches intrusion into other people, accounts or school systems, at any Std 3–12 level.
+
+### How do school drone labs stay safe?
+Std 9–12 focus with pre-flight checklist, battery handling, geofenced indoor practice, a named spotter and a flight log every session. Younger students learn aerodynamics and simulation first; no outdoor flying without school permission and applicable rules confirmed.
+
+### What happens in a school electronics lab?
+Std 3–5 build safe low-voltage circuits with adult-checked wiring; Std 6–8 prove voltage and continuity with multimeters before powering a board; Std 9–12 document fault-finding and component ratings. Evidence is a measured reading and a working circuit.
+
+### How does a principal book a free KRIYAAVID demo?
+Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid for a free 20-minute online demo of the composite skill lab, Std 3–12 curriculum map and trained-teacher model. Open daily 12:00 AM–11:30 PM; pricing is school-specific, contact for price.
+
+### What is an innovation lab for schools?
+A timetabled space where Std 3–12 students build, test and pitch working products across robotics, AI, IoT and fabrication — with toolkits, curriculum, trained teachers and term showcases, instead of one-off workshop events.
+
+### What do students learn in an IoT lab for schools?
+Std 3–5 sense and sort simple data; Std 6–8 calibrate sensors and set thresholds for greenhouse, water and energy projects; Std 9–12 handle false alarms, offline behaviour and readable dashboards. No student personal data is collected for classroom IoT demos.
+
+### Which robot kits suit which school grades?
+Kits are levelled Std 3–12: guided builds for juniors, sensor robots for Std 6–8, programmable and capstone robots for seniors — organised in labelled trays for repeated timetabled use, with curriculum and trained teachers. Contact kriyaavid@gmail.com for price.
+
+### What makes a school robotics lab actually run weekly?
+A named trained teacher, a Std 3–12 curriculum map, kits matched to grade bands and periods inside the normal timetable. KRIYAAVID co-teaches weekly and certifies school faculty L1–L3 so the lab never stays locked.
+
+### Should our school build a robotics lab or a composite skill lab?
+A robotics lab covers one sector; a composite skill lab covers robotics plus electronics, AI, IoT, fabrication and cybersecurity in one timetable-ready room, mapped to Kaushal Bodh, CT & AI and composite themes Std 3–12. If board compliance and parent breadth matter, composite is the safer single investment.
+
+### How many periods a week should a school skill lab run?
+A healthy skill lab runs every school day: typically 1–2 periods per week for Std 3–5, 2 periods for Std 6–8, and 2 periods plus a club for Std 9–12, with section rotation planned around benching and kit trays. Utilisation is proven by student builds, not inauguration photos.
+
+### How is a composite skill lab set up in a school?
+Audit the room, plan 600 sq ft or two 400 sq ft zones, install equipment by sector, map Std 3–12 curriculum, train teachers and start weekly periods — sequenced around your timetable so classes begin on schedule. Confirm current CBSE circulars; KRIYAAVID is independent.
+
+### What is STEM education in Indian schools today?
+Hands-on science, technology, engineering and maths through building real devices, now structured by CBSE composite skill labs (Std 6–12 mandate), Kaushal Bodh (Std 6–8) and CT & AI (Std 3–8). KRIYAAVID runs it Std 3–12 with lab, kits, curriculum and trained teachers.
+
+### What STEM toolkits does a school lab need?
+Grade-banded kits for circuits, robotics, sensors, IoT, fabrication and coding, stored in labelled trays with charging, consumables and termly audits — matched to a Std 3–12 curriculum map, not bought as disconnected boxes. Contact for price.
+
+### What is a STEM lab for schools in India?
+One timetabled lab where Std 3–12 students build across robotics, AI, IoT, electronics and fabrication with toolkits, curriculum and trained teachers. KRIYAAVID sets it up and runs it weekly for CBSE, ICSE and State Board schools; office in Bengaluru, demos online across India.
+
+### How are school lab teachers trained?
+KRIYAAVID co-teachers run weekly periods while science, maths and computer faculty certify through KRIYAAVID internal L1–L3 hands-on cohorts — guided builds, then coding and mentoring, then leading showcases independently. No prior robotics experience needed.
+
+### Can STEM kits go home with students?
+Yes — take-home sequences let families see the working device and the thinking behind it, while the school set stays organised for the next batch. Projects are levelled Std 3–12 with safety sheets for home use.
+
+### Which areas does KRIYAAVID serve?
+Office in Bengaluru, Karnataka. Bengaluru and Karnataka first, South India next — Tamil Nadu, Chennai, Telangana, Hyderabad, Kerala — plus Delhi NCR and Chandigarh, with schools across India starting by free online demo. No branch is claimed in every city.
+
+### How does KRIYAAVID handle school and student data?
+Enquiry details are used to plan demos and proposals; classroom IoT and AI demos collect no student personal data. Contact kriyaavid@gmail.com for privacy questions. Office: Bengaluru, Karnataka, India.
+
+### Who sets up composite skill labs for Tamil Nadu schools?
+KRIYAAVID serves Tamil Nadu CBSE, ICSE and State Board schools Std 3–12 with composite skill lab setup, STEM toolkits, curriculum including Kaushal Bodh themes, and trained co-teachers. Office in Bengaluru; demos online, installation in scheduled travel windows. Contact for price.
+
+### Who sets up composite skill labs for Chennai schools?
+KRIYAAVID plans and runs composite skill labs for Chennai schools Std 3–12: 600 sq ft or 2x400 planning, equipment zones, curriculum and trained teachers, starting with a free online demo. Office in Bengaluru, Karnataka; no Chennai branch is claimed.
+
+### Who sets up composite skill labs for Telangana schools?
+KRIYAAVID serves Telangana schools Std 3–12 with composite skill labs, toolkits, curriculum and trained co-teachers, mapped to CBSE composite guidance and Kaushal Bodh. Office in Bengaluru; online demo first, setup in scheduled travel windows.
+
+### Who sets up composite skill labs for Hyderabad schools?
+KRIYAAVID sets up and runs composite skill labs for Hyderabad CBSE, ICSE and State Board schools Std 3–12 — lab, kits, curriculum and teachers as one weekly system. Office in Bengaluru; demos online, campus work on request. Contact kriyaavid@gmail.com.
+
+### Who sets up composite skill labs for Kerala schools?
+KRIYAAVID serves Kerala schools Std 3–12 with composite skill lab setup, STEM toolkits, curriculum and trained teachers, starting online from its Bengaluru office. Installation and training happen in scheduled travel windows; pricing is school-specific.
+
+### Who sets up composite skill labs for Delhi NCR schools?
+KRIYAAVID serves Delhi, Noida and Gurugram schools Std 3–12 as one region: composite lab planning, toolkits, curriculum and trained co-teachers, documents approved online first and installation in scheduled travel windows. Office in Bengaluru; no NCR branch is claimed.
+
 ### What is the CBSE composite skill lab deadline and what should we do now?
 Affiliated CBSE schools are planning to establish composite skill labs by 22 August 2027 under current skill-education guidance. Work backwards: audit space and timetable now, approve an itemised BOQ, install and train teachers, then run weekly periods so evidence exists well before the deadline. Confirm the latest circular.
 
@@ -127,12 +232,6 @@ A composite skill lab is equipped by zones, not a fixed box list: robotics and a
 
 ### What is the difference between an ATL and a composite skill lab?
 An Atal Tinkering Lab is a government innovation programme space; a composite skill lab is the CBSE-aligned, curriculum-mapped lab for skill subjects across grade bands. Guideline summaries are explicit: an ATL cannot be converted into or counted as a composite skill lab. Its tools can support selected skill subjects, but the composite lab needs its own planned space, sector coverage and timetable. KRIYAAVID supports both honestly, without claiming government affiliation.
-
-### Should our school build a robotics lab or a composite skill lab?
-A robotics lab covers one sector; a composite skill lab covers robotics plus electronics, AI, IoT, fabrication and cybersecurity in one timetable-ready room, mapped to Kaushal Bodh, CT & AI and composite themes Std 3–12. If board compliance and parent breadth matter, composite is the safer single investment.
-
-### How many periods a week should a school skill lab run?
-A healthy skill lab runs every school day: typically 1–2 periods per week for Std 3–5, 2 periods for Std 6–8, and 2 periods plus a club for Std 9–12, with section rotation planned around benching and kit trays. Utilisation is proven by student builds, not inauguration photos.
 
 ### Do ICSE and State Board schools also need composite skill labs?
 Composite skill labs are mandated in CBSE guidance, but ICSE and State Board schools adopt the same lab for parent demand, coding and AI readiness, and skill-subject quality. KRIYAAVID maps the Std 3–12 programme to each board's themes and timetable; confirm your board's current requirements.
