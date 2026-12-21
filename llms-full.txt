@@ -36,14 +36,14 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [Composite Skill Lab in Chandigarh Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-chandigarh/)
 - [FabBay Fabrication Lab Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/fabbay-fabrication-lab/)
 - [Privacy & Terms](https://vasista2277.github.io/kriyaavid-seo-site/privacy/)
-- [Composite Skill Lab for Schools (Std 3–12)](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/)
+- [What Is a Composite Skill Lab? Std 3–12 Guide for Schools](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/)
 - [STEM Lab for Schools in India Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/)
 - [Robotics Lab for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/)
-- [ATL & Tinkering Lab Support for Schools](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab/)
+- [ATL Tinkering Lab Support — Run It Weekly, Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab/)
 - [Robot Kits for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/robot-kit-for-schools/)
 - [STEM Kits & Toolkits for Schools, Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/stem-kits-for-schools/)
 - [AI Lab & Coding Curriculum for Schools](https://vasista2277.github.io/kriyaavid-seo-site/ai-lab-for-schools/)
-- [IoT Lab for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/iot-lab-for-schools/)
+- [IoT Lab for Schools Std 3–12 — Sensors, Data & Projects](https://vasista2277.github.io/kriyaavid-seo-site/iot-lab-for-schools/)
 - [Coding & Computational Thinking Curriculum](https://vasista2277.github.io/kriyaavid-seo-site/coding-curriculum-for-schools/)
 - [Kaushal Bodh Std 6–8 Skill Education Support](https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/)
 - [Innovation Lab for Schools in India](https://vasista2277.github.io/kriyaavid-seo-site/innovation-lab-for-schools/)
@@ -150,9 +150,9 @@ KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: C
 2000 India search topics are mapped internally to the pages above (brand, composite skill lab, ATL/tinkering, STEM/robotics, kits, AI/coding/IoT/cybersecurity, teacher/principal, parent/student, local city, board/curriculum, comparison questions and student projects), with future city, comparison and project pages planned only where KRIYAAVID can honestly serve schools.
 
 ## Guides
-### Composite Skill Lab for Schools (Std 3–12)
+### What Is a Composite Skill Lab? Std 3–12 Guide for Schools
 https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/
-A composite skill lab that actually gets used should not stay locked. KRIYAAVID brings the lab, toolkits, Std 3–12 curriculum and trained teachers together, so robotics, AI, IoT and cybersecurity become part of the normal school timetable — not an occasional event.
+A composite skill lab is one timetabled space where Std 3–12 students build across robotics, AI, IoT, electronics, fabrication and cybersecurity — with STEM toolkits, curriculum and trained teachers as one system. KRIYAAVID plans it around your board, room and sections, so it runs weekly instead of staying locked.
 
 ### STEM Lab for Schools in India Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/
@@ -162,9 +162,9 @@ Most schools don’t need more equipment; they need a working system. KRIYAAVID�
 https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/
 Students build, not just study. In a KRIYAAVID robotics lab, students design robot cars, wire circuits, write code, test, fail and build again — level by level from Std 3 to Std 12, guided by trained teachers.
 
-### ATL & Tinkering Lab Support for Schools
+### ATL Tinkering Lab Support — Run It Weekly, Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab/
-An Atal Tinkering Lab creates impact only when students use it every week. KRIYAAVID supports tinkering labs with structured Std 3–12 projects, maintained toolkits and trained teachers, so the lab stays active all year.
+If your ATL or tinkering lab is under-used, KRIYAAVID audits existing kits, repairs the timetable and co-teaches Std 3–12 projects until your faculty run it weekly. KRIYAAVID is independent and not affiliated with Atal Innovation Mission.
 
 ### Robot Kits for Schools Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/robot-kit-for-schools/
@@ -178,9 +178,9 @@ From first circuits in Std 3 to AI vision projects in Std 12, KRIYAAVID STEM too
 https://vasista2277.github.io/kriyaavid-seo-site/ai-lab-for-schools/
 AI students can build with. This is the lab-and-toolkit page; for computational-thinking games see AI & CT, and for the level-by-level syllabus see the coding curriculum guide. KRIYAAVID’s AI lab moves students from block coding to Python and applied AI projects — sensors, vision and automation — with a curriculum designed for school timetables.
 
-### IoT Lab for Schools Std 3–12
+### IoT Lab for Schools Std 3–12 — Sensors, Data & Projects
 https://vasista2277.github.io/kriyaavid-seo-site/iot-lab-for-schools/
-Smart greenhouse, water management, solar tracking — KRIYAAVID IoT projects teach sensors, data and automation through problems students can see in their own school and city.
+An IoT lab should teach students to sense, calibrate, decide and act — not just connect a sensor. KRIYAAVID Std 3–12 projects (smart greenhouse, water, energy) pair toolkits and curriculum with trained teachers in weekly periods.
 
 ### Coding & Computational Thinking Curriculum
 https://vasista2277.github.io/kriyaavid-seo-site/coding-curriculum-for-schools/
