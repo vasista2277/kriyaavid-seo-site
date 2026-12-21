@@ -15,7 +15,7 @@ BASE='https://vasista2277.github.io/kriyaavid-seo-site'
 SITE_UPDATED='2026-12-21'
 # Per-page lastmod: default is the last date ALL pages genuinely changed (2026-12-21 merge batch).
 # Future rounds: add ONLY changed slugs here; never bump SITE_UPDATED to fake freshness.
-PAGE_LASTMOD={'':'2026-12-21','locations/':'2026-12-21','locations/bengaluru/':'2026-12-21','composite-skill-lab/':'2026-12-21','iot-lab-for-schools/':'2026-12-21','atl-tinkering-lab/':'2026-12-21','best-composite-skill-lab-provider-bengaluru/':'2026-12-21','composite-skill-lab-cost/':'2026-12-21','free-skill-lab-demo/':'2026-12-21'}
+PAGE_LASTMOD={'':'2026-12-21','locations/':'2026-12-21','locations/bengaluru/':'2026-12-21','composite-skill-lab/':'2026-12-21','iot-lab-for-schools/':'2026-12-21','atl-tinkering-lab/':'2026-12-21','best-composite-skill-lab-provider-bengaluru/':'2026-12-21','composite-skill-lab-cost/':'2026-12-21','free-skill-lab-demo/':'2026-12-21','cbse-composite-skill-lab-requirements/':'2026-12-21','robotics-lab-for-schools/':'2026-12-21','kaushal-bodh/':'2026-12-21','ai-ct-lab/':'2026-12-21','school-situations/':'2026-12-21','electronics-lab-for-schools/':'2026-12-21','ai-lab-for-schools/':'2026-12-21','composite-skill-lab-karnataka/':'2026-12-21','stem-lab-for-schools/':'2026-12-21','innovation-lab-for-schools/':'2026-12-21','skill-lab-setup-for-schools/':'2026-12-21','lab-that-actually-runs/':'2026-12-21','locked-school-lab/':'2026-12-21'}
 os.makedirs(ROOT+'/assets',exist_ok=True)
 # og:image / crest / manifest icon are REAL files in assets/ (not only base64 inline);
 # build fails loudly if they are missing so the 404 layer cannot silently return.
@@ -349,31 +349,57 @@ def answer_html(slug,desc=''):
         src='<p>Sources: CBSE Circular Skill-75/2024 (23 Aug 2024) and Circular Skill-13/2026 (20 Mar 2026), CBSE Composite Skill Lab guidelines — confirm the current circular on the official CBSE Academic website before approving space or spend.</p>'
     return f'<section class="reveal" aria-label="Direct answer"><div class="kicker">Direct answer</div><h2>{q}</h2><p class="lead">{a}</p>{src}<p>By Pavan H P, Co-founder, KRIYAAVID · Updated 21 December 2026 · Office: Bengaluru, Karnataka, India · <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p></section>'
 
-RELATED={'cbse-composite-skill-lab-requirements/':[('cbse-skill-lab-deadline-2027/','the term-by-term timeline to August 2027'),('composite-skill-lab-vendor-checklist/','the 12-document vendor checklist')],
+RELATED={'cbse-composite-skill-lab-requirements/':[('cbse-skill-lab-deadline-2027/','the term-by-term timeline to August 2027'),('composite-skill-lab-vendor-checklist/','the 12-document vendor checklist'),('atl-vs-composite-skill-lab/','comparing ATL and composite skill lab requirements')],
 'composite-skill-lab-cost/':[('composite-skill-lab-vendor-checklist/','the 12-document vendor checklist before you sign')],
 'composite-skill-lab-equipment-list/':[('composite-skill-lab-vendor-checklist/','the 12-document vendor checklist')],
 'how-to-choose-stem-lab-partner/':[('composite-skill-lab-vendor-checklist/','the 12-document vendor checklist'),('best-composite-skill-lab-provider-bengaluru/','choosing a provider in Bengaluru, step by step')],
 'best-composite-skill-lab-provider-bengaluru/':[('composite-skill-lab-vendor-checklist/','the 12-document vendor checklist')],
 'inspection-ready-skill-lab/':[('composite-skill-lab-vendor-checklist/','the 12-document vendor checklist'),('lab-that-actually-runs/','the weekly-running model behind inspection readiness')],
 'locked-school-lab/':[('composite-skill-lab-vendor-checklist/','the 12-document vendor checklist'),('lab-that-actually-runs/','the charter that keeps a revived lab running')],
-'composite-skill-lab/':[('composite-skill-lab-equipment-list/','equipment list by zone'),('best-composite-skill-lab-provider-bengaluru/','comparing skill lab providers in Bengaluru'),('lab-that-actually-runs/','why the lab must actually run every week'),('locked-school-lab/','reviving a locked or unused lab')],
-'atl-tinkering-lab/':[('atl-vs-composite-skill-lab/','ATL vs composite skill lab, compared honestly')],
-'robotics-lab-for-schools/':[('robotics-lab-vs-composite-skill-lab/','robotics-only or composite? the decision table')],
+'composite-skill-lab/':[('composite-skill-lab-equipment-list/','equipment list by zone'),('best-composite-skill-lab-provider-bengaluru/','comparing skill lab providers in Bengaluru'),('lab-that-actually-runs/','why the lab must actually run every week'),('locked-school-lab/','reviving a locked or unused lab'),('robotics-lab-vs-composite-skill-lab/','when a robotics-only lab is not enough'),('composite-skill-lab-icse-state-board/','composite skill labs for ICSE and State Board schools')],
+'atl-tinkering-lab/':[('atl-vs-composite-skill-lab/','ATL vs composite skill lab: which does your school need?')],
+'robotics-lab-for-schools/':[('robotics-lab-vs-composite-skill-lab/','robotics lab vs composite skill lab')],
 'skill-lab-setup-for-schools/':[('school-lab-utilisation-timetable/','how periods rotate by grade band')],
 'composite-skill-lab-karnataka/':[('composite-skill-lab-icse-state-board/','for ICSE and State Board schools')],
 'locations/bengaluru/':[('composite-skill-lab-icse-state-board/','ICSE and State Board planning in Bengaluru'),('best-composite-skill-lab-provider-bengaluru/','how Bengaluru schools compare providers'),('lab-that-actually-runs/','the running-lab model for Bengaluru schools')],
 'free-skill-lab-demo/':[('how-to-choose-stem-lab-partner/','how to choose a STEM lab partner')],
 'catalog/':[('parents-coding-robotics-school/','what parents should ask about coding and robotics')],
-'ai-lab-for-schools/':[('iot-lab-for-schools/','devices that sense and report back')],
+'ai-lab-for-schools/':[('iot-lab-for-schools/','IoT lab projects with sensors and data')],
+'kaushal-bodh/':[('composite-skill-lab-icse-state-board/','board-wise fit for ICSE/State schools')],
+'ai-ct-lab/':[('parents-coding-robotics-school/','what parents should see from coding and robotics')],
+'school-situations/':[('parents-coding-robotics-school/','showing parents real student products'),('composite-skill-lab-chandigarh/','composite skill lab support for Chandigarh schools')],
+'locations/':[('composite-skill-lab-chandigarh/','composite skill lab support in Chandigarh')],
+'electronics-lab-for-schools/':[('iot-lab-for-schools/','from electronics basics to IoT systems')],
 'coding-curriculum-for-schools/':[('cybersecurity-for-students/','digital safety alongside coding')],
 'innovation-lab-for-schools/':[('drone-lab-for-schools/','drones as the showcase layer')],
 
 'composite-skill-lab-vendor-checklist/':[('best-composite-skill-lab-provider-bengaluru/','comparing Bengaluru providers before you sign')],
 'lab-that-actually-runs/':[('how-to-choose-stem-lab-partner/','how to choose a STEM lab partner'),('locked-school-lab/','reviving a locked or unused lab')]}
+# Batch A (approved 2026-12-21): specified contextual anchors must render in
+# Keep-planning even where the body already links the target with another anchor.
+BATCH_A_FORCE={('atl-tinkering-lab/','atl-vs-composite-skill-lab/'),('cbse-composite-skill-lab-requirements/','atl-vs-composite-skill-lab/'),('robotics-lab-for-schools/','robotics-lab-vs-composite-skill-lab/'),('composite-skill-lab/','robotics-lab-vs-composite-skill-lab/'),('composite-skill-lab/','composite-skill-lab-icse-state-board/'),('kaushal-bodh/','composite-skill-lab-icse-state-board/'),('ai-ct-lab/','parents-coding-robotics-school/'),('school-situations/','parents-coding-robotics-school/'),('locations/','composite-skill-lab-chandigarh/'),('school-situations/','composite-skill-lab-chandigarh/'),('electronics-lab-for-schools/','iot-lab-for-schools/'),('ai-lab-for-schools/','iot-lab-for-schools/')}
+# Role statements (Batch A anti-cannibalisation): Bengaluru triple names its job
+# (city service / provider comparison / state) with cross-links; generic cluster
+# names its single job and points composite intent to the pillar. No new claims.
+ROLE_LINES={
+'locations/bengaluru/':"This page's job is Bengaluru city service: how a Bengaluru school sets up and runs its lab. Comparing providers first? See {rel}best-composite-skill-lab-provider-bengaluru/|choosing a provider in Bengaluru. Planning for a school elsewhere in the state? See {rel}composite-skill-lab-karnataka/|composite skill labs across Karnataka.",
+'best-composite-skill-lab-provider-bengaluru/':"This page's job is provider comparison in Bengaluru: how to judge any provider, including KRIYAAVID, on documents before you sign. For city service details see {rel}locations/bengaluru/|the composite skill lab in Bengaluru; for district planning see {rel}composite-skill-lab-karnataka/|the Karnataka page.",
+'composite-skill-lab-karnataka/':"This page's job is state-wide planning for Karnataka districts beyond one city. For Bengaluru city service see {rel}locations/bengaluru/|the Bengaluru page; to compare Bengaluru providers see {rel}best-composite-skill-lab-provider-bengaluru/|choosing a provider in Bengaluru.",
+'stem-lab-for-schools/':"This page's job is what a complete STEM lab includes. Planning the multi-sector lab itself? Start with {rel}composite-skill-lab/|the composite skill lab guide.",
+'innovation-lab-for-schools/':"This page's job is the innovation layer: student projects that go beyond routine lessons. For the full multi-sector lab behind it, see {rel}composite-skill-lab/|the composite skill lab guide.",
+'skill-lab-setup-for-schools/':"This page's job is setup: installation, layout and maintenance. For what goes inside the lab and how it runs every week, see {rel}composite-skill-lab/|the composite skill lab guide.",
+'lab-that-actually-runs/':"This page's job is the weekly-running model: timetable, teacher ownership and principal evidence. For the lab itself, see {rel}composite-skill-lab/|the composite skill lab guide.",
+'locked-school-lab/':"This page's job is reviving a locked or unused lab you already have. Planning a new lab instead? See {rel}composite-skill-lab/|the composite skill lab guide."}
+def role_html(slug,rel):
+    line=ROLE_LINES.get(slug)
+    if not line: return ''
+    import re as _re
+    line=_re.sub(r'\{rel\}([a-z0-9/-]+/)\|([^.;]+)',lambda m:f'<a href="{rel}{m.group(1)}">{m.group(2)}</a>',line)
+    return f'<section><p class="lead reveal">{line}</p></section>'
 def related_html(slug,rel,body):
     # Requirements page: Dec-19 verified section links the deadline page AND the
     # live page keeps its Keep-planning block — keep both (byte-identical fold-in).
-    items=[(t,a) for t,a in RELATED.get(slug,[]) if t not in body or slug=='cbse-composite-skill-lab-requirements/']
+    items=[(t,a) for t,a in RELATED.get(slug,[]) if t not in body or slug=='cbse-composite-skill-lab-requirements/' or (slug,t) in BATCH_A_FORCE]
     if not items: return ''
     links=' · '.join(f'<a href="{rel}{t}">{a}</a>' for t,a in items)
     return f'<section><div class="kicker reveal">Keep planning</div><p class="lead reveal">Next, read {links}.</p></section>'
@@ -450,7 +476,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" src="{IMGS['kriyaavid-crest.png']}" alt="KRIYAAVID crest logo" width="52" height="52"></a>
 <a class="brand" href="{rel}">KRIYAAVID<small>BUILD THE FUTURE</small></a>
 <button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button><nav id="main-nav" aria-label="Main">{nav}</nav></header>
-{hero}<main id="main" tabindex="-1">{crumb_html}{answer_html(slug,desc)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
+{hero}<main id="main" tabindex="-1">{crumb_html}{role_html(slug,rel)}{answer_html(slug,desc)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
 <footer><div class="cols">
 <div><h3>KRIYAAVID</h3><p>The Complete School Innovation Ecosystem for Std 3–12. Composite skill labs, STEM toolkits, curriculum and trained teachers — robotics, AI, IoT and cybersecurity for CBSE, ICSE and State Board schools in India.</p><p><b>BUILD THE FUTURE</b></p></div>
 <div><h3>Explore</h3><p><a href="{rel}catalog/">Project Catalog</a></p><p><a href="{rel}composite-lab/">Proposal &amp; Compliance</a></p><p><a href="{rel}teacher-training/">Teacher Training</a></p><p><a href="{rel}about/">About KRIYAAVID</a></p><p><a href="{rel}faq/">FAQ</a></p><p><a href="{rel}contact/">Contact</a></p><p><a href="{rel}privacy/">Privacy &amp; Terms</a></p></div>
