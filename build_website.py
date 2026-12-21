@@ -2424,3 +2424,307 @@ for _slug in sorted(_FX_CHANGED):
     _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-22',_sm)
 open(ROOT+'/sitemap.xml','w').write(_sm)
 print('fix-all changed pages',len(_FX_CHANGED),sorted(_FX_CHANGED))
+
+# --- ATL + Composite top-position batch 2026-12-22 (boss 02:58 IST) ---
+# P0 truth fix: ATL cannot convert/count as composite lab. Numbers/sector/
+# sources blocks, provider entity, geo link tree, L1 internal links, FAQ sync.
+# Legitimate organic, zero spend, Std 3-12, Bengaluru, contact-for-price,
+# no ATL/AIM/CBSE affiliation, no superlative/invented facts.
+_AC_CHANGED=set(); _AC_LINKS=[0,0]
+def _ac_save(slug,_f,_t):
+    open(_f,'w').write(_t); _AC_CHANGED.add(slug)
+def _ac_section(slug,html,marker):
+    _f,_t=_fx_load(slug)
+    if marker in _t: return
+    assert '</main>' in _t,slug
+    _t=_t.replace('</main>','<!--'+marker+'-->'+html+'</main>',1); _ac_save(slug,_f,_t)
+def _ac_replace(slug,pairs):
+    _f,_t=_fx_load(slug); _n=0
+    for _a,_b in pairs:
+        if _a in _t: _t=_t.replace(_a,_b); _n+=1
+    if _n: _ac_save(slug,_f,_t)
+    return _n
+def _ac_link(src,target,anchor):
+    _f,_t=_fx_load(src)
+    _rel='../'*(src.count('/')) if src else './'
+    _href=f'{_rel}{target}'
+    if f'href="{_href}">{anchor}<' in _t:
+        _AC_LINKS[1]+=1; return
+    _p=f'<p class="reveal">Related: <a href="{_href}">{anchor}</a>.</p>'
+    _t=_t.replace('</main>',_p+'</main>',1); _ac_save(src,_f,_t); _AC_LINKS[0]+=1
+def _ac_faq(slug,qa,marker):
+    _f,_t=_fx_load(slug)
+    if marker in _t: return
+    _vis=('<section class="reveal"><div class="kicker">Questions, answered straight</div>'
+      '<h2>More principal questions.</h2>'
+      +''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in qa)+'</section>')
+    _t=_t.replace('</main>','<!--'+marker+'-->'+_vis+'</main>',1)
+    # merge into FAQPage schema, dedupe by question, visible=schema verbatim
+    _done=[False]
+    def _merge(_m):
+        try: _d=json.loads(_m.group(1))
+        except Exception: return _m.group(0)
+        _nodes=_d.get('@graph') if isinstance(_d,dict) else None
+        _targets=[]
+        if _nodes is not None:
+            _targets=[_n for _n in _nodes if _n.get('@type')=='FAQPage']
+        elif isinstance(_d,dict) and _d.get('@type')=='FAQPage':
+            _targets=[_d]
+        if not _targets: return _m.group(0)
+        _ent=_targets[0].setdefault('mainEntity',[])
+        _have={_e.get('name') for _e in _ent}
+        for _q,_a in qa:
+            if _q not in _have:
+                _ent.append({"@type":"Question","name":_q,"acceptedAnswer":{"@type":"Answer","text":_a}})
+        _done[0]=True
+        return '<script type="application/ld+json">'+json.dumps(_d,ensure_ascii=False)+'</script>'
+    _t=re.sub(r'<script type="application/ld\+json">(.*?)</script>',_merge,_t,flags=re.S)
+    if not _done[0]:
+        _sch='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qa]},ensure_ascii=False)+'</script>'
+        _t=_t.replace('</head>',_sch+'</head>',1)
+    _ac_save(slug,_f,_t)
+def _ac_sec(kicker,h,paras):
+    return ('<section><div class="kicker reveal">'+kicker+'</div><h2 class="reveal">'+h+'</h2>'
+      +''.join(f'<p class="lead reveal">{p}</p>' for p in paras)+'</section>')
+
+# P0 truth replacements (atl-vs page + llms)
+_AC_P0=[
+('Many schools run one room for both purposes with a shared timetable, kits and trained teachers. KRIYAAVID supports both, without claiming government affiliation.',
+ 'Guideline summaries are explicit: an ATL cannot be converted into or counted as a composite skill lab. Its tools can support selected skill subjects, but the composite lab needs its own planned space, sector coverage and timetable. KRIYAAVID supports both honestly, without claiming government affiliation.'),
+('ATL or composite lab — or one room for both?',
+ 'ATL or composite lab — can one replace the other?'),
+('One well-run room can serve tinkering and composite curriculum together with a shared timetable and trained teachers.',
+ 'No. An ATL cannot be converted into or counted as a composite skill lab; plan the composite space separately and reuse ATL tools for relevant skill subjects.'),
+('Can one room serve both ATL and composite purposes?','Can one room serve both ATL and composite purposes?'),
+('Yes, with one timetable, shared kit zones and trained teachers mapping projects to both tinkering goals and composite curriculum themes.',
+ 'Not as compliance. One team and overlapping equipment can serve both programmes, but the composite lab needs its own planned space and sector coverage. Anyone promising one-room compliance should show you the circular line that allows it.'),
+('Audit the ATL room and kits, map Std 3–12 curriculum onto it, and fill gaps through an itemised BOQ. Start with a free online demo.',
+ 'Audit the ATL kits, map which tools support which skill subjects, then plan the composite space separately and fill gaps through an itemised BOQ. Start with a free online demo.'),
+('Many schools meet both with one room, shared zones and one timetable — confirm the current circular for your school.',
+ 'Reuse ATL tools for relevant subjects, but plan the composite lab separately — confirm the current circular for your school.'),
+('which is why many schools run one well-managed room for both, with a shared timetable, zoned kits and trained teachers. KRIYAAVID supports both models and claims no government affiliation.',
+ 'which is why the honest plan is shared learning and overlapping equipment, with separate compliance: an ATL cannot be converted into or counted as a composite skill lab. KRIYAAVID supports both models and claims no government affiliation.'),
+('Audit and map composite curriculum onto the ATL room','Audit ATL tools; plan composite space separately'),
+('programme, curriculum, space, teachers, one room for both','programme, curriculum, space, teachers, transition steps'),
+('Shared space may work if requirements genuinely overlap.','Guideline summaries say an ATL cannot be converted into or counted as a composite skill lab, so plan the composite space separately.'),
+]
+print('ac p0 replacements',_ac_replace('atl-vs-composite-skill-lab/',_AC_P0))
+for _fn in ('llms.txt','llms-full.txt'):
+    _p=ROOT+'/'+_fn
+    if os.path.exists(_p):
+        _t=open(_p).read(); _o=_t
+        for _a,_b in _AC_P0: _t=_t.replace(_a,_b)
+        if _t!=_o: open(_p,'w').write(_t); _AC_CHANGED.add(_fn)
+# home anchor mismatch fix
+_ac_replace('',[('ATL vs composite skill lab →','ATL tinkering lab support for schools →')])
+
+# Shared blocks
+_AC_NUMBERS=_fx_table(['Requirement','What CBSE guidance says'],[
+ ['Deadline','Existing CBSE schools: 22 August 2027. Fresh affiliation: lab before affiliation (Circular Skill-13/2026; verify current circular)'],
+ ['Room','One room of at least 600 sq ft for Std 6–12, or two rooms of at least 400 sq ft split Std 6–10 and Std 11–12'],
+ ['Batch','Safe practical work for about 25–40 students'],
+ ['Subjects','At least three skill subjects, together covering all three forms of work'],
+ ['Time','About 110 hours of skill education a year in Std 6–10 planning guidance, inside the timetable'],
+ ['Equipment','CBSE tool lists are suggestive — adopted to your readiness and chosen sectors, not copied blindly'],
+ ['KRIYAAVID scope','Std 3–12 programme (CBSE mandate scope is Std 6–12) · lab + toolkits + curriculum + trained teachers · contact for price: kriyaavid@gmail.com']],
+ 'Planning guidance only — verify Circulars Skill-75/2024 and Skill-13/2026 on the official CBSE website before approving space or spend. KRIYAAVID is independent, not CBSE-affiliated.')
+_AC_SECTORS=_fx_table(['Form of work','Sectors to choose from','What students do'],[
+ ['Working with Life Forms','Agriculture &amp; Gardening · Food Production','Grow, measure, process and present real food and plant systems'],
+ ['Working with Machines &amp; Materials','Electronics &amp; Mechatronics · IT/ITeS · AI Integration · Automotive · Apparel · Shaping Materials · AVGC &amp; Media','Build devices, code systems, fabricate parts and create media products'],
+ ['Working in Human Services','Healthcare · Retail · Beauty &amp; Wellness · Banking &amp; Finance · Tourism &amp; Hospitality','Design services people actually use, with data and presentation']],
+ 'Choose at least three subjects covering all three forms of work, fitted to your local context and the teachers you can staff weekly. Sector names follow CBSE guideline summaries — verify against the current guidelines booklet. See the <a href="../composite-skill-lab-equipment-list/">equipment list by zone</a> and the <a href="../composite-skill-lab-vendor-checklist/">12-document vendor checklist</a> before approving any BOQ.')
+_AC_SOURCES=_ac_sec('Verify at source','Sources principals can verify',[
+ 'CBSE Circular Skill-75/2024 and Circular Skill-13/2026 set the composite skill lab direction and the 22 August 2027 timeline for existing affiliated schools; the CBSE <em>Guidelines for Setting Up Composite Skill Lab in Schools</em> booklet covers room, furniture, safety and suggestive tool lists. For Atal Tinkering Labs, the Atal Innovation Mission (aim.gov.in) publishes programme guidelines and equipment lists. Always cross-check the current circular before signing — KRIYAAVID claims no CBSE, ATL or AIM affiliation. Updated: 22 December 2026.'])
+
+# ATL page blocks
+_ac_section('atl-tinkering-lab/',_ac_sec('ATL, explained plainly','What is an Atal Tinkering Lab — and what KRIYAAVID does (and does not) do',[
+ 'An Atal Tinkering Lab (ATL) is a school innovation workspace under the Atal Innovation Mission (AIM), NITI Aayog, for students in Classes 6–12 to build prototypes with electronics, robotics, sensors, IoT and 3D printing. Schools apply and are selected; it is a grant programme, not something a vendor can sell you. KRIYAAVID is an independent partner — not affiliated with AIM, ATL or CBSE, and no vendor is AIM-approved or empanelled.',
+ 'What we do is the running of the room: audit your existing kits, map a Std 3–12 tinkering curriculum (Std 3–5 join through our programme, below ATL age), co-teach weekly periods and train your faculty until they run it solo. Confirm current ATL guidelines on the official AIM website before applying or spending. Contact for price: <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>.'])
+ +'<section><div class="kicker reveal">Equipment packages</div><h2 class="reveal">ATL equipment, package by package (P1–P4)</h2>'
+ +_fx_table(['Package','Covers','Typical items','KRIYAAVID audit check'],[
+ ['P1 · Electronics, robotics, IoT &amp; sensors','Boards, sensors, motors, DIY kits','Controller boards, breadboards, sensor modules, robot chassis','One platform throughout? Working vs dead stock?'],
+ ['P2 · Rapid prototyping','3D printing','FDM printer, UPS, filament and dry storage','Printer calibrated? Filament stored dry?'],
+ ['P3 · Mechanical, electrical &amp; measurement','Workshop tools','Hand and power tools, soldering, multimeter, oscilloscope','Safety cards and tool-return routine in place?'],
+ ['P4 · Power, accessories &amp; safety','Consumables and safety kit','Fasteners, cabling, goggles, gloves, first aid, extinguisher','Safety kit complete and in date?']],
+ 'Package structure follows AIM published ATL equipment lists (batch-of-60 and batch-of-90 versions) — always specify against the current list on aim.gov.in, not a vendor copy. Full zone-by-zone list: <a href="../composite-skill-lab-equipment-list/">composite skill lab equipment list</a>. KRIYAAVID support is contact-for-price after audit.')
+ +'</section>'
+ +_ac_sec('Setup sequence','Setting up a tinkering lab: the honest sequence',[
+ '1. Confirm your route: selected ATL school — follow AIM guidelines and your sanction letter; no ATL — a school-funded tinkering or composite space with the same teaching system. 2. Space and safety: benches, power points, labelled storage, printer corner and safety kit, sized to your room and batches. 3. Equipment by package P1–P4, one P1 platform, reusing working kits first. 4. Timetable before inauguration: weekly periods per grade band, a named teacher owner and a backup. 5. Train and co-teach: in-charge first, then faculty cohorts. 6. Evidence from term one: project pipeline, portfolios and showcase.',
+ 'Space and eligibility norms for ATL selection are set by AIM and change by round — verify on aim.gov.in. KRIYAAVID does not promise selection, grants or affiliation.'])
+ +'<section><div class="kicker reveal">Curriculum progression</div><h2 class="reveal">ATL curriculum progression, Std 3–12</h2>'
+ +_fx_table(['Band','Mode','Students build','Evidence'],[
+ ['Std 3–5 · Explore (KRIYAAVID programme)','Guided weekly periods','Circuits, simple robots, block-coding builds','Photo portfolio'],
+ ['Std 6–8 · Build (ATL age begins)','Weekly periods','Sensor and IoT models, mechanisms, first prototypes','Tested prototype and log'],
+ ['Std 9–10 · Create','Weekly periods plus club','Problem-first products: AI, automation, 3D-fabricated parts','Pitch and costing sheet'],
+ ['Std 11–12 · Innovate','Club and capstone','Capstone innovation, exhibition-ready','Showcase and portfolio']],
+ 'One Std 6–8 term, in order: sense, decide, move, measure, connect, fabricate, solve a school problem, showcase. Original KRIYAAVID sequence, mapped to your timetable.')
+ +'</section>'
+ +'<section><div class="kicker reveal">Teacher training</div><h2 class="reveal">ATL in-charge and teacher training</h2>'
+ +_fx_table(['Who','Learns','Format','Outcome'],[
+ ['ATL in-charge and backup first, then faculty cohorts','Every P1–P4 tool hands-on, safety, maintenance, lesson flow, classroom management, assessment and project mentoring','On your kits, in your lab, plus co-taught periods; KRIYAAVID internal L1–L3 pathway','Faculty run weekly periods solo; KRIYAAVID steps back to termly review']],
+ 'This is KRIYAAVID training, not AIM certification; AIM runs its own teacher programmes for ATL schools — take both. Detail: <a href="../stem-teacher-training/">STEM teacher training</a>.')
+ +'</section>'
+ +'<section id="india"><div class="kicker reveal">Bengaluru · Karnataka · India</div><h2 class="reveal">ATL support in Bengaluru, Karnataka and across India</h2>'
+ +'<p class="lead reveal">KRIYAAVID office is in Bengaluru, Karnataka, India (city-only). Bengaluru and Karnataka schools: demos start online, lab audits and teacher training are planned around your timetable — see <a href="../locations/bengaluru/">composite skill lab in Bengaluru</a> and <a href="../composite-skill-lab-karnataka/">composite skill lab across Karnataka</a>. Schools across India get the same audit, curriculum and co-teaching system, with visits on request. Whether your ATL is new, under-used or still only a plan, start with the free 20-minute demo: <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>. Compare routes first: <a href="../atl-vs-composite-skill-lab/">ATL vs composite skill lab — can one replace the other?</a></p></section>',
+ 'data-ac="atl-blocks"')
+_ac_faq('atl-tinkering-lab/',[
+ ('Is KRIYAAVID an AIM-approved ATL vendor?','No vendor is. AIM does not endorse or empanel equipment suppliers. KRIYAAVID is independent; judge us on the audit, curriculum and co-teaching, and verify programme rules on aim.gov.in.'),
+ ('Which classes is an Atal Tinkering Lab for?','The ATL programme serves Classes 6–12. KRIYAAVID tinkering programme runs Std 3–12, so younger students build the on-ramp in the same lab culture.'),
+ ('We were not selected for an ATL. Can we still have a tinkering lab?','Yes: a school-funded tinkering or composite skill lab with the same kits, curriculum and teachers. It is not an ATL and carries no ATL grant or branding.'),
+ ('What equipment does an ATL need?','AIM groups equipment in four packages: P1 electronics, robotics, IoT and sensors; P2 rapid prototyping; P3 tools and measurement; P4 power and safety, with batch-of-60 and batch-of-90 lists. We audit what you have against the current list before proposing any purchase.'),
+ ('How much does KRIYAAVID ATL support cost?','Contact-for-price: it depends on existing kits, grades, sections and scope. Email kriyaavid@gmail.com for a school-specific quote after the free demo and audit discussion.'),
+ ('Can you help with ATL competitions and exhibitions?','Yes: project pipeline, documentation and pitch practice are built into the term plan. Selection and judging stay with the organisers; we promise preparation, not prizes.')],
+ 'data-ac="atl-faq"')
+
+# ATL-vs transition + scenarios + FAQ
+_ac_section('atl-vs-composite-skill-lab/',
+ '<section><div class="kicker reveal">Transition, step by step</div><h2 class="reveal">ATL to composite skill lab: the transition, step by step</h2>'
+ '<p class="lead reveal">1. Audit the ATL: kits by P1–P4, working versus dead, teacher owner, timetable. 2. Map reuse honestly: which ATL tools support which skill subjects — electronics, mechatronics, automation and IoT travel well; other sectors need their own tools. 3. Plan the composite space separately (600 sq ft or 2×400 sq ft planning guidance; verify current CBSE specs) — do not budget on converting the ATL room. 4. Choose skill subjects across the three forms of work your school can staff weekly. 5. Fill gaps only, through an itemised BOQ, contact-for-price. 6. One teacher system, two timetables: ATL innovation time plus composite periods, shared faculty, separate compliance. 7. Evidence both: ATL projects and exhibitions; composite portfolios, assessment and showcase.</p></section>'
+ '<section><div class="kicker reveal">Your scenario</div><h2 class="reveal">Four scenarios, four honest plans</h2>'
+ +_fx_table(['Scenario','Plan','First step'],[
+ ['Have an ATL, no composite lab','Transition steps above, deadline first: reuse tools, plan composite space separately','Audit plus <a href="../cbse-skill-lab-deadline-2027/">22 Aug 2027 timeline</a>'],
+ ['Have neither','Plan the composite lab on the board timeline; apply for ATL in parallel if eligible, never wait on it','<a href="../cbse-composite-skill-lab-requirements/">CBSE requirements</a> and room audit'],
+ ['Not selected for ATL','School-funded tinkering inside your Std 3–12 programme, no ATL branding; re-apply if a round opens','Free 20-minute demo: kriyaavid@gmail.com'],
+ ['Have a makerspace','Closest starting point to a composite lab: check it against current CBSE specs and fill gaps','<a href="../composite-skill-lab-equipment-list/">Equipment list by zone</a> and gap BOQ']],
+ 'Score any vendor, including KRIYAAVID, on the <a href="../composite-skill-lab-vendor-checklist/">12-document vendor checklist</a> before signing. KRIYAAVID is independent — no ATL, AIM or CBSE affiliation. Std 3–12, Bengaluru, contact for price.')
+ +'</section>'+_AC_SOURCES,
+ 'data-ac="atlvs-blocks"')
+_ac_faq('atl-vs-composite-skill-lab/',[
+ ('Does an existing ATL satisfy the CBSE composite skill lab requirement?','Not automatically. Guideline summaries are explicit that an ATL cannot be converted into or counted as a composite skill lab. Reuse its tools for relevant skill subjects; plan the composite space, sectors and timetable separately, and verify the current CBSE circular.'),
+ ('Should we pursue ATL and composite lab at the same time?','If eligible, yes — in parallel and budgeted separately. Never delay composite planning while waiting for an ATL application round.'),
+ ('What is the difference between an ATL and a composite skill lab in one line?','An ATL is a voluntary grant-funded innovation space for Classes 6–12; a composite skill lab is the curriculum-mapped skill lab CBSE guidance expects affiliated schools to plan by 22 August 2027. KRIYAAVID Std 3–12 programme supports both, independently.')],
+ 'data-ac="atlvs-faq"')
+
+# Composite pillar: retitle + provider + numbers + sectors + sources + geo tree + session/service
+_ac_replace('composite-skill-lab/',[
+ ('Composite Skill Lab Setup for Schools | KRIYAAVID','Composite Skill Lab Provider in India for Std 3–12 Schools | KRIYAAVID')])
+_ac_section('composite-skill-lab/',
+ _ac_sec('Provider, plainly stated','A composite skill lab provider that runs the lab, not only installs it',[
+ 'KRIYAAVID is a composite skill lab provider for CBSE, ICSE and State Board schools, Std 3–12, based in Bengaluru, Karnataka, India. As a composite skill lab company, we supply lab setup, STEM toolkits, curriculum and trained teachers as one accountable system — planned into your timetable, run in weekly periods, and evidenced for your principal and trustees. Contact for price: <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>. KRIYAAVID is not affiliated with CBSE, AIM or ATL. Choosing locally? Read <a href="../best-composite-skill-lab-provider-bengaluru/">choosing a composite skill lab provider in Bengaluru</a>, score us on the <a href="../composite-skill-lab-vendor-checklist/">vendor checklist</a>, and compare <a href="../composite-skill-lab-cost/">composite skill lab cost in India</a> by BOQ driver.'])
+ +'<section><div class="kicker reveal">CBSE numbers first</div><h2 class="reveal">The CBSE composite skill lab numbers, in one place</h2>'+_AC_NUMBERS+'</section>'
+ +'<section><div class="kicker reveal">Sectors and forms of work</div><h2 class="reveal">Which sectors can a composite skill lab include?</h2>'+_AC_SECTORS+'</section>'
+ +'<section><div class="kicker reveal">Inside one period</div><h2 class="reveal">Inside one lab period, and after installation</h2>'
+ +_fx_table(['Stage','Students','Teacher'],[
+ ['Recap and goal','State the build goal and success test','Sets the challenge and safety check'],
+ ['Build and test','Build, wire, code and test in groups with rotating roles','Co-teaches, questions, unblocks'],
+ ['Document','Record data, photos, code version and failures','Checks evidence quality'],
+ ['Present and reflect','Demonstrate the working product and one fix','Assesses against the rubric']],
+ 'After installation: consumable refills, kit repair route, term review with the principal and utilisation evidence are agreed in writing before signing — see <a href="../composite-skill-lab-cost/">three-year cost comparison</a> and the sample evidence pack format on <a href="../lab-that-actually-runs/">the lab that actually runs</a> (sample format, labelled).')
+ +'</section>'
+ +_ac_sec('By state and city','Composite skill labs by state and city',[
+ 'One Bengaluru office, one running-lab system, planned school by school: <a href="../composite-skill-lab-karnataka/">composite skill lab in Karnataka</a> and <a href="../best-composite-skill-lab-provider-bengaluru/">provider in Bengaluru</a> · <a href="../composite-skill-lab-tamil-nadu/">Tamil Nadu</a> and <a href="../composite-skill-lab-chennai/">Chennai</a> · <a href="../composite-skill-lab-telangana/">Telangana</a> and <a href="../composite-skill-lab-hyderabad/">Hyderabad</a> · <a href="../composite-skill-lab-kerala/">Kerala</a> · <a href="../composite-skill-lab-delhi-ncr/">Delhi NCR</a> · <a href="../composite-skill-lab-chandigarh/">Chandigarh</a>. No branch offices are claimed; setup and training travel to your school.'])
+ +_AC_SOURCES,
+ 'data-ac="comp-blocks"')
+_ac_faq('composite-skill-lab/',[
+ ('Who sets up composite skill labs in India?','Composite skill lab providers plan the room, supply equipment, install and label kits, train teachers and support weekly periods. Judge any provider, including KRIYAAVID, on an itemised BOQ, Std 3–12 curriculum map, named teacher model and utilisation evidence — not on installation photographs.'),
+ ('What is a composite skill lab vendor responsible for after installation?','In writing: consumables and refills, repair route, teacher continuity and cover, term reviews and evidence reporting. If a vendor cannot state these before signing, the lab usually goes quiet within a year.')],
+ 'data-ac="comp-faq"')
+
+# Requirements + equipment + setup
+_ac_section('cbse-composite-skill-lab-requirements/',
+ '<section><div class="kicker reveal">At a glance</div><h2 class="reveal">CBSE composite skill lab requirements, at a glance</h2>'+_AC_NUMBERS+'</section>'
+ '<section><div class="kicker reveal">Sectors</div><h2 class="reveal">Three subjects, three forms of work</h2>'+_AC_SECTORS+'</section>'+_AC_SOURCES,
+ 'data-ac="req-blocks"')
+_ac_section('composite-skill-lab-equipment-list/',
+ '<section><div class="kicker reveal">Sectors first, kits second</div><h2 class="reveal">Equipment follows the sectors you choose</h2>'+_AC_SECTORS+'</section>'+_AC_SOURCES,
+ 'data-ac="equip-blocks"')
+_ac_replace('skill-lab-setup-for-schools/',[
+ ('Skill Lab Setup &amp; Installation for Schools | KRIYAAVID','Composite Skill Lab Setup &amp; Installation for Schools | KRIYAAVID'),
+ ('Skill Lab Setup & Installation for Schools | KRIYAAVID','Composite Skill Lab Setup & Installation for Schools | KRIYAAVID')])
+_ac_section('skill-lab-setup-for-schools/',
+ _ac_sec('Setup, step by step','How a composite skill lab is set up, step by step',[
+ '1. Audit room, sections and existing kits. 2. Choose at least three skill subjects covering the three forms of work. 3. Layout for 600 sq ft or 2×400 sq ft planning guidance, with safety corner, storage and charging. 4. Approve an itemised BOQ — contact for price, no one-size package. 5. Install, label and safety-check every zone. 6. Train and co-teach with your faculty. 7. Weekly periods from term one, with utilisation evidence. No unverified setup-week promise: timeline depends on room readiness and scope, stated in writing before signing. Provider detail: <a href="../composite-skill-lab/">composite skill lab provider in India</a>.']),
+ 'data-ac="setup-steps"')
+
+# Cost anchor (CBSE suggestive figure, attributed, not KRIYAAVID price)
+_ac_section('composite-skill-lab-cost/',
+ '<section><div class="kicker reveal">The CBSE anchor</div><h2 class="reveal">What does CBSE itself estimate — and what does that figure leave out?</h2>'
+ '<p class="lead reveal">CBSE guideline summaries describe a suggestive estimate of about ₹3–6 lakh for a composite skill lab, depending on subjects, lab size and furniture — suggestive, not a fixed price, and not a KRIYAAVID price. It does not settle your BOQ: sectors, sections, teacher model, consumables and support move the real three-year cost. Verify the current guidelines booklet, then compare vendors on the same scope. KRIYAAVID is contact-for-price: send room size, standards and sections to <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> for an itemised BOQ.</p>'
+ +_fx_table(['Inside a complete budget','Check it is included'],[
+ ['Equipment and consumables','Quantified for your batch size, not a showcase list'],
+ ['Furniture and storage','Worktables, stools, labelled storage, display, safety corner'],
+ ['Room preparation','Flooring, sockets, ventilation, sink where your sectors need it'],
+ ['Display and AI systems','Only if chosen for your subjects, itemised separately'],
+ ['Teacher training and co-teaching','Named teachers, leave cover, faculty certification path'],
+ ['Maintenance and refills, years two and three','Consumables, spares and repair route in writing']],
+ 'Why quotes differ so much: scope differs. Score every quote on the <a href="../how-to-choose-stem-lab-partner/">vendor scorecard</a> before comparing totals.')
+ +'</section>'+_AC_SOURCES,
+ 'data-ac="cost-anchor"')
+
+# Geo pages: numbers + sector fit (Chandigarh numbers only, protect pos2)
+_AC_GEO={
+'best-composite-skill-lab-provider-bengaluru/':('Bengaluru','IT/ITeS, AI Integration and Electronics &amp; Mechatronics fit Bengaluru context; balance the three forms with Agriculture &amp; Gardening or Healthcare so the lab is not one-industry.'),
+'composite-skill-lab-karnataka/':('Karnataka','IT/ITeS, AI Integration and Electronics fit Bengaluru and district towns alike; balance with Agriculture and Healthcare for the three forms of work.'),
+'composite-skill-lab-tamil-nadu/':('Tamil Nadu','Automotive, Electronics &amp; Mechatronics and Healthcare fit Tamil Nadu industry; balance with Agriculture &amp; Gardening across the forms of work.'),
+'composite-skill-lab-chennai/':('Chennai','Automotive, Electronics &amp; Mechatronics and Healthcare fit Chennai schools; a balanced trio is Agriculture, Automotive and Healthcare.'),
+'composite-skill-lab-telangana/':('Telangana','IT/ITeS, AI Integration and Healthcare fit Telangana context; balance with Agriculture &amp; Gardening for life forms.'),
+'composite-skill-lab-hyderabad/':('Hyderabad','IT/ITeS, AI Integration and Healthcare fit Hyderabad schools; a balanced trio is Agriculture, IT/ITeS and Healthcare.'),
+'composite-skill-lab-kerala/':('Kerala','Food Production, Healthcare and Retail fit Kerala context; a balanced trio is Food Production, Electronics and Healthcare.'),
+'composite-skill-lab-delhi-ncr/':('Delhi NCR','AVGC &amp; Media, Retail and Healthcare fit Delhi NCR context; balance with a machines-and-materials sector such as Electronics.'),
+}
+for _slug,(_city,_fit) in _AC_GEO.items():
+    _ac_section(_slug,
+     f'<section><div class="kicker reveal">CBSE numbers first</div><h2 class="reveal">Composite skill lab in {_city}: the CBSE numbers first</h2>'+_AC_NUMBERS+'</section>'
+     +_ac_sec('Sector fit',f'Sectors that fit {_city} schools',[
+       _fit+' Sector choice is a planning prompt, not a claim about installations: your three subjects are chosen with your principal for your students, teachers and local context, covering all three forms of work. Provider detail: <a href="../composite-skill-lab/">composite skill lab provider in India</a> · <a href="../composite-skill-lab-cost/">cost by BOQ driver</a> · <a href="../cbse-composite-skill-lab-requirements/">CBSE requirements</a>. Std 3–12, Bengaluru office, contact for price: kriyaavid@gmail.com.']),
+     'data-ac="geo-'+_slug.split('/')[0]+'"')
+_ac_section('composite-skill-lab-chandigarh/',
+ '<section><div class="kicker reveal">CBSE numbers first</div><h2 class="reveal">Composite skill lab in Chandigarh: the CBSE numbers first</h2>'+_AC_NUMBERS+'</section>',
+ 'data-ac="geo-chandigarh"')
+_ac_faq('best-composite-skill-lab-provider-bengaluru/',[
+ ('Which sectors suit Bengaluru schools?','IT/ITeS, AI Integration and Electronics and Mechatronics fit Bengaluru context, balanced with a life-forms and a human-services subject so all three forms of work are covered. Your trio is chosen with your principal, not copied from another school.'),
+ ('Do you set up composite skill labs in Bengaluru and nearby towns?','KRIYAAVID office is in Bengaluru, Karnataka, India. Demos start online; setup, installation and teacher training are planned at your school. Contact for price: kriyaavid@gmail.com.')],
+ 'data-ac="blr-faq"')
+
+# L1 internal links (28) + stub repoint
+_AC_LINKS_LIST=[
+('','atl-vs-composite-skill-lab/','ATL vs composite skill lab: which does your school need?'),
+('','cbse-skill-lab-deadline-2027/','CBSE composite skill lab deadline, 22 Aug 2027'),
+('','how-to-choose-stem-lab-partner/','how to choose a STEM lab partner on evidence'),
+('','skill-lab-setup-for-schools/','composite skill lab setup and installation, step by step'),
+('composite-skill-lab/','composite-skill-lab-tamil-nadu/','composite skill lab planning in Tamil Nadu'),
+('composite-skill-lab/','composite-skill-lab-kerala/','composite skill labs for Kerala schools'),
+('composite-skill-lab/','composite-skill-lab-delhi-ncr/','composite skill lab support in Delhi NCR'),
+('composite-skill-lab/','composite-skill-lab-chandigarh/','composite skill lab support for Chandigarh schools'),
+('iot-lab-for-schools/','composite-skill-lab/','IoT inside a composite skill lab for Std 3–12'),
+('iot-lab-for-schools/','atl-vs-composite-skill-lab/','ATL vs composite skill lab for IoT projects'),
+('iot-lab-for-schools/','composite-skill-lab-equipment-list/','sensors and IoT zones in the equipment list'),
+('atl-tinkering-lab/','composite-skill-lab-cost/','what a composite skill lab costs, by BOQ driver'),
+('atl-tinkering-lab/','kaushal-bodh/','Kaushal Bodh Std 6–8 inside the same programme'),
+('atl-tinkering-lab/','cbse-skill-lab-deadline-2027/','planning against the 22 Aug 2027 deadline'),
+('atl-tinkering-lab/','how-to-choose-stem-lab-partner/','how to choose a lab partner on evidence'),
+('locations/bengaluru/','composite-skill-lab-equipment-list/','equipment list by zone for Bengaluru schools'),
+('locations/bengaluru/','cbse-skill-lab-deadline-2027/','the 22 Aug 2027 timeline for Bengaluru schools'),
+('composite-skill-lab-karnataka/','atl-tinkering-lab/','ATL tinkering lab support in Karnataka'),
+('composite-skill-lab-karnataka/','composite-skill-lab-chennai/','composite skill labs for Chennai schools'),
+('stem-lab-for-schools/','atl-tinkering-lab/','reviving an ATL tinkering lab as a weekly STEM lab'),
+('stem-lab-for-schools/','composite-skill-lab-tamil-nadu/','STEM labs for Tamil Nadu schools'),
+('stem-lab-for-schools/','composite-skill-lab-delhi-ncr/','STEM labs for Delhi NCR schools'),
+('composite-skill-lab-cost/','atl-vs-composite-skill-lab/','ATL vs composite skill lab: cost implications'),
+('how-to-choose-stem-lab-partner/','atl-tinkering-lab/','choosing ATL tinkering lab support'),
+('composite-skill-lab-chennai/','composite-skill-lab-tamil-nadu/','composite skill lab planning across Tamil Nadu'),
+('composite-skill-lab-hyderabad/','composite-skill-lab-telangana/','composite skill labs across Telangana'),
+('composite-skill-lab-delhi-ncr/','composite-skill-lab-chandigarh/','the same model for Chandigarh schools'),
+('faq/','cbse-skill-lab-deadline-2027/','CBSE skill lab deadline timeline'),
+('catalog/','composite-skill-lab-equipment-list/','composite skill lab equipment list by zone'),
+('kaushal-bodh/','composite-skill-lab-hyderabad/','Kaushal Bodh in a Hyderabad timetable'),
+('atl-tinkering-lab/','best-composite-skill-lab-provider-bengaluru/','choosing a composite skill lab provider in Bengaluru'),
+]
+for _s,_tg,_a in _AC_LINKS_LIST: _ac_link(_s,_tg,_a)
+# repoint stub inbound links to canonical anchor
+for _root,_dirs,_files in os.walk(ROOT):
+    if 'index.html' not in _files: continue
+    _f=os.path.join(_root,'index.html'); _t=open(_f).read()
+    if 'atl-tinkering-lab-india/' in _t and 'http-equiv="refresh"' not in _t:
+        _t2=_t.replace('atl-tinkering-lab-india/','atl-tinkering-lab/#india')
+        if _t2!=_t:
+            _slug=os.path.relpath(_root,ROOT)
+            _ac_save('' if _slug=='.' else _slug+'/',_f,_t2)
+print('ac links added',_AC_LINKS[0],'skipped',_AC_LINKS[1])
+# sitemap lastmod for changed canonical pages
+_sm=open(ROOT+'/sitemap.xml').read()
+for _slug in sorted(_AC_CHANGED):
+    if _slug.endswith('.txt'): continue
+    _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-22',_sm)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+print('ac changed',len(_AC_CHANGED),sorted(_AC_CHANGED))

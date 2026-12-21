@@ -126,7 +126,7 @@ Affiliated CBSE schools are planning to establish composite skill labs by 22 Aug
 A composite skill lab is equipped by zones, not a fixed box list: robotics and automation, electronics and sensors, AI and coding workstations, IoT modules, 3D printing and fabrication, hand tools, safety, storage and charging — quantities matched to sections per grade and existing kits, priced in an itemised BOQ.
 
 ### What is the difference between an ATL and a composite skill lab?
-An Atal Tinkering Lab is a government innovation programme space; a composite skill lab is the CBSE-aligned, curriculum-mapped lab for skill subjects across grade bands. Many schools run one room for both purposes with a shared timetable, kits and trained teachers. KRIYAAVID supports both, without claiming government affiliation.
+An Atal Tinkering Lab is a government innovation programme space; a composite skill lab is the CBSE-aligned, curriculum-mapped lab for skill subjects across grade bands. Guideline summaries are explicit: an ATL cannot be converted into or counted as a composite skill lab. Its tools can support selected skill subjects, but the composite lab needs its own planned space, sector coverage and timetable. KRIYAAVID supports both honestly, without claiming government affiliation.
 
 ### Should our school build a robotics lab or a composite skill lab?
 A robotics lab covers one sector; a composite skill lab covers robotics plus electronics, AI, IoT, fabrication and cybersecurity in one timetable-ready room, mapped to Kaushal Bodh, CT & AI and composite themes Std 3–12. If board compliance and parent breadth matter, composite is the safer single investment.
