@@ -46,6 +46,13 @@ crest_im=Image.open(f'{ROOT}/assets/kriyaavid-crest.png').convert('RGBA').resize
 # Real text-format crest/cover files so og/logo/manifest URLs resolve live (connector is text-only)
 open(f'{ROOT}/assets/kriyaavid-crest.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><image width="512" height="512" href="'+data_uri(f'{ROOT}/assets/kriyaavid-crest.png',512,85)+'"/></svg>')
 open(f'{ROOT}/assets/kriyaavid-cover.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><image width="1200" height="675" preserveAspectRatio="xMidYMid slice" href="'+data_uri(f'{ROOT}/assets/kriyaavid-cover.jpg',1200,72)+'"/></svg>')
+# Crawlable photo files (Google P0 2026-12-21): text SVG wrappers embedding the raster,
+# because the GitHub connector is text-only and binary .jpg/.png cannot be pushed through it.
+# Real URLs Google Images/Lens can crawl; boss drag-upload of binaries remains the raster upgrade.
+os.makedirs(ROOT+'/assets/photos',exist_ok=True)
+def photo_url(fname): return 'assets/photos/'+fname.rsplit('.',1)[0]+'.svg'
+for _f in PHOTOS:
+    open(ROOT+'/'+photo_url(_f),'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640"><title>KRIYAAVID composite skill lab Std 3-12 illustrative photo</title><image width="960" height="640" preserveAspectRatio="xMidYMid slice" href="'+data_uri(f'{ROOT}/assets/{_f}',960,70)+'"/></svg>')
 b=io.BytesIO(); crest_im.save(b,'WEBP',quality=85,method=6)
 IMGS['kriyaavid-crest.png']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
 # Per-page image bundles (2026-12-18 speed): each page ships only the images it shows,
@@ -291,7 +298,7 @@ ANALYTICS_JS=("window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.p
 open(ROOT+'/assets/analytics.js','w',encoding='utf-8').write(ANALYTICS_JS)
 AN_V=hashlib.sha256(ANALYTICS_JS.encode()).hexdigest()[:10]
 
-NAV=[('Catalog','catalog/'),('Proposal & Quote','composite-lab/'),('Teachers','teacher-training/'),('Guides','seo/'),('Contact','contact/')]
+NAV=[('Catalog','catalog/'),('Proposal & Quote','composite-skill-lab/'),('Teachers','stem-teacher-training/'),('Guides','seo/'),('Contact','free-skill-lab-demo/')]
 MARQUEE=['Robotics','Artificial Intelligence','IoT','Cybersecurity','Electronics','3D Fabrication','Coding','Design Thinking','Std 3–12','Build The Future']
 def esc(s): return html.escape(s,quote=True)
 SITUATIONS={
@@ -426,7 +433,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
         _items.append(f'<li aria-current="page">{esc(_label)}</li>')
         crumb_html='<nav class="crumbs" aria-label="Breadcrumb"><ol>'+''.join(_items)+'</ol></nav>'
     nav=''.join(f'<a href="{rel}{u}"'+(' aria-current="page"' if slug==u else '')+f'>{n}</a>' for n,u in NAV)+f'<a class="cta" href="{rel}free-demo/"'+(' aria-current="page"' if slug=='free-demo/' else '')+'>Free Demo</a>'
-    graph=[{"@type":["Organization","EducationalOrganization"],"@id":BASE+"/#organization","name":"KRIYAAVID","alternateName":"Kriyaavid","slogan":"BUILD THE FUTURE","email":"kriyaavid@gmail.com","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/assets/kriyaavid-crest.svg"},"description":"KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D), with its office in Bengaluru, Karnataka, builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India.","location":{"@type":"Place","name":"KRIYAAVID Office, Bengaluru","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}},"disambiguatingDescription":"KRIYAAVID, spelled K-R-I-Y-A-A-V-I-D, BUILD THE FUTURE, is a composite skill lab, STEM toolkit, curriculum and trained-teacher provider for Std 3-12 schools in India, office in Bengaluru, Karnataka; free demos online for schools across India.","knowsAbout":["Composite skill labs","CBSE composite skill lab","Atal Tinkering Lab support","STEM labs for schools","Robotics labs","Robot kits","AI labs for schools","IoT labs","Coding and computational thinking","Kaushal Bodh","Cybersecurity education","STEM teacher training"],"contactPoint":{"@type":"ContactPoint","email":"kriyaavid@gmail.com","contactType":"sales","areaServed":"IN","availableLanguage":["en","hi","kn"]},"sameAs":["https://www.instagram.com/kriyaavid/","https://www.facebook.com/kriyaavid","https://www.youtube.com/@KRIYAAVID","https://www.threads.com/@kriyaavid","https://x.com/kriyaavid","https://www.pinterest.com/kriyaavid/","https://medium.com/@kriyaavid","https://www.quora.com/profile/Kriyavid","https://www.reddit.com/user/kriyaavid/"],"openingHours":"Mo-Su 00:00-23:30","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:30"}],"founder":{"@type":"Person","name":"Pavan H P","jobTitle":"Co-founder"},"areaServed":[{"@type":"City","name":"Bengaluru"},{"@type":"State","name":"Karnataka"},{"@type":"Country","name":"India"}]},
+    graph=[{"@type":"Organization","@id":BASE+"/#organization","name":"KRIYAAVID","alternateName":"Kriyaavid","slogan":"BUILD THE FUTURE","email":"kriyaavid@gmail.com","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/assets/kriyaavid-crest.svg"},"description":"KRIYAAVID (spelled K-R-I-Y-A-A-V-I-D), with its office in Bengaluru, Karnataka, builds composite skill labs, STEM toolkits, curriculum and trained teachers for Std 3–12 schools in India.","location":{"@type":"Place","name":"KRIYAAVID Office, Bengaluru","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressRegion":"Karnataka","addressCountry":"IN"}},"disambiguatingDescription":"KRIYAAVID, spelled K-R-I-Y-A-A-V-I-D, BUILD THE FUTURE, is a composite skill lab, STEM toolkit, curriculum and trained-teacher provider for Std 3-12 schools in India, office in Bengaluru, Karnataka; free demos online for schools across India.","knowsAbout":["Composite skill labs","CBSE composite skill lab","ATL to composite skill lab transition guidance","STEM labs for schools","Robotics labs","Robot kits","AI labs for schools","IoT labs","Coding and computational thinking","Kaushal Bodh","Cybersecurity education","STEM teacher training"],"contactPoint":{"@type":"ContactPoint","email":"kriyaavid@gmail.com","contactType":"sales","areaServed":"IN","availableLanguage":["en"]},"sameAs":["https://www.instagram.com/kriyaavid/","https://www.facebook.com/kriyaavid","https://www.youtube.com/@KRIYAAVID","https://www.threads.com/@kriyaavid","https://x.com/kriyaavid","https://www.pinterest.com/kriyaavid/","https://medium.com/@kriyaavid","https://www.quora.com/profile/Kriyavid","https://www.reddit.com/user/kriyaavid/"],"openingHours":"Mo-Su 00:00-23:30","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:30"}],"founder":{"@type":"Person","name":"Pavan H P","jobTitle":"Co-founder"},"areaServed":[{"@type":"City","name":"Bengaluru"},{"@type":"State","name":"Karnataka"},{"@type":"Country","name":"India"}]},
            {"@type":"WebSite","@id":BASE+"/#website","name":"KRIYAAVID","alternateName":"Kriyaavid","url":BASE+"/","inLanguage":"en-IN","publisher":{"@id":BASE+"/#organization"}},
            {"@type":"WebPage","@id":f"{BASE}/{slug}#webpage","name":full_title,"dateModified":SITE_UPDATED,"description":desc,"url":f"{BASE}/{slug}","inLanguage":"en-IN","isPartOf":{"@id":BASE+"/#website"},"about":{"@id":BASE+"/#organization"},"author":{"@type":"Person","name":"Pavan H P","jobTitle":"Co-founder, KRIYAAVID"},"abstract":(AI_ANSWERS.get(slug,('',desc))[1])},
            {"@type":"BreadcrumbList","@id":f"{BASE}/{slug}#breadcrumb","itemListElement":crumbs}]
@@ -445,7 +452,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <a class="btn" href="{rel}free-demo/">Book a free 20-min demo →</a><a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>
 <p style="font-size:.98rem;margin:2px 0 0">Free · online · no obligation · Std 3–12 curriculum map included</p>
 <div class="badge-row"><span class="pill">Composite Skill Labs</span><span class="pill">STEM Toolkits</span><span class="pill">Trained Teachers</span><span class="pill">CBSE · ICSE · State Board</span></div>
-</div><figure class="hero-photo"><img src="{IMGS[hero_img]}" alt="{esc(hero_cap)}"{img_attrs(hero_img)} fetchpriority="high">
+</div><figure class="hero-photo"><img src="{rel}{photo_url(hero_img)}" srcset="{rel}{photo_url(hero_img)} 960w" sizes="(max-width:900px) 100vw, 560px" alt="{esc(hero_cap)}"{img_attrs(hero_img)} fetchpriority="high">
 <figcaption><b>{esc(hero_cap)}</b></figcaption></figure></div></div>
 <div class="marquee" aria-hidden="true"><div class="track">{mq}{mq}</div></div>"""
     body=body.replace('<div class="table-wrap">','<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">')
@@ -456,7 +463,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
     body=re.sub(r'<a href="https?://(?!vasista2277\.github\.io)[^"]+"[^>]*>',_ext,body)
     needed=set(re.findall(r'data-img="([^"]+)"',body))-{ 'kriyaavid-crest.png'}
     assert needed<=set(IMGS), (slug,needed-set(IMGS))
-    body=re.sub(r'(<img data-img="[^"]+" src=")[^"]+(")',r'\g<1>data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\g<2>',body)
+    body=re.sub(r'<img data-img="([^"]+)" src="[^"]+"',lambda m:f'<img data-img="{m.group(1)}" src="{rel}{photo_url(m.group(1))}" srcset="{rel}{photo_url(m.group(1))} 960w" sizes="(max-width:900px) 100vw, 640px"',body)
     bundle,bundle_v=img_bundle(slug,needed)
     prefetch='' if slug=='free-demo/' else f'<link rel="prefetch" href="{rel}free-demo/">'
     kw_meta=f'' if keywords else ''
@@ -465,15 +472,15 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <title>{esc(full_title)}</title><meta name="description" content="{esc(desc)}">{kw_meta}
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{BASE}/{slug}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="KRIYAAVID"><meta property="og:locale" content="en_IN"><meta property="og:title" content="{esc(full_title)}">
-<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/{slug}"><meta property="og:image" content="{BASE}/assets/kriyaavid-cover.svg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="KRIYAAVID — BUILD THE FUTURE, composite skill labs for Std 3-12">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full_title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/assets/kriyaavid-cover.svg"><meta name="theme-color" content="#071633">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' mailto: https://script.google.com">
-<link rel="icon" type="image/webp" href="{IMGS['kriyaavid-crest.png']}"><link rel="apple-touch-icon" href="{rel}assets/kriyaavid-crest.svg"><link rel="manifest" href="{rel}manifest.webmanifest">
+<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/{slug}"><meta property="og:image" content="{BASE}/{photo_url(hero_img)}"><meta property="og:image:width" content="960"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="KRIYAAVID — BUILD THE FUTURE, composite skill labs for Std 3-12">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full_title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{BASE}/{photo_url(hero_img)}"><meta name="theme-color" content="#071633">
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' mailto: https://script.google.com">
+<link rel="icon" type="image/svg+xml" href="{rel}assets/kriyaavid-crest.svg"><link rel="apple-touch-icon" href="{rel}assets/kriyaavid-crest.svg"><link rel="manifest" href="{rel}manifest.webmanifest">
 <link rel="alternate" type="text/plain" title="KRIYAAVID llms.txt" href="{BASE}/llms.txt">
 <link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="stylesheet" href="{rel}assets/style.css?v={CSS_V}"><script src="{rel}assets/analytics.js?v={AN_V}" defer></script><noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False,separators=(',',':'))}</script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" src="{IMGS['kriyaavid-crest.png']}" alt="KRIYAAVID crest logo" width="52" height="52"></a>
+<header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" src="{rel}assets/kriyaavid-crest.svg" alt="KRIYAAVID crest logo" width="52" height="52"></a>
 <a class="brand" href="{rel}">KRIYAAVID<small>BUILD THE FUTURE</small></a>
 <button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button><nav id="main-nav" aria-label="Main">{nav}</nav></header>
 {hero}<main id="main" tabindex="-1">{crumb_html}{role_html(slug,rel)}{answer_html(slug,desc)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
@@ -1757,5 +1764,28 @@ for _slug,(_rel,_q,_a) in _SNC.items():
     open(_f,'w').write(_t)
 print('shown-no-click sections',len(_SNC))
 
+
+
+# --- Google P0 batch 2026-12-21 (approved): semantic lists for featured snippets ---
+# Real <ol>/<ul> (site had zero <ul>); content mirrors existing page facts, no new claims.
+_P0_LISTS={
+ 'composite-skill-lab-vendor-checklist/':('What documents should a school ask a composite skill lab vendor for before signing?','ul',['Itemised BOQ with zones and quantities','Room layout for 600 sq ft or 2 x 400 sq ft','Std 3–12 curriculum map by grade band','Named trained-teacher plan and cover for leave','Weekly timetable model by section','Safety, storage and charging plan','Consumables, maintenance and support terms','Student evidence format for principals','Inspection paperwork list','Phasing options and timeline','Ownership and exit terms','References or a live 20-minute demo']),
+ 'skill-lab-setup-for-schools/':('How is a school skill lab set up, step by step?','ol',['Audit room, sections, timetable and existing kits','Plan zones: robotics, coding, AI, IoT, electronics, fabrication','Approve itemised BOQ — contact kriyaavid@gmail.com for price','Install benches, storage, power and safety routines','Load Std 3–12 curriculum and grade-wise toolkits','Train co-teachers (KRIYAAVID internal L1–L3)','Run weekly timetabled periods, not exhibition days','Showcase student products to principals and parents each term']),
+ 'composite-skill-lab-equipment-list/':('What equipment does a composite skill lab need?','ul',['Robotics kits and programmable boards by grade band','Electronics benches: sensors, motors, breadboards, safe power','Coding devices and computational-thinking materials','AI and IoT sensor kits with data projects','Fabrication: 3D printing and safe hand tools','Drones and flight-safety kit where space allows','Labelled storage trays, charging and spare consumables','Display and showcase space for student products']),
+ 'free-skill-lab-demo/':('What happens in the free 20-minute KRIYAAVID demo?','ol',['Your school: grades, sections, room and current lab state','The running-lab model: lab, toolkits, curriculum, teachers','Std 3–12 curriculum map, including Kaushal Bodh Std 6–8','Timetable fit and who teaches every week','Cost drivers explained — school-specific quote, contact for price','Next step agreed: audit, proposal or no obligation to proceed']),
+ 'inspection-ready-skill-lab/':('What makes a school skill lab inspection-ready?','ul',['Documented room layout and safety routines','Zoned equipment list matched to grade bands','Std 3–12 curriculum map on file','Named trained teachers with cover plan','Weekly timetable showing real periods','Student project evidence from normal weeks, not staging']),
+ 'how-to-choose-stem-lab-partner/':('How should a school choose a STEM lab partner?','ol',['Score timetable utilisation first — will periods actually run?','Check the Std 3–12 curriculum map, not a kit catalogue','Ask who teaches weekly and what happens on leave','Verify room fit: 600 sq ft or 2 x 400 sq ft planning','Compare three-year cost drivers, not only day-one price','Demand principal evidence: student products and showcase']),
+}
+for _slug,(_q,_tag,_items) in _P0_LISTS.items():
+    _f=ROOT+'/'+_slug+'index.html'; _t=open(_f).read()
+    if 'data-p0-list="2026-12-21"' in _t: continue
+    _sec=('<section data-p0-list="2026-12-21"><div class="kicker reveal">Checklist</div>'
+      f'<h2 class="reveal">{_q}</h2><{_tag} class="lead reveal">'
+      +''.join(f'<li>{_i}</li>' for _i in _items)+f'</{_tag}>'
+      '<p class="reveal">Std 3–12 · CBSE, ICSE and State Board · Office: Bengaluru, Karnataka, India · '
+      '<a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> · Contact for price.</p></section>')
+    _t=_t.replace('</main>',_sec+'</main>',1)
+    open(_f,'w').write(_t)
+print('p0 semantic lists',len(_P0_LISTS))
 
 print('pages',len(urls),'guides',len(GUIDES),'core keywords',len(KEYWORDS),'mapped keywords 2000')
