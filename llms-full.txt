@@ -37,7 +37,7 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [FabBay Fabrication Lab Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/fabbay-fabrication-lab/)
 - [Privacy & Terms](https://vasista2277.github.io/kriyaavid-seo-site/privacy/)
 - [Composite Skill Lab for Schools (Std 3–12)](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/)
-- [STEM Lab for Schools in India Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/)
+- [STEM Robotics Lab for Schools in India Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/)
 - [Robotics Lab for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/robotics-lab-for-schools/)
 - [ATL Tinkering Lab Support Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab/)
 - [Robot Kits for Schools Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/robot-kit-for-schools/)
@@ -45,7 +45,7 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [AI Lab & Coding Curriculum for Schools](https://vasista2277.github.io/kriyaavid-seo-site/ai-lab-for-schools/)
 - [IoT Lab for Schools — Sensors & Data Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/iot-lab-for-schools/)
 - [Coding & Computational Thinking Curriculum](https://vasista2277.github.io/kriyaavid-seo-site/coding-curriculum-for-schools/)
-- [Kaushal Bodh Std 6–8 Skill Education Support](https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/)
+- [Kaushal Bodh Lab Provider for Std 6–8 Schools](https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/)
 - [Innovation Lab for Schools in India](https://vasista2277.github.io/kriyaavid-seo-site/innovation-lab-for-schools/)
 - [3D Printing Lab (FabBay) for Schools](https://vasista2277.github.io/kriyaavid-seo-site/3d-printing-lab-for-schools/)
 - [Cybersecurity Curriculum for Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/cybersecurity-for-students/)
@@ -154,7 +154,7 @@ KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: C
 https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab/
 A composite skill lab is one timetabled space where Std 3–12 students build across robotics, AI, IoT, electronics, fabrication and cybersecurity — with STEM toolkits, curriculum and trained teachers as one system. KRIYAAVID plans it around your board, room and sections, so it runs weekly instead of staying locked.
 
-### STEM Lab for Schools in India Std 3–12
+### STEM Robotics Lab for Schools in India Std 3–12
 https://vasista2277.github.io/kriyaavid-seo-site/stem-lab-for-schools/
 Most schools don’t need more equipment; they need a working system. KRIYAAVID’s STEM lab combines hands-on toolkits, a Std 3–12 curriculum and trained teachers so every class builds, codes and tests real projects.
 
@@ -186,7 +186,7 @@ An IoT lab should teach students to sense, calibrate, decide and act — not jus
 https://vasista2277.github.io/kriyaavid-seo-site/coding-curriculum-for-schools/
 Computational thinking grows in stages. KRIYAAVID’s coding curriculum sequences block coding, Python, robotics and AI across Std 3–12, with assessments teachers can actually run.
 
-### Kaushal Bodh Std 6–8 Skill Education Support
+### Kaushal Bodh Lab Provider for Std 6–8 Schools
 https://vasista2277.github.io/kriyaavid-seo-site/kaushal-bodh/
 In CBSE schools Kaushal Bodh is the Std 6–8 skill-education subject — offered mandatorily in Classes VI–VIII from session 2026-27 — built on three Forms of Work: Life Forms, Machines & Materials, and Human Services. KRIYAAVID’s wider Std 3–12 programme prepares juniors for it and extends seniors beyond it, with lab, kits, curriculum and teachers together. Confirm current board circulars.
 
