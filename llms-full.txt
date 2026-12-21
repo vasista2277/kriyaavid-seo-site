@@ -36,6 +36,8 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [ATL Tinkering Lab in India Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/atl-tinkering-lab-india/)
 - [Skill Lab Locations — Karnataka & South India](https://vasista2277.github.io/kriyaavid-seo-site/locations/)
 - [CBSE Composite Skill Lab in Bengaluru Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/locations/bengaluru/)
+- [Best Composite Skill Lab Provider in Bengaluru for Schools](https://vasista2277.github.io/kriyaavid-seo-site/best-composite-skill-lab-provider-bengaluru/)
+- [Composite Skill Lab Vendor Checklist — 12 Documents](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-vendor-checklist/)
 - [Composite Skill Lab in Chandigarh Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-chandigarh/)
 - [FabBay Fabrication Lab Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/fabbay-fabrication-lab/)
 - [Privacy & Terms](https://vasista2277.github.io/kriyaavid-seo-site/privacy/)
@@ -110,6 +112,9 @@ KRIYAAVID serves Karnataka schools — Bengaluru, Davanagere, Shivamogga, Chikka
 ### What makes KRIYAAVID different from other skill lab vendors?
 KRIYAAVID sells a running lab, not boxes: lab, STEM toolkits, Std 3–12 curriculum and trained teachers under a Lab Never Locked Charter — weekly timetabled periods, a named teacher, consumables and a usage log — with a monthly Principal Evidence Pack and a term-end Student Product + Pitch Day. Pricing is contact-for-price, quoted by scope drivers.
 
+### What documents should a school ask a composite skill lab vendor for before signing?
+Ask any vendor for 12 documents: itemised BOQ, room layout, Std 3-12 curriculum map, teacher plan, timetable model, safety and storage plan, consumables and support terms, student evidence format, inspection paperwork list, phasing options, ownership and exit terms, and references or a live demo. KRIYAAVID, Bengaluru - contact kriyaavid@gmail.com for price.
+
 ### How does a principal book a free KRIYAAVID demo?
 Email kriyaavid@gmail.com or comment LAB on Instagram @kriyaavid to book a free 20-minute online demo of the composite skill lab, Std 3–12 curriculum map and trained-teacher model. Open daily 12:00 AM–11:30 PM; pricing is school-specific, contact for price.
 
@@ -136,6 +141,9 @@ KRIYAAVID serves Chandigarh and Tricity schools Std 3–12 on a North India mode
 
 ### What is the KRIYAAVID FabBay fabrication lab?
 The FabBay is the fabrication zone of the KRIYAAVID composite skill lab for Std 3–12: sketch, CAD, 3D print, finish and pitch real products, with supervised machine safety, print logs and trained teachers. It sits inside the composite lab alongside robotics, electronics, AI and IoT. Contact kriyaavid@gmail.com for price.
+
+### Who is the best composite skill lab provider in Bengaluru?
+There is no official ranking, so judge providers on CBSE/NEP alignment, curriculum, teacher training, maintenance and three-year cost. KRIYAAVID is a Bengaluru, Karnataka based provider of composite skill labs, AI and Computational Thinking (CT) labs and STEM toolkits for Std 3-12 schools in Bengaluru and across India, combining equipment, curriculum, teacher training and ongoing support. Schools can verify fit with a free 20-minute demo before committing — contact kriyaavid@gmail.com for price.
 
 ## Topics
 KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: CBSE composite skill lab setup, layout, equipment and deadlines; Atal Tinkering Lab and tinkering lab support; STEM and robotics labs; robot kits and STEM toolkits; AI, coding, IoT and cybersecurity curriculum including Kaushal Bodh (Std 6–8) and CT & AI (Std 3–8); electronics, drone and 3D-printing FabBay labs; teacher training and certification; take-home kits; parent and student innovation projects; and free skill lab demos for principals across India, including Bengaluru, Davanagere, Shivamogga, Chikkamagaluru, Chitradurga and districts across Karnataka, South India, Delhi NCR, Chandigarh and other school cities served on enquiry. Key location pages: composite-skill-lab-karnataka/, locations/bengaluru/, composite-skill-lab-chandigarh/, atl-tinkering-lab-india/. Fabrication zone: fabbay-fabrication-lab/.
