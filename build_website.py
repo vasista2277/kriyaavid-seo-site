@@ -594,7 +594,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" src="{rel}assets/kriyaavid-crest.svg" alt="KRIYAAVID crest logo" width="52" height="52"></a>
 <a class="brand" href="{rel}">KRIYAAVID<small>BUILD THE FUTURE</small></a>
 <button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button><nav id="main-nav" aria-label="Main">{nav}</nav></header>
-{hero}<main id="main" tabindex="-1">{crumb_html}{role_html(slug,rel)}{answer_html(slug,desc)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
+{hero}<main id="main" tabindex="-1" data-pagefind-body>{crumb_html}{role_html(slug,rel)}{answer_html(slug,desc)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
 <footer><div class="cols">
 <div><h3>KRIYAAVID</h3><p>The Complete School Innovation Ecosystem for Std 3–12. Composite skill labs, STEM toolkits, curriculum and trained teachers — robotics, AI, IoT and cybersecurity for CBSE, ICSE and State Board schools in India.</p><p><b>BUILD THE FUTURE</b></p></div>
 <div><h3>Explore</h3><p><a href="{rel}catalog/">Project Catalog</a></p><p><a href="{rel}composite-lab/">Proposal &amp; Compliance</a></p><p><a href="{rel}teacher-training/">Teacher Training</a></p><p><a href="{rel}about/">About KRIYAAVID</a></p><p><a href="{rel}faq/">FAQ</a></p><p><a href="{rel}contact/">Contact</a></p><p><a href="{rel}privacy/">Privacy &amp; Terms</a></p></div>
@@ -1258,14 +1258,14 @@ REQ_VERIFIED="""<section class="reveal" id="one-lab-three-mandates"><div class="
 <tr><td>Existing affiliated schools: lab by 22 August 2027</td><td>Skill-13/2026</td><td>Mandatory date; no penalty stated in the circulars</td></tr>
 <tr><td>Equipment/tool lists in the CBSE guidelines booklet</td><td>Skill-13/2026 + <a href="https://cbseacademic.nic.in/web_material/skilledu/comp_skill_lab.pdf" target="_blank" rel="noopener noreferrer">guidelines booklet</a></td><td>Suggestive — adopt based on readiness and requirements</td></tr>
 </tbody></table></div>
-<p>The same room also serves two more mandates. <b>Kaushal Bodh</b> (Grades 6–8) runs three projects a year — one per Form of Work, nine across Grades 6–8 — at about 30 hours per project, with continuous, process-oriented assessment at a suggested 20% theory / 80% practical. <b>CT &amp; AI</b> runs Classes 3–8 (Circular Acad-18/2026, 9 April 2026) at 50 hours a year in Classes 3–5 and 100 hours a year in Classes 6–8. One Composite Skill Lab timetable can absorb all three — KRIYAAVID plans it with your teachers for Std 3–12, Bengaluru-based, contact for price. KRIYAAVID is not affiliated with CBSE; we design with reference to published CBSE guidelines. Confirm the latest circular for your school.</p>
+<p>The same room also serves two more mandates. <b>Kaushal Bodh</b> (Grades 6–8) runs three projects a year — one per Form of Work, nine across Grades 6–8 — at about 30 hours per project, with continuous, process-oriented assessment at a suggested 20% theory / 80% practical. <b>CT &amp; AI</b> runs Classes 3–8 (Circular Acad-15/2026, 1 April 2026, launching the curriculum framework; resource books in Acad-18/2026) with suggested time of 50 hours a year in Classes 3–5 and 100 hours a year in Classes 6–8. One Composite Skill Lab timetable can absorb all three — KRIYAAVID plans it with your teachers for Std 3–12, Bengaluru-based, contact for price. KRIYAAVID is not affiliated with CBSE; we design with reference to published CBSE guidelines. Confirm the latest circular for your school.</p>
 <p><a href="../cbse-skill-lab-deadline-2027/">CBSE deadline timeline →</a> · <a href="../composite-skill-lab-equipment-list/">Equipment list, honestly labelled →</a> · <a href="../kaushal-bodh/">Kaushal Bodh →</a> · <a href="../ai-ct-lab/">CT &amp; AI lab →</a> · <a href="../free-demo/">Free 20-minute demo →</a></p></section>
 """
 GUIDE_PRE_FAQ={'cbse-composite-skill-lab-requirements':REQ_VERIFIED}
 GUIDE_FAQS['cbse-composite-skill-lab-requirements']+=[
 ('Which classes use the Composite Skill Lab?',"The CBSE space norm covers Classes VI–XII. KRIYAAVID's programme runs Std 3–12, so younger students build foundations before Std 6 and seniors extend into skill subjects and capstones."),
 ('Is KRIYAAVID affiliated with CBSE?','No. KRIYAAVID is an independent Bengaluru-based STEM education company; our labs are designed with reference to published CBSE guidelines.'),
-('How much time do Kaushal Bodh and CT & AI need?','Kaushal Bodh in Grades 6–8 is three projects a year, about 30 hours per project. CT & AI runs Classes 3–8 at 50 hours a year in Classes 3–5 and 100 hours a year in Classes 6–8 (CBSE Acad-18/2026 and CT & AI Curriculum). One Composite Skill Lab timetable can serve both — KRIYAAVID plans it with your teachers for Std 3–12.'),
+('How much time do Kaushal Bodh and CT & AI need?','Kaushal Bodh in Grades 6–8 is three projects a year, about 30 hours per project. CT & AI runs Classes 3–8 with suggested time of 50 hours a year in Classes 3–5 and 100 hours a year in Classes 6–8 (CBSE Circular Acad-15/2026 launching the CT & AI Curriculum Framework; resource books followed in Acad-18/2026). One Composite Skill Lab timetable can serve both — KRIYAAVID plans it with your teachers for Std 3–12.'),
 ('Is Kaushal Bodh assessment mostly practical?',"CBSE's Kaushal Bodh curriculum suggests 20% theory and 80% practical, assessed continuously through written work, viva, activity book, portfolio and teacher observation. That is why the lab needs storage for student work, not only kits."),
 ]
 
@@ -1994,7 +1994,7 @@ for _slug,(_rel,_q,_a) in _SNC.items():
       '<a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> · Contact for price.</p></section>')
     _schema='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":_q,"acceptedAnswer":{"@type":"Answer","text":_a}}]},ensure_ascii=False)+'</script>'
     _t=_t.replace('</head>',_schema+'</head>',1)
-    _t=_t.replace('<main id="main" tabindex="-1">','<main id="main" tabindex="-1">'+_sec,1)
+    _t=_t.replace('<main id="main" tabindex="-1" data-pagefind-body>','<main id="main" tabindex="-1" data-pagefind-body>'+_sec,1)
     open(_f,'w').write(_t)
 print('shown-no-click sections',len(_SNC))
 
@@ -2579,7 +2579,7 @@ _AC_NUMBERS=_fx_table(['Requirement','What CBSE guidance says'],[
  ['Room','One room of at least 600 sq ft for Std 6–12, or two rooms of at least 400 sq ft split Std 6–10 and Std 11–12'],
  ['Batch','Safe practical work for about 25–40 students'],
  ['Subjects','At least three skill subjects, together covering all three forms of work'],
- ['Time','About 110 hours of skill education a year in Std 6–10 planning guidance, inside the timetable'],
+ ['Time','About 110 hours of skill education a year in Classes VI–VIII inside the timetable (CBSE Circular Skill-81/2025 annexure; the three Kaushal Bodh projects are about 30 hours each)'],
  ['Equipment','CBSE tool lists are suggestive — adopted to your readiness and chosen sectors, not copied blindly'],
  ['KRIYAAVID scope','Std 3–12 programme (CBSE mandate scope is Std 6–12) · lab + toolkits + curriculum + trained teachers · contact for price: kriyaavid@gmail.com']],
  'Planning guidance only — verify Circulars Skill-75/2024 and Skill-13/2026 on the official CBSE website before approving space or spend. KRIYAAVID is independent, not CBSE-affiliated.')
