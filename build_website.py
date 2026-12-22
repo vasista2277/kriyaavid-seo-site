@@ -2783,3 +2783,43 @@ for _slug in sorted(_AC_CHANGED):
     _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-22',_sm)
 open(ROOT+'/sitemap.xml','w').write(_sm)
 print('ac changed',len(_AC_CHANGED),sorted(_AC_CHANGED))
+
+# ===== Lane B 2026-12-22: Karnataka city sections (section-only, anti-doorway) =====
+# Davanagere/Shivamogga/Chikkamagaluru/Chitradurga: genuine anchored sections on
+# the Karnataka hub instead of 4 thin city pages (indexation 14/51 bottleneck,
+# Wave-2 geo gate). Bengaluru office honesty, Std 3-12, contact-for-price.
+_KB_CITIES=[
+ ('davanagere','Davanagere (Davangere)','central Karnataka education and trading hub on the Bengaluru–Hubballi highway corridor, roughly 260 km from our Bengaluru office',
+  'Davanagere schools draw students from a wide rural catchment, so section strength in Std 6–10 is often high and one lab must rotate many sections without stealing board-exam periods. We plan benching and kit counts for rotation first: paired builds, labelled storage and a section timetable agreed with your academic coordinator before installation.',
+  'Project themes that fit the district: smart irrigation and soil-moisture sensing for the surrounding farm economy, food-processing and packaging basics, and textile-mechanism builds that connect to Davanagere’s cotton and garment trade. Kaushal Bodh Std 6–8 forms of work map naturally onto these local occupations.',
+  'Support model: free online demo first, then clustered installation and teacher-training visits from Bengaluru, with term-wise review visits and remote co-teaching support between them. Spares and consumables are planned in the BOQ so a broken sensor never waits for a city trip.'),
+ ('shivamogga','Shivamogga (Shimoga)','Malnad gateway city, roughly 300 km from our Bengaluru office',
+  'Shivamogga campuses balance a strong State Board base with growing CBSE and ICSE private schools, and monsoon months shape the school calendar. We sequence installation and training around term and weather realities, and design storage and charging so humidity never quietly kills electronics kits between periods.',
+  'Local project themes: areca and paddy farm automation, rainwater and river-level sensing, and forest-edge biodiversity monitoring with IoT sensors — builds students can explain to parents who live that economy. Robotics and coding progress Std 3–12 inside the same room.',
+  'Support model: online demo and audit first, installation plus L1 teacher training in one planned visit block, then remote period support and a term visit for showcase and kit health-check. Our office stays in Bengaluru; we do not claim a Shivamogga branch.'),
+ ('chikkamagaluru','Chikkamagaluru (Chikmagalur)','coffee-country hill district town, roughly 240 km from our Bengaluru office',
+  'Chikkamagaluru schools are often smaller-cohort campuses where one science teacher carries several grades. The lab plan therefore leans on co-teaching and ready lesson packs: KRIYAAVID trained teachers run periods with your faculty until they certify, so the lab never depends on a single overloaded teacher.',
+  'Project themes that fit the hills: coffee-estate moisture and shade sensing, weather-station data logging, slope and water-flow models, and tourism-services design projects for senior students. Fabrication and 3D printing give estate and homestay families a visible student product at PTM.',
+  'Support model: demo online, one clustered setup-and-training visit, remote co-teaching through the term, and showcase support planned with your calendar. Travel is costed transparently in the school-specific BOQ — contact kriyaavid@gmail.com for price.'),
+ ('chitradurga','Chitradurga','dryland fort city on the Bengaluru–Hubballi/Pune highway junction, roughly 200 km from our Bengaluru office',
+  'Chitradurga is the closest of these four district cities to Bengaluru, which makes it the natural first cluster for on-campus training days. Schools here frequently ask how one composite lab serves both Kannada-medium State Board sections and English-medium CBSE sections — the curriculum is planned band-wise so both run the same builds at the right depth.',
+  'Local project themes: dryland water budgeting and drip-irrigation sensing, wind-energy models from the district’s turbine landscape, and heritage-engineering builds inspired by the fort’s water systems. These connect Kaushal Bodh and CT & AI hours to problems students see at home.',
+  'Support model: online demo, installation and teacher training at your school, then the shortest support loop of the four cities — term visits plus remote co-teaching. No local office is claimed; our office is in Bengaluru, Karnataka.'),
+]
+_kb_html='<section><div class="kicker reveal">Karnataka district cities</div><h2 class="reveal">Skill labs in Davanagere, Shivamogga, Chikkamagaluru and Chitradurga.</h2><p class="lead reveal">One honest model for every district city: KRIYAAVID office in Bengaluru, free 20-minute online demo first, then setup, Std 3–12 curriculum and trained teachers at your school. No branch office is claimed in any district. Pricing is a school-specific BOQ — contact for price at kriyaavid@gmail.com.</p>'
+for _id,_name,_where,_p1,_p2,_p3 in _KB_CITIES:
+    _kb_html+=f'<div id="{_id}"><h3>Composite skill lab in {_name}</h3><p class="reveal">{_name} is a {_where}. {_p1}</p><p class="reveal">{_p2}</p><p class="reveal">{_p3} <a href="../free-skill-lab-demo/">Book the free demo</a> or read the <a href="../composite-skill-lab/">composite skill lab guide</a>.</p></div>'
+_kb_html+='</section>'
+_ac_section('composite-skill-lab-karnataka/',_kb_html,'data-kb="ka-cities"')
+_ac_faq('composite-skill-lab-karnataka/',[
+ ('Do you set up composite skill labs in Shivamogga (Shimoga)?','Yes — Shivamogga is in our Karnataka service area. Demo starts online, installation and teacher training happen at your school, and support continues remotely with term visits. Our office is in Bengaluru; no Shivamogga branch is claimed. Contact kriyaavid@gmail.com for price.'),
+ ('Do you serve schools in Chikkamagaluru (Chikmagalur)?','Yes — Chikkamagaluru schools are served on the same model: free online demo, clustered setup and training visit, co-teaching until your faculty certify, Std 3–12. Travel is itemised in the school-specific BOQ; contact for price.'),
+ ('Do you serve schools in Chitradurga?','Yes — Chitradurga, roughly 200 km from our Bengaluru office, is served with online demo first, then installation, curriculum and trained teachers at your school for CBSE, ICSE and State Board Std 3–12. Contact kriyaavid@gmail.com for price.')],
+ 'data-kb="ka-cities-faq"')
+_ac_section('locations/',
+ '<section><div class="kicker reveal">Karnataka district cities</div><h2 class="reveal">Davanagere, Shivamogga, Chikkamagaluru, Chitradurga — served from Bengaluru.</h2><p class="lead reveal">District schools get the same closed loop as Bengaluru campuses — lab, toolkits, Std 3–12 curriculum, trained teachers — with online demo first and clustered installation and training visits. Read the city sections on the Karnataka page: <a href="../composite-skill-lab-karnataka/#davanagere">Davanagere</a> · <a href="../composite-skill-lab-karnataka/#shivamogga">Shivamogga</a> · <a href="../composite-skill-lab-karnataka/#chikkamagaluru">Chikkamagaluru</a> · <a href="../composite-skill-lab-karnataka/#chitradurga">Chitradurga</a>. No district branch office is claimed; contact for price.</p></section>',
+ 'data-kb="loc-cities"')
+_ac_link('locations/bengaluru/','composite-skill-lab-karnataka/#davanagere','composite skill labs in Davanagere, Shivamogga, Chikkamagaluru and Chitradurga')
+_ac_link('composite-skill-lab/','composite-skill-lab-karnataka/#shivamogga','composite skill lab planning for Shivamogga and Karnataka district cities')
+_ac_link('stem-lab-for-schools/','composite-skill-lab-karnataka/','STEM labs for Karnataka district schools')
+print('kb lane-b done')
