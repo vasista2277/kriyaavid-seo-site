@@ -2831,3 +2831,35 @@ _ac_link('locations/bengaluru/','composite-skill-lab-karnataka/#davanagere','com
 _ac_link('composite-skill-lab/','composite-skill-lab-karnataka/#shivamogga','composite skill lab planning for Shivamogga and Karnataka district cities')
 _ac_link('stem-lab-for-schools/','composite-skill-lab-karnataka/','STEM labs for Karnataka district schools')
 print('kb lane-b done')
+
+# ===== SEO Batch A 2026-12-25 (boss: "Do seo") =====
+# 1) Lead form on canonical free-skill-lab-demo (mailto; /exec = Batch B boss deploy)
+_ac_section('free-skill-lab-demo/', lead_form('Book your free demo.'), 'data-batch="seo-a-form"')
+# 2) Cost FAQ x2: CBSE suggestive estimate, visible=schema verbatim, not KRIYAAVID price
+_ac_replace('cbse-composite-skill-lab-requirements/', [(
+ 'School-specific BOQ after a free demo: strength, grades, room readiness, zones and teacher model decide it. Contact kriyaavid@gmail.com for price.',
+ "CBSE's own suggestive estimate is about Rs. 3–6 lakhs depending on skill subjects chosen, size of lab and type of furniture (CBSE Composite Skill Lab guidelines booklet, section 2.2) — that is CBSE's planning figure, not KRIYAAVID's price. Your KRIYAAVID BOQ is school-specific after a free demo: strength, grades, room readiness, zones and teacher model decide it. Contact kriyaavid@gmail.com for price.")])
+_ac_replace('composite-skill-lab-equipment-list/', [(
+ 'Pricing is school-specific and itemised — contact kriyaavid@gmail.com for price after the free demo and audit.',
+ "Pricing is school-specific and itemised — contact kriyaavid@gmail.com for price after the free demo and audit. For planning only, CBSE's own suggestive estimate for setting up a Composite Skill Lab is about Rs. 3–6 lakhs depending on skill subjects, lab size and furniture (guidelines booklet, section 2.2); that is not a KRIYAAVID price.")])
+# 3) Crest logo 404 fix (builder route): schema logo -> live crest.svg on every page.
+#    Raster crest PNG / og JPG still need boss drag-upload (connector text-only); never redesign crest.
+import glob as _glob_a
+for _f in _glob_a.glob(ROOT+'/**/index.html',recursive=True)+[ROOT+'/index.html']:
+    _t=open(_f,encoding='utf-8').read()
+    _t2=_t.replace(BASE+'/assets/kriyaavid-crest.png', BASE+'/assets/kriyaavid-crest.svg')
+    if _t2!=_t: open(_f,'w',encoding='utf-8').write(_t2)
+# 4) Accurate lastmod: 24 Dec changed slugs + 25 Dec Batch A slugs (equipment changed both days -> 25th)
+_BATCH_A_LASTMOD={'ai-ct-lab/':'2026-12-24','kaushal-bodh/':'2026-12-24',
+ 'composite-skill-lab-karnataka/':'2026-12-24','locations/bengaluru/':'2026-12-24',
+ 'composite-skill-lab-chandigarh/':'2026-12-24',
+ 'free-skill-lab-demo/':'2026-12-25','cbse-composite-skill-lab-requirements/':'2026-12-25',
+ 'composite-skill-lab-equipment-list/':'2026-12-25'}
+_sm=open(ROOT+'/sitemap.xml').read()
+for _slug,_d in _BATCH_A_LASTMOD.items():
+    _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>'+_d,_sm)
+    _f=ROOT+'/'+_slug+'index.html'; _t=open(_f,encoding='utf-8').read()
+    _t=_t.replace('Updated 2026-12-22','Updated '+_d).replace('"dateModified":"2026-12-22"','"dateModified":"'+_d+'"').replace('"dateModified": "2026-12-22"','"dateModified": "'+_d+'"')
+    open(_f,'w',encoding='utf-8').write(_t)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+print('seo batch A done')
