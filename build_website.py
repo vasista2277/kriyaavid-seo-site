@@ -1257,7 +1257,7 @@ GUIDE_FAQS['kaushal-bodh']=_f[:2]+[('Which classes are Kaushal Bodh for?','Kaush
 _f=GUIDE_FAQS['cbse-composite-skill-lab-requirements']
 GUIDE_FAQS['cbse-composite-skill-lab-requirements']=[('What space is needed for a CBSE composite skill lab?','CBSE Circular Skill-75/2024 (23 Aug 2024), restated in Skill-13/2026 (20 Mar 2026): one Composite Skill Lab of 600 sq ft for Classes VI–XII, or two labs of 400 sq ft each — one for VI–X, one for XI–XII. Confirm the latest CBSE circular for your school.')]+_f[1:]+[('What is the CBSE composite skill lab deadline?','Schools already affiliated to CBSE must establish the lab by 22 August 2027 (Circular Skill-13/2026, following Skill-75/2024). Schools seeking fresh affiliation need it as a prerequisite. Confirm the latest CBSE circular for your school.'),('What internet does a composite skill lab need?','Coding/AI stations and IoT builds need reliable connectivity and charging points planned into benching; offline-first activities keep periods running during outages.')]
 # Dec-19 hand-added verified section + FAQs folded in 2026-12-21 (byte-identical to live page):
-REQ_VERIFIED="""<section class="reveal" id="one-lab-three-mandates"><div class="kicker">Verified against CBSE circulars · 19 Dec 2026</div><h2>One lab, three mandates.</h2>
+REQ_VERIFIED="""<section class="reveal" id="one-lab-three-mandates"><div class="kicker">Verified against CBSE circulars · 26 Dec 2026</div><h2>One lab, three mandates.</h2>
 <p class="lead">CBSE requires every affiliated school to establish a Composite Skill Lab (Circular Skill-75/2024, 23 Aug 2024). Schools are advised to provide one 600 sq ft lab for Classes VI–XII, or two 400 sq ft labs — VI–X and XI–XII. Fresh-affiliation schools need it before affiliation; existing schools by 22 August 2027 (Skill-13/2026). KRIYAAVID designs, equips and runs such labs inside a Std 3–12 programme — lab, STEM toolkits, curriculum and trained teachers. Contact for price: kriyaavid@gmail.com.</p>
 <div class="table-wrap reveal"><table><thead><tr><th>Requirement</th><th>Source</th><th>Mandatory or advisory</th></tr></thead><tbody>
 <tr><td>Establish a Composite Skill Lab with necessary equipment</td><td><a href="https://cbseacademic.nic.in/web_material/Circulars/2024/75_Circular_2024.pdf" target="_blank" rel="noopener noreferrer">Skill-75/2024</a></td><td>Mandatory — "must establish"</td></tr>
@@ -1266,7 +1266,7 @@ REQ_VERIFIED="""<section class="reveal" id="one-lab-three-mandates"><div class="
 <tr><td>Existing affiliated schools: lab by 22 August 2027</td><td>Skill-13/2026</td><td>Mandatory date; no penalty stated in the circulars</td></tr>
 <tr><td>Equipment/tool lists in the CBSE guidelines booklet</td><td>Skill-13/2026 + <a href="https://cbseacademic.nic.in/web_material/skilledu/comp_skill_lab.pdf" target="_blank" rel="noopener noreferrer">guidelines booklet</a></td><td>Suggestive — adopt based on readiness and requirements</td></tr>
 </tbody></table></div>
-<p>The same room also serves two more mandates. <b>Kaushal Bodh</b> (Grades 6–8) runs three projects a year — one per Form of Work, nine across Grades 6–8 — at about 30 hours per project, with continuous, process-oriented assessment at a suggested 20% theory / 80% practical. <b>CT &amp; AI</b> runs Classes 3–8 (Circular Acad-15/2026, 1 April 2026, launching the curriculum framework; resource books in Acad-18/2026) with suggested time of 50 hours a year in Classes 3–5 and 100 hours a year in Classes 6–8. One Composite Skill Lab timetable can absorb all three — KRIYAAVID plans it with your teachers for Std 3–12, Bengaluru-based, contact for price. KRIYAAVID is not affiliated with CBSE; we design with reference to published CBSE guidelines. Confirm the latest circular for your school.</p>
+<p>The same room also serves two more mandates. <b>Kaushal Bodh</b> (Grades 6–8) runs three projects a year — one per Form of Work, nine across Grades 6–8 — at about 30 hours per project, inside about 110 hours of skill education a year (approx. 160 periods) in the timetable — the Skill-81/2025 annexure asks schools to allocate two consecutive periods, twice a week, excluding exam time, with continuous, process-oriented assessment at a suggested 20% theory / 80% practical and a Kaushal Mela (skill fair) showcase at the end of the academic year. <b>CT &amp; AI</b> runs Classes 3–8 (Circular Acad-15/2026, 1 April 2026, launching the curriculum framework; resource books in Acad-18/2026) with suggested time of 50 hours a year in Classes 3–5 and 100 hours a year in Classes 6–8. One Composite Skill Lab timetable can absorb all three — KRIYAAVID plans it with your teachers for Std 3–12, Bengaluru-based, contact for price. KRIYAAVID is not affiliated with CBSE; we design with reference to published CBSE guidelines. Confirm the latest circular for your school.</p>
 <p><a href="../cbse-skill-lab-deadline-2027/">CBSE deadline timeline →</a> · <a href="../composite-skill-lab-equipment-list/">Equipment list, honestly labelled →</a> · <a href="../kaushal-bodh/">Kaushal Bodh →</a> · <a href="../ai-ct-lab/">CT &amp; AI lab →</a> · <a href="../free-demo/">Free 20-minute demo →</a></p></section>
 """
 GUIDE_PRE_FAQ={'cbse-composite-skill-lab-requirements':REQ_VERIFIED}
@@ -2863,3 +2863,16 @@ for _slug,_d in _BATCH_A_LASTMOD.items():
     open(_f,'w',encoding='utf-8').write(_t)
 open(ROOT+'/sitemap.xml','w').write(_sm)
 print('seo batch A done')
+
+
+# ===== SEO Tier-1 2026-12-26 (boss approved) =====
+# Requirements page only: Skill-81/2025 annexure sentence in REQ_VERIFIED above.
+# Accurate lastmod/dateModified/Updated for that 1 slug only.
+_slug='cbse-composite-skill-lab-requirements/'
+_sm=open(ROOT+'/sitemap.xml').read()
+_sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-26',_sm)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+_f=ROOT+'/'+_slug+'index.html'; _t=open(_f,encoding='utf-8').read()
+_t=_t.replace('Updated 2026-12-25','Updated 2026-12-26').replace('"dateModified":"2026-12-25"','"dateModified":"2026-12-26"').replace('"dateModified": "2026-12-25"','"dateModified": "2026-12-26"')
+open(_f,'w',encoding='utf-8').write(_t)
+print('seo tier1 2026-12-26 done')
