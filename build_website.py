@@ -46,7 +46,9 @@ for f in PHOTOS:
     IMGS[f]=data_uri(fp,640,60)
 crest_im=Image.open(f'{ROOT}/assets/kriyaavid-crest.png').convert('RGBA').resize((144,144),Image.LANCZOS)
 # Real text-format crest/cover files so og/logo/manifest URLs resolve live (connector is text-only)
-open(f'{ROOT}/assets/kriyaavid-crest.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><image width="512" height="512" href="'+data_uri(f'{ROOT}/assets/kriyaavid-crest.png',512,85)+'"/></svg>')
+# Perf 2026-12-26: crest displays at 52px (header) / 180px (apple-touch); 192px is >3.5x display
+# size and above Google's 112px logo minimum, so 512px was pure per-page weight. Same crest, no redesign.
+open(f'{ROOT}/assets/kriyaavid-crest.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"><image width="192" height="192" href="'+data_uri(f'{ROOT}/assets/kriyaavid-crest.png',192,85)+'"/></svg>')
 open(f'{ROOT}/assets/kriyaavid-cover.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><image width="1200" height="675" preserveAspectRatio="xMidYMid slice" href="'+data_uri(f'{ROOT}/assets/kriyaavid-cover.jpg',1200,72)+'"/></svg>')
 # Crawlable photo files (Google P0 2026-12-21): text SVG wrappers embedding the raster,
 # because the GitHub connector is text-only and binary .jpg/.png cannot be pushed through it.
@@ -55,7 +57,9 @@ os.makedirs(ROOT+'/assets/photos',exist_ok=True)
 def photo_url(fname): return 'assets/photos/'+fname.rsplit('.',1)[0]+'.svg'
 def og_url(fname): return 'assets/photos/'+fname.rsplit('.',1)[0]+'-og.svg'  # 1200x675 Discover/social size
 for _f in PHOTOS:
-    open(ROOT+'/'+photo_url(_f),'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640"><title>KRIYAAVID composite skill lab Std 3-12 illustrative photo</title><image width="960" height="640" preserveAspectRatio="xMidYMid slice" href="'+data_uri(f'{ROOT}/assets/{_f}',960,70)+'"/></svg>')
+    # Perf 2026-12-26: display slots are 560px (hero) / 640px (body) desktop, 100vw mobile;
+    # 800px q68 covers ~2x mobile + 1.25x desktop. OG wrapper below stays 1200px for social/Discover.
+    open(ROOT+'/'+photo_url(_f),'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="533" viewBox="0 0 800 533"><title>KRIYAAVID composite skill lab Std 3-12 illustrative photo</title><image width="800" height="533" preserveAspectRatio="xMidYMid slice" href="'+data_uri(f'{ROOT}/assets/{_f}',800,68)+'"/></svg>')
     open(ROOT+'/'+og_url(_f),'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><title>KRIYAAVID composite skill lab Std 3-12 illustrative photo</title><image width="1200" height="675" preserveAspectRatio="xMidYMid slice" href="'+data_uri(f'{ROOT}/assets/{_f}',1200,72)+'"/></svg>')
 b=io.BytesIO(); crest_im.save(b,'WEBP',quality=85,method=6)
 IMGS['kriyaavid-crest.png']='data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
@@ -571,7 +575,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <a class="btn" href="{rel}free-demo/">Book a free 20-min demo →</a><a class="btn alt" href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>
 <p style="font-size:.98rem;margin:2px 0 0">Free · online · no obligation · Std 3–12 curriculum map included</p>
 <div class="badge-row"><span class="pill">Composite Skill Labs</span><span class="pill">STEM Toolkits</span><span class="pill">Trained Teachers</span><span class="pill">CBSE · ICSE · State Board</span></div>
-</div><figure class="hero-photo"><img src="{rel}{photo_url(hero_img)}" srcset="{rel}{photo_url(hero_img)} 960w" sizes="(max-width:900px) 100vw, 560px" alt="{esc(hero_cap)}"{img_attrs(hero_img)} fetchpriority="high">
+</div><figure class="hero-photo"><img src="{rel}{photo_url(hero_img)}" srcset="{rel}{photo_url(hero_img)} 800w" sizes="(max-width:900px) 100vw, 560px" alt="{esc(hero_cap)}"{img_attrs(hero_img)} fetchpriority="high">
 <figcaption><b>{esc(hero_cap)}</b></figcaption></figure></div></div>
 <div class="marquee" aria-hidden="true"><div class="track">{mq}{mq}</div></div>"""
     body=body.replace('<div class="table-wrap">','<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">')
@@ -582,7 +586,10 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
     body=re.sub(r'<a href="https?://(?!vasista2277\.github\.io)[^"]+"[^>]*>',_ext,body)
     needed=set(re.findall(r'data-img="([^"]+)"',body))-{ 'kriyaavid-crest.png'}
     assert needed<=set(IMGS), (slug,needed-set(IMGS))
-    body=re.sub(r'<img data-img="([^"]+)" src="[^"]+"',lambda m:f'<img data-img="{m.group(1)}" src="{rel}{photo_url(m.group(1))}" srcset="{rel}{photo_url(m.group(1))} 960w" sizes="(max-width:900px) 100vw, 640px"',body)
+    body=re.sub(r'<img data-img="([^"]+)" src="[^"]+"',lambda m:f'<img data-img="{m.group(1)}" src="{rel}{photo_url(m.group(1))}" srcset="{rel}{photo_url(m.group(1))} 800w" sizes="(max-width:900px) 100vw, 640px"',body)
+    # Perf 2026-12-26: bundle still generated (rollback) but NOT loaded — body img src already
+    # resolves to assets/photos/*.svg, so loading it duplicated every body image at lower quality.
+    # Rollback: re-add data-img-bundle="{rel}assets/img/{bundle}?v={bundle_v}" to the app.js tag.
     bundle,bundle_v=img_bundle(slug,needed)
     prefetch='' if slug=='free-demo/' else f'<link rel="prefetch" href="{rel}free-demo/">'
     kw_meta=f'' if keywords else ''
@@ -599,7 +606,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <link rel="preload" as="image" href="{rel}{photo_url(hero_img)}" fetchpriority="high"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="stylesheet" href="{rel}assets/style.css?v={CSS_V}"><script src="{rel}assets/analytics.js?v={AN_V}" defer></script><noscript><style>.reveal{{opacity:1;transform:none}}</style></noscript>
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False,separators=(',',':'))}</script>{PIXEL}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" src="{rel}assets/kriyaavid-crest.svg" alt="KRIYAAVID crest logo" width="52" height="52"></a>
+<header><a href="{rel}" aria-label="KRIYAAVID home"><img class="crest" src="{rel}assets/kriyaavid-crest.svg" alt="KRIYAAVID crest logo" width="52" height="52" decoding="async"></a>
 <a class="brand" href="{rel}">KRIYAAVID<small>BUILD THE FUTURE</small></a>
 <button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">☰</button><nav id="main-nav" aria-label="Main">{nav}</nav></header>
 {hero}<main id="main" tabindex="-1" data-pagefind-body>{crumb_html}{role_html(slug,rel)}{answer_html(slug,desc)}{body}{related_html(slug,rel,body)}{situation_html(slug,rel)}</main>
@@ -610,7 +617,7 @@ def page(slug,title,desc,body,hero_h=None,hero_p=None,hero_img='new-hero-composi
 <div><h3>Contact</h3><p><a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a></p><p><a href="https://www.instagram.com/kriyaavid/" target="_blank" rel="noopener noreferrer">Instagram @kriyaavid</a></p><p><a href="https://www.facebook.com/kriyaavid" target="_blank" rel="noopener noreferrer">Facebook @kriyaavid</a></p><p><a href="https://www.youtube.com/@KRIYAAVID" target="_blank" rel="noopener noreferrer">YouTube @KRIYAAVID</a></p><p><a href="https://www.threads.com/@kriyaavid" target="_blank" rel="noopener noreferrer">Threads @kriyaavid</a></p><p><a href="https://x.com/kriyaavid" target="_blank" rel="noopener noreferrer">X @kriyaavid</a></p><p><a href="https://www.pinterest.com/kriyaavid/" target="_blank" rel="noopener noreferrer">Pinterest @kriyaavid</a></p><p><a href="https://medium.com/@kriyaavid" target="_blank" rel="noopener noreferrer">Medium @kriyaavid</a></p><p><a href="https://www.quora.com/profile/Kriyavid" target="_blank" rel="noopener noreferrer">Quora @Kriyavid</a></p><p><a href="https://www.reddit.com/user/kriyaavid/" target="_blank" rel="noopener noreferrer">Reddit u/kriyaavid</a></p><p>Office: Bengaluru, Karnataka, India</p><p>Open daily 12:00 AM–11:30 PM</p><p>Contact for price — school-specific quotes.</p><p><a href="https://g.page/r/Cbtujj6_QVneEBM/review" target="_blank" rel="noopener noreferrer">Review KRIYAAVID on Google</a> — genuine customers only, please.</p></div></div>
 <div class="fine">Share this page: <a href="https://wa.me/?text={full_title}%20{BASE}/{slug}" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://www.facebook.com/sharer/sharer.php?u={BASE}/{slug}" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://twitter.com/intent/tweet?text={full_title}&amp;url={BASE}/{slug}" target="_blank" rel="noopener noreferrer">X</a> · <a href="https://pinterest.com/pin/create/button/?url={BASE}/{slug}&amp;description={full_title}" target="_blank" rel="noopener noreferrer">Pinterest</a><br>This site uses Google Analytics and Meta Pixel to understand visits. Photography is illustrative of KRIYAAVID lab programmes. Board requirements: confirm the current circular for your board. © KRIYAAVID — BUILD THE FUTURE.</div></footer>
 <div class="sticky-cta"><a class="a" href="{rel}free-demo/">Free Demo</a><a class="b" href="mailto:kriyaavid@gmail.com">Email Us</a></div>
-<script src="{rel}assets/app.js?v={JS_V}" data-img-bundle="{rel}assets/img/{bundle}?v={bundle_v}" defer></script>
+<script src="{rel}assets/app.js?v={JS_V}" defer></script>
 </body></html>"""
     path=os.path.join(ROOT,slug,'index.html') if slug else ROOT+'/index.html'
     os.makedirs(os.path.dirname(path),exist_ok=True); open(path,'w').write(doc)
@@ -1521,6 +1528,7 @@ DEADLINE_FAQ=[('What is the CBSE composite skill lab deadline?','Affiliated scho
 # Dec-19 hand-added verified section + FAQs folded in 2026-12-21 (byte-identical to live page):
 DEADLINE_VERIFIED="""<section class="reveal"><div class="kicker">Who must act, and what if you miss it</div><h2>Existing schools by 22 Aug 2027. Fresh affiliation first.</h2>
 <p class="lead">Schools already affiliated to CBSE must establish a Composite Skill Lab by 22 August 2027 (Circular Skill-13/2026, following Skill-75/2024). Schools seeking fresh affiliation need the lab as a mandatory prerequisite. Neither circular states a penalty for missing the date — confirm consequences with CBSE or your regional office; we recommend planning to be running well before it. CBSE circulars do not bind ICSE or State Board schools; KRIYAAVID offers the same Std 3–12 planning without a borrowed mandate. Contact for price: kriyaavid@gmail.com.</p>
+<p>Skill-13/2026 asks for more than a room by a date: schools are advised to take all necessary steps for the timely establishment and effective operationalization of the lab, with accessibility, safety and adaptability for hands-on, activity-based learning across skill sectors. In practice that means a timetable slot every week, a trained teacher who owns the room, labelled storage and an inventory register, and student work you can show — not an inaugurated lab that stays locked. KRIYAAVID plans that running evidence into the Std 3–12 timetable from the first term; see the <a href="../cbse-composite-skill-lab-requirements/">requirements checklist</a> and <a href="../composite-skill-lab-equipment-list/">equipment list</a>. Verified against CBSE Circular Skill-13/2026 on 27 Dec 2026; confirm the latest circular for your school.</p>
 <p>Budget approval is easier when the BOQ is phased honestly: CBSE's equipment lists are suggestive, so sectors can be sequenced — but plan all three Forms of Work from day one. Already have an ATL, robotics or computer lab? Audit and fold it in rather than ripping it out. See <a href="../cbse-composite-skill-lab-requirements/#one-lab-three-mandates">the Kaushal Bodh and CT &amp; AI hours the timetable must absorb</a>, then <a href="../composite-skill-lab-equipment-list/">what goes inside</a> and <a href="../free-demo/">book a free 20-minute demo</a>.</p></section>
 """
 DEADLINE_FAQ+=[
@@ -2876,3 +2884,15 @@ _f=ROOT+'/'+_slug+'index.html'; _t=open(_f,encoding='utf-8').read()
 _t=_t.replace('Updated 2026-12-25','Updated 2026-12-26').replace('"dateModified":"2026-12-25"','"dateModified":"2026-12-26"').replace('"dateModified": "2026-12-25"','"dateModified": "2026-12-26"')
 open(_f,'w',encoding='utf-8').write(_t)
 print('seo tier1 2026-12-26 done')
+
+# ===== SEO Tier-1 2026-12-27 (boss approved) =====
+# Deadline page only: Skill-13/2026 effective-operationalization paragraph in DEADLINE_VERIFIED above.
+# Accurate lastmod/dateModified/Updated for that 1 slug only.
+_slug='cbse-skill-lab-deadline-2027/'
+_sm=open(ROOT+'/sitemap.xml').read()
+_sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-27',_sm)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+_f=ROOT+'/'+_slug+'index.html'; _t=open(_f,encoding='utf-8').read()
+_t=_t.replace('Updated 2026-12-22','Updated 2026-12-27').replace('"dateModified":"2026-12-22"','"dateModified":"2026-12-27"').replace('"dateModified": "2026-12-22"','"dateModified": "2026-12-27"')
+open(_f,'w',encoding='utf-8').write(_t)
+print('seo tier1 2026-12-27 done')
