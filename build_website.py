@@ -2896,3 +2896,93 @@ _f=ROOT+'/'+_slug+'index.html'; _t=open(_f,encoding='utf-8').read()
 _t=_t.replace('Updated 2026-12-22','Updated 2026-12-27').replace('"dateModified":"2026-12-22"','"dateModified":"2026-12-27"').replace('"dateModified": "2026-12-22"','"dateModified": "2026-12-27"')
 open(_f,'w',encoding='utf-8').write(_t)
 print('seo tier1 2026-12-27 done')
+
+# ===== SEO Radar batch 2026-12-28 (boss: Do 3) =====
+# Homepage answer-first block; composite/CBSE title+opening+cost+anchors+reorder.
+# Existing pages only, Std 3-12, contact-for-price, no affiliation/ranking claim.
+_RADAR_CHANGED=set()
+def _radar_load(slug):
+    _f=ROOT+'/'+slug+'index.html'; return _f,open(_f,encoding='utf-8').read()
+def _radar_save(slug,_f,_t):
+    open(_f,'w',encoding='utf-8').write(_t); _RADAR_CHANGED.add(slug)
+def _radar_rep(slug,pairs):
+    _f,_t=_radar_load(slug)
+    for _o,_n in pairs:
+        if _o in _t: _t=_t.replace(_o,_n)
+    _radar_save(slug,_f,_t)
+
+# 1 Homepage: replace SNC Q+A visible + schema (same strings), title/H1 untouched
+_radar_rep('',[
+ ('What should a principal ask before signing a composite skill lab for Std 3–12, and how is Kaushal Bodh covered?',
+  'What does a composite skill lab for Std 3–12 include, who runs it weekly, and what should a principal check before signing?'),
+ ('Ask who teaches weekly, what happens if that teacher leaves, how periods fit your sections, and what evidence management sees each term. KRIYAAVID answers in writing: lab + STEM toolkits + Std 3–12 curriculum (including Kaushal Bodh Std 6–8 and CT & AI themes) + trained co-teachers, with cost as an itemised BOQ — contact for price.',
+  'KRIYAAVID (office: Bengaluru, Karnataka, India) builds and runs the full system for CBSE, ICSE and State Board schools — lab + STEM toolkits + Std 3–12 curriculum, including Kaushal Bodh Std 6–8 and CT & AI themes, + trained co-teachers in weekly timetable periods, so the lab runs every week instead of staying locked. Before signing with any vendor, check in writing who teaches, cover if that teacher leaves, period fit by section, and termly evidence for management; the full 12-document vendor checklist and the Std 3–12 curriculum map are linked below and walked through in the free 20-minute principal demo. Cost is an itemised BOQ — contact for price: kriyaavid@gmail.com.'),
+ ('Composite skill lab guide →','Composite skill lab provider in India for Std 3–12 schools →'),
+ ('CBSE composite skill lab requirements, explained','CBSE composite skill lab circular 2026, explained'),
+])
+
+# 2 Composite: title, opening Q, checklist sentence, cost H2 early, choosing summary early
+_f,_t=_radar_load('composite-skill-lab/')
+_t=_t.replace('Composite Skill Lab Provider in India for Std 3–12 Schools | KRIYAAVID',
+ 'Best Composite Skill Lab Provider in India? How Schools Choose (Std 3–12) | KRIYAAVID')
+_t=_t.replace('What does a composite skill lab include for Std 3–12, how does Kaushal Bodh fit, and what drives its cost?',
+ 'Choosing a composite skill lab provider in India for Std 3–12 — what should a principal check, how does Kaushal Bodh fit, and what drives cost?')
+# add checklist criteria sentence after SNC answer paragraph end marker contact-for-price.</p>
+_t=_t.replace('Cost drivers are room, sections, existing kits, teacher model and consumables — itemised BOQ, contact for price.</p>',
+ 'Cost drivers are room, sections, existing kits, teacher model and consumables — itemised BOQ, contact for price. Check who teaches weekly, leave cover, itemised BOQ and termly evidence before signing.</p>',1)
+if 'data-radar="cost-drivers"' not in _t:
+    _cost=('<section data-radar="cost-drivers"><div class="kicker reveal">Cost, honestly</div>'
+     '<h2 class="reveal">Composite skill lab cost in India: what drives the quote</h2>'
+     '<p class="lead reveal">Room size and readiness, sections covered, equipment zones, teacher model and consumables decide the itemised BOQ. KRIYAAVID is contact-for-price — email <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a> with grades and strength. Read the <a href="../composite-skill-lab-cost/">composite skill lab cost in India guide</a> for the five drivers.</p></section>')
+    _choose=('<section data-radar="choosing"><div class="kicker reveal">Choosing a provider</div>'
+     '<h2 class="reveal">How schools choose a composite skill lab provider</h2>'
+     '<p class="lead reveal">There is no official ranking. Check in writing: who teaches weekly, cover if that teacher leaves, Std 3–12 curriculum map, itemised BOQ, maintenance ownership and termly evidence. Score any vendor with the <a href="../composite-skill-lab-vendor-checklist/">12-document vendor checklist</a>.</p></section>')
+    # insert after first main section (SNC) close
+    _i=_t.find('</section>',_t.find('<main'))
+    if _i!=-1: _t=_t[:_i+10]+_choose+_cost+_t[_i+10:]
+_radar_save('composite-skill-lab/',_f,_t)
+
+# 3 CBSE requirements: title, opening Q, move mandates section early
+_f,_t=_radar_load('cbse-composite-skill-lab-requirements/')
+_t=_t.replace('CBSE Composite Skill Lab Requirements | KRIYAAVID',
+ 'CBSE Composite Skill Lab Circular 2026 (Skill-13/2026): Requirements & 22 Aug 2027 Deadline | KRIYAAVID')
+_t=_t.replace('What does CBSE require for a composite skill lab?',
+ 'What does the CBSE composite skill lab circular (Skill-13/2026) require, and by when?')
+# move mandates section to right after Direct answer section
+_m=re.search(r'<section class="reveal" id="one-lab-three-mandates">.*?(?=<section class="reveal">)',_t,re.S)
+if _m and 'data-radar-moved' not in _t:
+    _sec=_m.group(0).replace('id="one-lab-three-mandates"','id="one-lab-three-mandates" data-radar-moved="1"',1)
+    _t=_t.replace(_m.group(0),'',1)
+    _d=_t.find('<section class="reveal" aria-label="Direct answer">')
+    _e=_t.find('</section>',_d)
+    if _e!=-1: _t=_t[:_e+10]+_sec+_t[_e+10:]
+_radar_save('cbse-composite-skill-lab-requirements/',_f,_t)
+
+# 4 Internal anchors strong donors
+_radar_rep('locations/',[
+ ('>CBSE composite skill lab requirements</a>','>CBSE composite skill lab circular 2026 requirements</a>'),
+ ('>proposal and quotation</a>','>composite skill lab provider in India (Std 3–12)</a>'),
+])
+_radar_rep('composite-skill-lab-karnataka/',[
+ ('Composite lab guide →','Composite skill lab provider in India →'),
+ ('CBSE requirements →','CBSE circular 2026 requirements →'),
+])
+_radar_rep('iot-lab-for-schools/',[
+ ('IoT inside a composite skill lab for Std 3–12','composite skill lab provider in India for Std 3–12 schools'),
+])
+_radar_rep('atl-tinkering-lab/',[
+ ('>composite skill lab</a>','>composite skill lab provider in India</a>'),
+])
+# best-provider: move provider-detail line higher is risky; anchor already descriptive, keep.
+
+# lastmod/dateModified/Updated 2026-12-28 changed slugs
+for _slug in sorted(_RADAR_CHANGED):
+    _f=ROOT+'/'+_slug+'index.html'; _t=open(_f,encoding='utf-8').read()
+    _t=re.sub(r'Updated 2026-12-\d\d','Updated 2026-12-28',_t)
+    _t=re.sub(r'"dateModified": ?"2026-12-\d\d"','"dateModified":"2026-12-28"',_t)
+    open(_f,'w',encoding='utf-8').write(_t)
+_sm=open(ROOT+'/sitemap.xml').read()
+for _slug in sorted(_RADAR_CHANGED):
+    _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-28',_sm)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+print('seo radar 2026-12-28 changed',sorted(_RADAR_CHANGED))
