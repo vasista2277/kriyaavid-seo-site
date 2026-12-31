@@ -17,7 +17,9 @@ SITE_UPDATED='2026-12-22'  # AI-include batch 2026-12-22: every canonical page h
 # Future rounds: add ONLY changed slugs here; never bump SITE_UPDATED to fake freshness.
 PAGE_LASTMOD={'':'2026-12-22','locations/':'2026-12-22','locations/bengaluru/':'2026-12-22','composite-skill-lab/':'2026-12-22','iot-lab-for-schools/':'2026-12-22','atl-tinkering-lab/':'2026-12-22','best-composite-skill-lab-provider-bengaluru/':'2026-12-22','composite-skill-lab-cost/':'2026-12-22','free-skill-lab-demo/':'2026-12-22','cbse-composite-skill-lab-requirements/':'2026-12-22','robotics-lab-for-schools/':'2026-12-22','kaushal-bodh/':'2026-12-22','ai-ct-lab/':'2026-12-22','school-situations/':'2026-12-22','electronics-lab-for-schools/':'2026-12-22','ai-lab-for-schools/':'2026-12-22','composite-skill-lab-karnataka/':'2026-12-22','stem-lab-for-schools/':'2026-12-22','innovation-lab-for-schools/':'2026-12-22','skill-lab-setup-for-schools/':'2026-12-22','lab-that-actually-runs/':'2026-12-22','locked-school-lab/':'2026-12-22'}
 PAGE_LASTMOD.update({'composite-skill-lab-tamil-nadu/':'2026-12-22','composite-skill-lab-chennai/':'2026-12-22','composite-skill-lab-telangana/':'2026-12-22','composite-skill-lab-hyderabad/':'2026-12-22','composite-skill-lab-kerala/':'2026-12-22','composite-skill-lab-delhi-ncr/':'2026-12-22','locations/':'2026-12-22'})
+PAGE_LASTMOD.update({'best-composite-skill-lab-provider-bengaluru/':'2026-12-31','cbse-composite-skill-lab-requirements/':'2026-12-31','composite-skill-lab-cost/':'2026-12-31'})
 PAGE_LASTMOD.update({'ai-ct-lab/':'2026-12-22','ai-lab-for-schools/':'2026-12-22','atl-vs-composite-skill-lab/':'2026-12-22','best-composite-skill-lab-provider-bengaluru/':'2026-12-22','cbse-composite-skill-lab-requirements/':'2026-12-22','cbse-skill-lab-deadline-2027/':'2026-12-22','coding-curriculum-for-schools/':'2026-12-22','composite-skill-lab-cost/':'2026-12-22','composite-skill-lab-equipment-list/':'2026-12-22','composite-skill-lab-vendor-checklist/':'2026-12-22','composite-skill-lab/':'2026-12-22','electronics-lab-for-schools/':'2026-12-22','how-to-choose-stem-lab-partner/':'2026-12-22','innovation-lab-for-schools/':'2026-12-22','inspection-ready-skill-lab/':'2026-12-22','kaushal-bodh/':'2026-12-22','lab-that-actually-runs/':'2026-12-22','locations/':'2026-12-22','locations/bengaluru/':'2026-12-22','locked-school-lab/':'2026-12-22','robotics-lab-for-schools/':'2026-12-22','school-lab-utilisation-timetable/':'2026-12-22','skill-lab-setup-for-schools/':'2026-12-22','stem-lab-for-schools/':'2026-12-22','stem-teacher-training/':'2026-12-22','atl-tinkering-lab/':'2026-12-22','composite-skill-lab-karnataka/':'2026-12-22'})
+PAGE_LASTMOD.update({'cbse-skill-lab-deadline-2027/':'2026-12-29','composite-skill-lab-equipment-list/':'2026-12-29'})  # Dec29 approved FAQ+safety
 os.makedirs(ROOT+'/assets',exist_ok=True)
 # og:image / crest / manifest icon are REAL files in assets/ (not only base64 inline);
 # build fails loudly if they are missing so the 404 layer cannot silently return.
@@ -1535,6 +1537,7 @@ DEADLINE_FAQ+=[
 ('What happens if we miss the 22 August 2027 deadline?','The circulars do not state a penalty. Confirm with CBSE or your regional office; we recommend planning to be running well before the date.'),
 ('How long does setup take?',"It depends on room readiness and sectors chosen. KRIYAAVID confirms a dated plan after audit — we don't promise a fixed number before seeing the room."),
 ('Can we start with one sector?',"CBSE's booklet recommends at least three skill subjects across the three forms of work, and its equipment lists are suggestive — so phasing is possible, but plan all three forms from day one. Contact for price: kriyaavid@gmail.com."),
+('How do Kaushal Bodh and CT & AI hours affect deadline planning?',"Plan the timetable before the room is finished. CBSE Circular Skill-81/2025 annexure puts Kaushal Bodh (Classes VI-VIII) at about 110 hours of skill education a year (approx. 160 periods), in two consecutive periods twice a week excluding exam time. CBSE's CT & AI Classes 3–8 Curriculum allocates 50 hours a year in Classes 3–5 and 100 hours a year in Classes 6–8. KRIYAAVID maps both into one Std 3–12 lab timetable from Bengaluru, Karnataka, India — contact for price: kriyaavid@gmail.com. Verified against cbseacademic.nic.in on 29 Dec 2026."),
 ]
 sit_page('cbse-skill-lab-deadline-2027/','CBSE Composite Skill Lab Deadline: 22 Aug 2027',
 'CBSE skill lab deadline 22 Aug 2027: principal timeline — audit, BOQ, installation, teacher training, weekly periods. kriyaavid@gmail.com',
@@ -1557,6 +1560,7 @@ EQUIP_FAQ=[('What equipment is essential on day one?','Benching, storage and cha
 EQUIP_VERIFIED="""<section class="reveal"><div class="kicker">Mandatory, recommended, suggestive</div><h2>There is no single compulsory "CBSE kit".</h2>
 <p class="lead">CBSE's guidelines booklet lists tools sector-wise, but Circular Skill-13/2026 states those lists are suggestive — schools adopt based on readiness and requirements. The lab itself, with necessary equipment, is mandatory (Skill-75/2024); at least three skill subjects across the three Forms of Work — Life Forms, Machines &amp; Materials, Human Services — are recommended. A working lab needs sector toolkits, safe storage for student work, workbenches, power, a safety corner and a trained teacher. KRIYAAVID's Std 3–12 BOQ is school-specific — contact kriyaavid@gmail.com for price after a free demo and audit.</p>
 <p>Booklet sectors include Agriculture &amp; Gardening, Food Production, Electronics/Mechatronics, Apparel, Automotive, Carpentry/Woodwork, IT/ITeS, AVGC &amp; Media, Healthcare, Beauty &amp; Wellness and Retail, plus suggested AI-integration equipment. KRIYAAVID builds deepest in electronics/mechatronics, IT and AI, fabrication and agriculture-linked projects, and plans other sectors with your teachers — we never present another company's products as ours. Room prerequisites from the booklet: 600 sq ft (or 2×400), batches of 25–40 students, ventilation and exhaust, at least two clear walls, proper wiring, and water/drainage where a sink is needed. Kits alone become a locked lab; spares, consumables and an annual review are planned in from day one.</p>
+<p>Safety is equipment too, not an afterthought. CBSE's guidelines booklet (Chapter 4) places a dedicated safety corner near the lab entrance so gear is reachable in an emergency, with first-aid procedures displayed, clear safety posters, and regular drills so students know the procedure before they need it. It also asks for safety to be built in at installation: cable management to prevent tripping, surge protection, tool labels with hazard warnings, accessible emergency stops, and sharp tools stored on pegboards with safety locks. KRIYAAVID plans these lines into the same BOQ as the sector kits for Std 3–12 — see the <a href="../cbse-composite-skill-lab-requirements/">requirements checklist</a> and the <a href="../cbse-skill-lab-deadline-2027/">22 August 2027 deadline plan</a>. Verified against the CBSE Composite Skill Lab guidelines booklet, Chapter 4, on 28 Dec 2026. Contact for price: kriyaavid@gmail.com.</p>
 <p><a href="../cbse-composite-skill-lab-requirements/">What CBSE requires →</a> · <a href="../cbse-skill-lab-deadline-2027/">CBSE deadline: 22 August 2027 →</a> · <a href="../fabbay-fabrication-lab/">FabBay fabrication →</a> · <a href="../teacher-training/">Teacher training →</a> · <a href="../free-demo/">Free 20-minute demo →</a></p></section>
 """
 EQUIP_FAQ+=[
@@ -1935,7 +1939,7 @@ _hub('composite-skill-lab-delhi-ncr/','Composite Skill Lab in Delhi NCR',
 
 
 # sitemap / robots / llms / manifest
-LLMS_LABELS={'lab-that-actually-runs/':'The Lab That Actually Runs — Lab Never Locked Charter, Evidence Pack, Pitch Day','cbse-skill-lab-deadline-2027/':'CBSE Skill Lab Deadline 2027 Timeline','composite-skill-lab-equipment-list/':'Composite Skill Lab Equipment List by Zone','atl-vs-composite-skill-lab/':'ATL vs Composite Skill Lab','robotics-lab-vs-composite-skill-lab/':'Robotics Lab vs Composite Skill Lab','school-lab-utilisation-timetable/':'School Lab Utilisation Timetable','composite-skill-lab-icse-state-board/':'Composite Skill Lab for ICSE & State Board','school-situations/':'Principal Situations — Skill Lab Help','composite-skill-lab-cost/':'Composite Skill Lab Cost & BOQ Guide','locked-school-lab/':'Locked School Lab Revival','parents-coding-robotics-school/':'Parents Asking for Coding & Robotics','how-to-choose-stem-lab-partner/':'How to Choose a STEM Lab Partner','inspection-ready-skill-lab/':'Inspection-Ready Skill Lab Checklist','':'Home — Composite Skill Labs & STEM Kits Std 3–12','catalog/':'Take-Home Project Catalog — 13 STEM Kits','composite-lab/':'Composite Skill Lab Proposal & Compliance','ai-ct-lab/':'CT & AI Curriculum Std 3–8 — AI & CT Lab','teacher-training/':'Teacher Training Academy — L1–L3 Certification','incubation/':'Research & Incubation Hub','makerspace-manager/':'Makerspace Manager — My Lab','csr-partners/':'CSR & Partners — Funded School Labs','about/':'About KRIYAAVID — Composite Skill Labs Std 3–12','free-demo/':'Free Skill Lab Demo for Schools','contact/':'Contact KRIYAAVID — Free Skill Lab Demo Std 3–12','faq/':'KRIYAAVID FAQ — Composite Skill Labs Std 3–12','seo/':'KRIYAAVID Guides — STEM & Skill Labs Std 3–12','composite-skill-lab-karnataka/':'Composite Skill Lab in Karnataka','atl-tinkering-lab-india/':'ATL Tinkering Lab in India Std 3–12','locations/':'Skill Lab Locations in South India','locations/bengaluru/':'Composite Skill Lab in Bengaluru','best-composite-skill-lab-provider-bengaluru/':'Choosing a Skill Lab Provider in Bengaluru','composite-skill-lab-chandigarh/':'Composite Skill Lab in Chandigarh Std 3–12','fabbay-fabrication-lab/':'FabBay Fabrication Lab Std 3–12','privacy/':'Privacy & Terms','composite-skill-lab-tamil-nadu/':'Composite Skill Lab in Tamil Nadu Std 3–12','composite-skill-lab-chennai/':'Composite Skill Lab in Chennai Std 3–12','composite-skill-lab-telangana/':'Composite Skill Lab in Telangana Std 3–12','composite-skill-lab-hyderabad/':'Composite Skill Lab in Hyderabad Std 3–12','composite-skill-lab-kerala/':'Composite Skill Lab in Kerala Std 3–12','composite-skill-lab-delhi-ncr/':'Composite Skill Lab in Delhi NCR Std 3–12','composite-skill-lab-vendor-checklist/':'Composite Skill Lab Vendor Checklist — 12 Documents'}
+LLMS_LABELS={'lab-that-actually-runs/':'The Lab That Actually Runs — Lab Never Locked Charter, Evidence Pack, Pitch Day','cbse-skill-lab-deadline-2027/':'CBSE Skill Lab Deadline 2027 Timeline','composite-skill-lab-equipment-list/':'Composite Skill Lab Equipment List by Zone','atl-vs-composite-skill-lab/':'ATL vs Composite Skill Lab','robotics-lab-vs-composite-skill-lab/':'Robotics Lab vs Composite Skill Lab','school-lab-utilisation-timetable/':'School Lab Utilisation Timetable','composite-skill-lab-icse-state-board/':'Composite Skill Lab for ICSE & State Board','school-situations/':'Principal Situations — Skill Lab Help','composite-skill-lab-cost/':'Composite Skill Lab Cost in India & Bengaluru — BOQ Guide','locked-school-lab/':'Locked School Lab Revival','parents-coding-robotics-school/':'Parents Asking for Coding & Robotics','how-to-choose-stem-lab-partner/':'How to Choose a STEM Lab Partner','inspection-ready-skill-lab/':'Inspection-Ready Skill Lab Checklist','':'Home — Composite Skill Labs & STEM Kits Std 3–12','catalog/':'Take-Home Project Catalog — 13 STEM Kits','composite-lab/':'Composite Skill Lab Proposal & Compliance','ai-ct-lab/':'CT & AI Curriculum Std 3–8 — AI & CT Lab','teacher-training/':'Teacher Training Academy — L1–L3 Certification','incubation/':'Research & Incubation Hub','makerspace-manager/':'Makerspace Manager — My Lab','csr-partners/':'CSR & Partners — Funded School Labs','about/':'About KRIYAAVID — Composite Skill Labs Std 3–12','free-demo/':'Free Skill Lab Demo for Schools','contact/':'Contact KRIYAAVID — Free Skill Lab Demo Std 3–12','faq/':'KRIYAAVID FAQ — Composite Skill Labs Std 3–12','seo/':'KRIYAAVID Guides — STEM & Skill Labs Std 3–12','composite-skill-lab-karnataka/':'Composite Skill Lab in Karnataka','atl-tinkering-lab-india/':'ATL Tinkering Lab in India Std 3–12','locations/':'Skill Lab Locations in South India','locations/bengaluru/':'Composite Skill Lab in Bengaluru','best-composite-skill-lab-provider-bengaluru/':'Best Composite Skill Lab Provider in Bengaluru? How to Choose','composite-skill-lab-chandigarh/':'Composite Skill Lab in Chandigarh Std 3–12','fabbay-fabrication-lab/':'FabBay Fabrication Lab Std 3–12','privacy/':'Privacy & Terms','composite-skill-lab-tamil-nadu/':'Composite Skill Lab in Tamil Nadu Std 3–12','composite-skill-lab-chennai/':'Composite Skill Lab in Chennai Std 3–12','composite-skill-lab-telangana/':'Composite Skill Lab in Telangana Std 3–12','composite-skill-lab-hyderabad/':'Composite Skill Lab in Hyderabad Std 3–12','composite-skill-lab-kerala/':'Composite Skill Lab in Kerala Std 3–12','composite-skill-lab-delhi-ncr/':'Composite Skill Lab in Delhi NCR Std 3–12','composite-skill-lab-vendor-checklist/':'Composite Skill Lab Vendor Checklist — 12 Documents'}
 LLMS_LABELS.update({g[0]+'/':g[1] for g in GUIDES})
 MERGED={'free-demo/':'free-skill-lab-demo/','contact/':'free-skill-lab-demo/','composite-lab/':'composite-skill-lab/','atl-tinkering-lab-india/':'atl-tinkering-lab/','teacher-training/':'stem-teacher-training/'}
 urls=[u for u in ['','school-situations/','cbse-skill-lab-deadline-2027/','composite-skill-lab-equipment-list/','atl-vs-composite-skill-lab/','robotics-lab-vs-composite-skill-lab/','school-lab-utilisation-timetable/','composite-skill-lab-icse-state-board/','inspection-ready-skill-lab/','composite-skill-lab-cost/','locked-school-lab/','lab-that-actually-runs/','parents-coding-robotics-school/','how-to-choose-stem-lab-partner/','catalog/','composite-lab/','ai-ct-lab/','teacher-training/','incubation/','makerspace-manager/','csr-partners/','about/','free-demo/','contact/','faq/','seo/','composite-skill-lab-karnataka/','atl-tinkering-lab-india/','locations/','locations/bengaluru/','best-composite-skill-lab-provider-bengaluru/','composite-skill-lab-vendor-checklist/','composite-skill-lab-chandigarh/','fabbay-fabrication-lab/','privacy/','composite-skill-lab-tamil-nadu/','composite-skill-lab-chennai/','composite-skill-lab-telangana/','composite-skill-lab-hyderabad/','composite-skill-lab-kerala/','composite-skill-lab-delhi-ncr/']+[g[0]+'/' for g in GUIDES] if u not in MERGED]
@@ -2051,8 +2055,8 @@ _BUYER_META={
  'locations/bengaluru/':'Bengaluru composite skill lab, Std 3–12: setup, toolkits, curriculum and trained teachers that run weekly. Free 20-min demo. Contact for price.',
  'locations/':'Where KRIYAAVID sets up Std 3–12 skill labs: Bengaluru office, Karnataka & South India first, India on enquiry. Free online demo, contact for price.',
  'composite-skill-lab/':'Composite skill lab for Std 3–12 schools: robotics, AI, IoT & electronics with toolkits, curriculum, trained teachers. Free demo, contact for price.',
- 'best-composite-skill-lab-provider-bengaluru/':'No official Bengaluru ranking. Compare skill lab providers on Std 3–12 curriculum, teachers, upkeep & 3-year BOQ. Free demo, contact for price.',
- 'composite-skill-lab-cost/':'Composite skill lab cost in India has no honest fixed price. See 5 BOQ drivers + 3-year consumables. Itemised quote: kriyaavid@gmail.com.',
+ 'best-composite-skill-lab-provider-bengaluru/':'Best composite skill lab provider in Bengaluru (Bangalore)? No official ranking — compare Std 3–12 curriculum, teachers, upkeep & 3-year BOQ. Free demo.',
+ 'composite-skill-lab-cost/':'Composite skill lab cost in India & Bengaluru: no honest fixed price. 5 BOQ drivers, 3-year consumables, itemised quote — kriyaavid@gmail.com.',
  'stem-lab-for-schools/':'STEM lab for schools in India, Std 3–12: composite lab, toolkits, curriculum and trained teachers, timetabled weekly. Free demo, contact for price.',
 }
 _BUYER_TITLE={
@@ -2061,8 +2065,8 @@ _BUYER_TITLE={
  'locations/bengaluru/':'Composite Skill Lab Bengaluru Std 3–12 | KRIYAAVID',
  'locations/':'Skill Lab Setup: Bengaluru, Karnataka, India | KRIYAAVID',
  'composite-skill-lab/':'Composite Skill Lab Setup for Schools | KRIYAAVID',
- 'best-composite-skill-lab-provider-bengaluru/':'Skill Lab Provider in Bengaluru: How to Choose | KRIYAAVID',
- 'composite-skill-lab-cost/':'Composite Skill Lab Cost in India: BOQ Guide | KRIYAAVID',
+ 'best-composite-skill-lab-provider-bengaluru/':'Best Composite Skill Lab Provider in Bengaluru? How to Choose | KRIYAAVID',
+ 'composite-skill-lab-cost/':'Composite Skill Lab Cost in India & Bengaluru: BOQ Guide | KRIYAAVID',
  'stem-lab-for-schools/':'STEM Lab for Schools in India Std 3–12 | KRIYAAVID',
 }
 _BUYER={
@@ -2956,6 +2960,8 @@ if _m and 'data-radar-moved' not in _t:
     _d=_t.find('<section class="reveal" aria-label="Direct answer">')
     _e=_t.find('</section>',_d)
     if _e!=-1: _t=_t[:_e+10]+_sec+_t[_e+10:]
+_t=re.sub(r'<meta name="description" content="[^"]*"','<meta name="description" content="CBSE composite skill lab circular Skill-13/2026 explained: 600 sq ft or 2x400, sectors, teachers, 22 Aug 2027 deadline. Not CBSE-affiliated."',_t,count=1)
+_t=re.sub(r'<meta property="og:description" content="[^"]*"','<meta property="og:description" content="CBSE composite skill lab circular Skill-13/2026 explained: 600 sq ft or 2x400, sectors, teachers, 22 Aug 2027 deadline. Not CBSE-affiliated."',_t,count=1)
 _radar_save('cbse-composite-skill-lab-requirements/',_f,_t)
 
 # 4 Internal anchors strong donors
@@ -2986,3 +2992,82 @@ for _slug in sorted(_RADAR_CHANGED):
     _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-28',_sm)
 open(ROOT+'/sitemap.xml','w').write(_sm)
 print('seo radar 2026-12-28 changed',sorted(_RADAR_CHANGED))
+
+# SEO Tier-1 2026-12-29 (boss approved): deadline FAQ + equipment safety, dates only those 2 slugs
+for _slug in ('cbse-skill-lab-deadline-2027/','composite-skill-lab-equipment-list/'):
+    _f=ROOT+'/'+_slug+'index.html'; _t=open(_f,encoding='utf-8').read()
+    _t=re.sub(r'Updated 2026-12-\d\d','Updated 2026-12-29',_t)
+    _t=re.sub(r'"dateModified": ?"2026-12-\d\d"','"dateModified":"2026-12-29"',_t)
+    open(_f,'w',encoding='utf-8').write(_t)
+_sm=open(ROOT+'/sitemap.xml').read()
+for _slug in ('cbse-skill-lab-deadline-2027/','composite-skill-lab-equipment-list/'):
+    _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-29',_sm)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+print('seo tier1 2026-12-29 done')
+
+# ===== Competitor/CognoSpace implementation 2026-12-31 (boss: do it to ours) =====
+# Ethical original: page-type/intent only. Std3-12, contact-for-price, no AR/VR/affiliation.
+_CI_CHANGED=set()
+def _ci_sec(slug,kicker,h,body,marker):
+    html='<section><div class="kicker reveal">'+kicker+'</div><h2 class="reveal">'+h+'</h2>'+body+'</section>'
+    _f,_t=_fx_load(slug)
+    if marker in _t: return
+    _t=_t.replace('</main>','<!--'+marker+'-->'+html+'</main>',1); open(_f,'w',encoding='utf-8').write(_t); _CI_CHANGED.add(slug)
+_ci_sec('lab-that-actually-runs/','Proof, not adjectives','What a running lab shows every week.',
+ _fx_table(['Evidence','What the principal sees','How often'],[
+ ['Weekly timetable','Named period for every section, Std 3–12','Every week'],
+ ['Named trained teacher','Teacher name + cover teacher if absent','Every period'],
+ ['Session log','Project, attendance, kit health, next step','Every session'],
+ ['Student product + pitch','Build students explain in their own words','Every project'],
+ ['Principal Evidence Pack','Utilisation, photos with permission, issues fixed','Monthly']],
+ 'Sample evidence structure. KRIYAAVID does not invent school counts or results; your pack records your school only.'),'data-ci="proof"')
+_ci_sec('composite-skill-lab/','Std 3–12 continuity','One lab pathway from Std 3 to Std 12.',
+ _fx_table(['Band','Focus','Student outcome'],[
+ ['Std 3–5','CT, simple circuits, robotics foundations','Build, test, explain'],
+ ['Std 6–8','Kaushal Bodh, CT & AI, electronics, IoT','Project + portfolio'],
+ ['Std 9–10','Python, AI, IoT, fabrication depth','Working prototype'],
+ ['Std 11–12','Capstone, entrepreneurship, research','Product + pitch']],
+ 'No grade-10 ceiling: challenge grows with the child, same running lab.'),'data-ci="progression"')
+_ci_sec('composite-skill-lab-cost/','Scope transparency','Included, excluded, and who owns what.',
+ _fx_table(['Item','Ask in writing','KRIYAAVID position'],[
+ ['Furniture/computers','Included or school-provided?','Itemised in BOQ'],
+ ['Kits + consumables','Year-1 and annual refill cost?','Listed separately'],
+ ['Teacher/training','Named teacher, cover, certification?','Written teacher model'],
+ ['Maintenance','Repair, replacement, response time?','Written support scope'],
+ ['Ownership/exit','Who owns kits if contract ends?','Written before signing'],
+ ['Taxes/total','GST and total payable?','Itemised, contact for price']],
+ 'Compare total cost of a running lab, not only first invoice. Email kriyaavid@gmail.com.'),'data-ci="scope"')
+_ci_sec('locked-school-lab/','Both situations','No lab yet, or a lab that stays locked — both fixed.',
+ '<p class="lead reveal">Where no skill lab exists yet, KRIYAAVID helps the school set up an advanced skill lab and run it — lab + toolkits + curriculum + trained teachers, Std 3–12.</p><p class="lead reveal">Where a lab already exists, KRIYAAVID upgrades it into an advanced skill lab that runs every week — not locked rooms. Existing usable kits are audited and reused where safe.</p>','data-ci="both-lines"')
+_ci_sec('stem-teacher-training/','Who teaches','Trained teacher, cover, and certification — in writing.',
+ _fx_table(['Question','Answer to demand'],[
+ ['Who teaches weekly?','Named trained co-teacher with your faculty'],
+ ['If teacher absent?','Cover protocol agreed before term starts'],
+ ['Faculty growth?','L1–L3 internal certification pathway'],
+ ['Evidence?','Session log + monthly Principal Evidence Pack']]),'data-ci="teacher"')
+_ci_sec('free-skill-lab-demo/','20-minute demo agenda','What the principal sees in the free demo.',
+ _fx_table(['Minute','You see'],[['0–5','Your room, sections and timetable fit'],['5–12','Live project + curriculum map Std 3–12'],['12–17','Teacher model, evidence pack, scope sheet'],['17–20','Itemised BOQ inputs, contact for price']]),'data-ci="demo-agenda"')
+# Bundle items 3-4 FAQ visible=schema
+_ac_faq('cbse-composite-skill-lab-requirements/',[
+ ('How is Kaushal Bodh assessed in Std 6–8?','CBSE guidance suggests about 20% theory and 80% practical: written work 10, viva 30, activity book 30, portfolio 10 and teacher observation 20. Confirm the current CBSE document for your school.'),
+ ('Can an existing ATL, IT or Home Science lab become the Composite Skill Lab?','CBSE guidelines Chapter 6: an existing ATL, IT lab or Home Science lab cannot be converted into a Composite Skill Lab. A Makers Space may convert only if it meets the specifications. Plan the composite space honestly and reuse suitable tools for learning.')],
+ 'data-ci="bundle-faq"'); _CI_CHANGED.add('cbse-composite-skill-lab-requirements/')
+_ac_faq('atl-vs-composite-skill-lab/',[
+ ('Can we convert our existing lab into a Composite Skill Lab?','It depends on the room type. CBSE guidelines Chapter 6 say ATL, IT and Home Science labs cannot convert; a Makers Space may if specifications are met. KRIYAAVID audits first, then upgrades or sets up an advanced skill lab that runs every week.')],
+ 'data-ci="conversion-faq"'); _CI_CHANGED.add('atl-vs-composite-skill-lab/')
+# llms additions
+for _fn in ('llms.txt','llms-full.txt'):
+    _p=ROOT+'/'+_fn; _t=open(_p,encoding='utf-8').read()
+    _add='\n- Running-lab proof: weekly timetable, named trained teacher + cover, session log, student product/pitch, monthly Principal Evidence Pack. Std 3–12 progression bands 3–5/6–8/9–12. Scope included/excluded sheet before signing. Contact for price: kriyaavid@gmail.com\n'
+    if 'Running-lab proof:' not in _t: open(_p,'w',encoding='utf-8').write(_t+_add)
+_CI_CHANGED.add('best-composite-skill-lab-provider-bengaluru/')
+for _slug in sorted(_CI_CHANGED):
+    _f=ROOT+'/'+_slug+'index.html'; _t=open(_f,encoding='utf-8').read()
+    _t=re.sub(r'Updated 2026-12-\d\d','Updated 2026-12-31',_t)
+    _t=re.sub(r'"dateModified": ?"2026-12-\d\d"','"dateModified":"2026-12-31"',_t)
+    open(_f,'w',encoding='utf-8').write(_t)
+_sm=open(ROOT+'/sitemap.xml').read()
+for _slug in sorted(_CI_CHANGED):
+    _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-31',_sm)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+print('competitor implementation 2026-12-31 changed',sorted(_CI_CHANGED))

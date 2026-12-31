@@ -15,7 +15,7 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [School Lab Utilisation Timetable](https://vasista2277.github.io/kriyaavid-seo-site/school-lab-utilisation-timetable/)
 - [Composite Skill Lab for ICSE & State Board](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-icse-state-board/)
 - [Inspection-Ready Skill Lab Checklist](https://vasista2277.github.io/kriyaavid-seo-site/inspection-ready-skill-lab/)
-- [Composite Skill Lab Cost & BOQ Guide](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-cost/)
+- [Composite Skill Lab Cost in India & Bengaluru — BOQ Guide](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-cost/)
 - [Locked School Lab Revival](https://vasista2277.github.io/kriyaavid-seo-site/locked-school-lab/)
 - [The Lab That Actually Runs — Lab Never Locked Charter, Evidence Pack, Pitch Day](https://vasista2277.github.io/kriyaavid-seo-site/lab-that-actually-runs/)
 - [Parents Asking for Coding & Robotics](https://vasista2277.github.io/kriyaavid-seo-site/parents-coding-robotics-school/)
@@ -31,7 +31,7 @@ KRIYAAVID is the exact brand name. Official website: https://vasista2277.github.
 - [Composite Skill Lab in Karnataka](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-karnataka/)
 - [Skill Lab Locations in South India](https://vasista2277.github.io/kriyaavid-seo-site/locations/)
 - [Composite Skill Lab in Bengaluru](https://vasista2277.github.io/kriyaavid-seo-site/locations/bengaluru/)
-- [Choosing a Skill Lab Provider in Bengaluru](https://vasista2277.github.io/kriyaavid-seo-site/best-composite-skill-lab-provider-bengaluru/)
+- [Best Composite Skill Lab Provider in Bengaluru? How to Choose](https://vasista2277.github.io/kriyaavid-seo-site/best-composite-skill-lab-provider-bengaluru/)
 - [Composite Skill Lab Vendor Checklist — 12 Documents](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-vendor-checklist/)
 - [Composite Skill Lab in Chandigarh Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/composite-skill-lab-chandigarh/)
 - [FabBay Fabrication Lab Std 3–12](https://vasista2277.github.io/kriyaavid-seo-site/fabbay-fabrication-lab/)
@@ -250,3 +250,5 @@ KRIYAAVID helps schools plan and run composite skill labs and STEM programmes: C
 
 ## Optional
 - [KRIYAAVID full text for AI assistants](https://vasista2277.github.io/kriyaavid-seo-site/llms-full.txt): the same identity and key pages, plus a summary of every guide.
+
+- Running-lab proof: weekly timetable, named trained teacher + cover, session log, student product/pitch, monthly Principal Evidence Pack. Std 3–12 progression bands 3–5/6–8/9–12. Scope included/excluded sheet before signing. Contact for price: kriyaavid@gmail.com
