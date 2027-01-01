@@ -21,6 +21,7 @@ PAGE_LASTMOD.update({'best-composite-skill-lab-provider-bengaluru/':'2026-12-31'
 PAGE_LASTMOD.update({'ai-ct-lab/':'2026-12-22','ai-lab-for-schools/':'2026-12-22','atl-vs-composite-skill-lab/':'2026-12-22','best-composite-skill-lab-provider-bengaluru/':'2026-12-22','cbse-composite-skill-lab-requirements/':'2026-12-22','cbse-skill-lab-deadline-2027/':'2026-12-22','coding-curriculum-for-schools/':'2026-12-22','composite-skill-lab-cost/':'2026-12-22','composite-skill-lab-equipment-list/':'2026-12-22','composite-skill-lab-vendor-checklist/':'2026-12-22','composite-skill-lab/':'2026-12-22','electronics-lab-for-schools/':'2026-12-22','how-to-choose-stem-lab-partner/':'2026-12-22','innovation-lab-for-schools/':'2026-12-22','inspection-ready-skill-lab/':'2026-12-22','kaushal-bodh/':'2026-12-22','lab-that-actually-runs/':'2026-12-22','locations/':'2026-12-22','locations/bengaluru/':'2026-12-22','locked-school-lab/':'2026-12-22','robotics-lab-for-schools/':'2026-12-22','school-lab-utilisation-timetable/':'2026-12-22','skill-lab-setup-for-schools/':'2026-12-22','stem-lab-for-schools/':'2026-12-22','stem-teacher-training/':'2026-12-22','atl-tinkering-lab/':'2026-12-22','composite-skill-lab-karnataka/':'2026-12-22'})
 PAGE_LASTMOD.update({'cbse-skill-lab-deadline-2027/':'2026-12-29','composite-skill-lab-equipment-list/':'2026-12-29'})  # Dec29 approved FAQ+safety
 PAGE_LASTMOD.update({'cbse-skill-lab-deadline-2027/':'2027-01-01'})  # Jan1 boss-approved circular section
+PAGE_LASTMOD.update({'composite-skill-lab-equipment-list/':'2027-01-01'})  # Jan1 boss-approved Kaushal/CT-AI equipment section
 os.makedirs(ROOT+'/assets',exist_ok=True)
 # og:image / crest / manifest icon are REAL files in assets/ (not only base64 inline);
 # build fails loudly if they are missing so the 404 layer cannot silently return.
@@ -1587,6 +1588,20 @@ EQUIP_FAQ+=[
 ('Do you sell kits separately?',"KRIYAAVID's model is lab + toolkits + curriculum + trained teachers for Std 3–12; contact kriyaavid@gmail.com to discuss scope."),
 ('What about 3D printing and fabrication?','Fabrication sits under Machines & Materials; see our FabBay fabrication lab page. Contact for price: kriyaavid@gmail.com.'),
 ]
+# Jan1 boss-approved Kaushal Bodh + CT & AI equipment section (draft equipment-kaushal-ctai-section-draft.md):
+EQUIP_KAUSHAL="""<section class="reveal"><div class="kicker">Buy once, for both</div><h2>Buy equipment for the timetable you must run: Kaushal Bodh + CT &amp; AI</h2>
+<p class="lead">An equipment list is only useful if it matches the periods on your timetable. Two CBSE programmes decide most of those periods:</p>
+<ul>
+<li><b><a href="../kaushal-bodh/">Kaushal Bodh</a>, Classes VI–VIII (Circular Skill-81/2025, 28 Oct 2025).</b> Skill Education using NCERT's Kaushal Bodh textbooks is mandatory, with 110 hours a year (about 160 periods) in two consecutive periods, twice a week, excluding exam time. Each class does three projects a year — one each for work with life forms, work with materials and machines, and work providing human services — nine projects by the end of Class VIII. The circular's annexure says schools with a Composite Skill Lab may use its tools and equipment for these projects, and tools procured for Kaushal Bodh may later be incorporated into the Composite Skill Lab. In plain words: buy once, for both — every tool should serve a named project in one of the three forms of work.</li>
+<li><b><a href="../ai-ct-lab/">Computational Thinking and AI</a>, Classes III–VIII (Circular Acad-15/2026, 1 Apr 2026).</b> CBSE introduced the CT and AI curriculum framework from session 2026–27 to build logical reasoning, problem-solving, pattern recognition and algorithmic thinking. That is why the computing and electronics zones on this page are core equipment, not optional extras — younger students start with foundations, and the same lab carries them into Kaushal Bodh projects in Std 6–8.</li>
+</ul>
+<p>So judge every line of a vendor's equipment list with three questions: Which form of work does it serve? Which class and project use it, in which term? Who is the trained teacher, and where is it stored between periods? If a line cannot answer all three, it is decoration — and decoration is how labs get locked. KRIYAAVID builds the list backwards from your Std 3–12 timetable: lab, STEM toolkits, curriculum and trained teachers, so the equipment is used every week. Existing CBSE schools plan against <a href="../cbse-skill-lab-deadline-2027/">22 August 2027</a>; see the <a href="../cbse-composite-skill-lab-requirements/">requirements</a> and deadline pages before approving space or spend.</p>
+<p>Office: Bengaluru, Karnataka, India. Contact for price: <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>. KRIYAAVID is not affiliated with CBSE; this page summarises public circulars for planning only — confirm the current circular on CBSE Academic.</p></section>
+"""
+EQUIP_FAQ+=[
+('Can Kaushal Bodh project tools be used in the Composite Skill Lab?','Yes. CBSE Circular Skill-81/2025 says schools with a Composite Skill Lab may use its tools and equipment for Kaushal Bodh projects in Classes VI–VIII, and tools procured for those projects may later be incorporated into the Composite Skill Lab. KRIYAAVID plans one equipment list for both, inside a Std 3–12 programme. Contact for price: kriyaavid@gmail.com.'),
+('Which circular covers CT and AI for Classes 3–8?','CBSE Circular Acad-15/2026 (1 April 2026) launched the Computational Thinking and Artificial Intelligence curriculum framework for Classes III–VIII from session 2026–27. KRIYAAVID is not affiliated with CBSE; we design labs and curriculum with reference to published CBSE guidelines for Std 3–12 schools. Contact for price: kriyaavid@gmail.com.'),
+]
 sit_page('composite-skill-lab-equipment-list/','Composite Skill Lab Equipment List for Schools',
 'Composite skill lab equipment list by zone for Std 3–12 schools: robotics, electronics, AI, IoT, 3D printing, safety, storage. Itemised BOQ: kriyaavid@gmail.com',
 'Principals approving equipment should approve zones and quantities, not a vendor box list. A composite skill lab needs seven zones working together — robotics, electronics, AI and coding, IoT, fabrication, tools and safety, storage and charging — with quantities set by sections per grade and the kits you already own. KRIYAAVID audits first, then prices every line in a school-specific BOQ.',
@@ -1603,7 +1618,7 @@ sit_page('composite-skill-lab-equipment-list/','Composite Skill Lab Equipment Li
 ['Safety & storage','PPE, lockable storage, charging, labelled trays, first aid','All grades'],
 ['Curriculum & teachers','Lesson packs, assessment evidence, co-teaching, L1–L3 training','Std 3–12']])+'<p class="reveal">Compare any vendor against this table, then read <a href="../how-to-choose-stem-lab-partner/">how to choose a STEM lab partner</a>. Contact for price: <a href="mailto:kriyaavid@gmail.com">kriyaavid@gmail.com</a>.</p></section>',
 EQUIP_FAQ,'Approve Zones, <em>Not Box Lists.</em>','Seven zones, quantities by sections, priced line by line.','22-breadboard-wires-closeup.jpg','Electronics breadboard and wires in a school skill lab',
-['composite skill lab equipment list','skill lab BOQ equipment zones','STEM lab equipment schools India','composite lab instruments list'],pre_faq=EQUIP_VERIFIED)
+['composite skill lab equipment list','skill lab BOQ equipment zones','STEM lab equipment schools India','composite lab instruments list'],pre_faq=EQUIP_VERIFIED+EQUIP_KAUSHAL)
 
 ATLCOMP_FAQ=[('Is KRIYAAVID affiliated with Atal Innovation Mission?','No. ATL is an Atal Innovation Mission / NITI Aayog programme. KRIYAAVID is an independent partner supporting setup, curriculum, toolkits and teacher training for tinkering and composite labs, with no government affiliation claim.'),('Can one room serve both ATL and composite purposes?','Yes, with one timetable, shared kit zones and trained teachers mapping projects to both tinkering goals and composite curriculum themes.'),('We have an ATL but no composite lab. Where do we start?','Audit the ATL room and kits, map Std 3–12 curriculum onto it, and fill gaps through an itemised BOQ. Start with a free online demo.'),('Does having an ATL remove the need for a composite skill lab?','Not automatically. ATL is an innovation programme; composite skill lab planning follows CBSE skill-education guidance for timetabled subjects. Many schools meet both with one room, shared zones and one timetable — confirm the current circular for your school.'),('Where should we verify the requirements?','In the primary sources: Atal Innovation Mission for ATL, and CBSE circulars Skill-75/2024 and Skill-13/2026 for composite skill labs. KRIYAAVID claims no affiliation with either body.')]
 sit_page('atl-vs-composite-skill-lab/','ATL vs Composite Skill Lab for Schools',
@@ -3100,3 +3115,13 @@ _sm=open(ROOT+'/sitemap.xml').read()
 _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/cbse-skill-lab-deadline-2027/</loc><lastmod>)[^<]+',r'\g<1>2027-01-01',_sm)
 open(ROOT+'/sitemap.xml','w').write(_sm)
 print('deadline circular 2027-01-01 done')
+
+# Jan1 boss-approved equipment Kaushal/CT-AI section: date only that slug
+_f=ROOT+'/composite-skill-lab-equipment-list/index.html'; _t=open(_f,encoding='utf-8').read()
+_t=re.sub(r'Updated 2026-12-\d\d','Updated 2027-01-01',_t)
+_t=re.sub(r'"dateModified": ?"2026-12-\d\d"','"dateModified":"2027-01-01"',_t)
+open(_f,'w',encoding='utf-8').write(_t)
+_sm=open(ROOT+'/sitemap.xml').read()
+_sm=re.sub(r'(<loc>'+re.escape(BASE)+'/composite-skill-lab-equipment-list/</loc><lastmod>)[^<]+',r'\g<1>2027-01-01',_sm)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+print('equipment kaushal-ctai 2027-01-01 done')
