@@ -20,6 +20,7 @@ PAGE_LASTMOD.update({'composite-skill-lab-tamil-nadu/':'2026-12-22','composite-s
 PAGE_LASTMOD.update({'best-composite-skill-lab-provider-bengaluru/':'2026-12-31','cbse-composite-skill-lab-requirements/':'2026-12-31','composite-skill-lab-cost/':'2026-12-31'})
 PAGE_LASTMOD.update({'ai-ct-lab/':'2026-12-22','ai-lab-for-schools/':'2026-12-22','atl-vs-composite-skill-lab/':'2026-12-22','best-composite-skill-lab-provider-bengaluru/':'2026-12-22','cbse-composite-skill-lab-requirements/':'2026-12-22','cbse-skill-lab-deadline-2027/':'2026-12-22','coding-curriculum-for-schools/':'2026-12-22','composite-skill-lab-cost/':'2026-12-22','composite-skill-lab-equipment-list/':'2026-12-22','composite-skill-lab-vendor-checklist/':'2026-12-22','composite-skill-lab/':'2026-12-22','electronics-lab-for-schools/':'2026-12-22','how-to-choose-stem-lab-partner/':'2026-12-22','innovation-lab-for-schools/':'2026-12-22','inspection-ready-skill-lab/':'2026-12-22','kaushal-bodh/':'2026-12-22','lab-that-actually-runs/':'2026-12-22','locations/':'2026-12-22','locations/bengaluru/':'2026-12-22','locked-school-lab/':'2026-12-22','robotics-lab-for-schools/':'2026-12-22','school-lab-utilisation-timetable/':'2026-12-22','skill-lab-setup-for-schools/':'2026-12-22','stem-lab-for-schools/':'2026-12-22','stem-teacher-training/':'2026-12-22','atl-tinkering-lab/':'2026-12-22','composite-skill-lab-karnataka/':'2026-12-22'})
 PAGE_LASTMOD.update({'cbse-skill-lab-deadline-2027/':'2026-12-29','composite-skill-lab-equipment-list/':'2026-12-29'})  # Dec29 approved FAQ+safety
+PAGE_LASTMOD.update({'cbse-skill-lab-deadline-2027/':'2027-01-01'})  # Jan1 boss-approved circular section
 os.makedirs(ROOT+'/assets',exist_ok=True)
 # og:image / crest / manifest icon are REAL files in assets/ (not only base64 inline);
 # build fails loudly if they are missing so the 404 layer cannot silently return.
@@ -1533,6 +1534,24 @@ DEADLINE_VERIFIED="""<section class="reveal"><div class="kicker">Who must act, a
 <p>Skill-13/2026 asks for more than a room by a date: schools are advised to take all necessary steps for the timely establishment and effective operationalization of the lab, with accessibility, safety and adaptability for hands-on, activity-based learning across skill sectors. In practice that means a timetable slot every week, a trained teacher who owns the room, labelled storage and an inventory register, and student work you can show — not an inaugurated lab that stays locked. KRIYAAVID plans that running evidence into the Std 3–12 timetable from the first term; see the <a href="../cbse-composite-skill-lab-requirements/">requirements checklist</a> and <a href="../composite-skill-lab-equipment-list/">equipment list</a>. Verified against CBSE Circular Skill-13/2026 on 27 Dec 2026; confirm the latest circular for your school.</p>
 <p>Budget approval is easier when the BOQ is phased honestly: CBSE's equipment lists are suggestive, so sectors can be sequenced — but plan all three Forms of Work from day one. Already have an ATL, robotics or computer lab? Audit and fold it in rather than ripping it out. See <a href="../cbse-composite-skill-lab-requirements/#one-lab-three-mandates">the Kaushal Bodh and CT &amp; AI hours the timetable must absorb</a>, then <a href="../composite-skill-lab-equipment-list/">what goes inside</a> and <a href="../free-demo/">book a free 20-minute demo</a>.</p></section>
 """
+# Jan1 boss-approved circular section (draft deadline-circular-section-draft.md):
+DEADLINE_CIRCULAR="""<section class="reveal"><div class="kicker">CBSE circular 2026</div><h2>CBSE circular 2026: which circular says what</h2>
+<p class="lead">Three different CBSE circulars get mixed up in staff-room discussions. They do three different jobs:</p>
+<ul>
+<li><b>Skill-75/2024 (23 Aug 2024)</b> — the original direction to set up a Composite Skill Lab. This is the circular that started the conversation in most schools.</li>
+<li><b>Skill-13/2026 (20 Mar 2026)</b> — the follow-up that stresses timely establishment and effective operationalization: not just a room that exists, but a lab that runs in the timetable. Existing schools plan against the 22 Aug 2027 date; schools seeking fresh affiliation meet the requirement first.</li>
+<li><b>Skill-81/2025</b> — the Kaushal Bodh annexure for Classes VI–VIII (about 110 hours a year, roughly 160 periods, in two consecutive periods twice a week excluding exam time). It decides how much timetable the lab must absorb, which is why the timetable should be planned before the room is finished.</li>
+</ul>
+<p>So the practical question is not "have we bought equipment?" but "can we show weekly periods, a trained teacher, labelled storage and student work, well before the deadline?" That evidence is what operationalization looks like.</p>
+<h3>A principal's checklist, term by term</h3>
+<ol>
+<li><b>This term:</b> confirm the current circular on the official CBSE Academic website, <a href="../cbse-composite-skill-lab-requirements/">audit the room</a> and existing labs, and decide which skill subjects your school will run for Std 3–12.</li>
+<li><b>Next term:</b> approve an <a href="../composite-skill-lab-vendor-checklist/">itemised BOQ</a> (what is included, what is excluded, who owns what), install, and train the named teacher plus a cover teacher.</li>
+<li><b>Every term after:</b> run the lab in the regular timetable, keep the period register and student portfolios, and review utilisation — not inauguration photos — with management.</li>
+</ol>
+<p>KRIYAAVID helps schools set up an advanced skill lab and <a href="../lab-that-actually-runs/">run it every week</a> — lab, STEM toolkits, curriculum and trained teachers for Std 3–12 — or upgrade an existing lab so it runs every week, not locked rooms. Office: Bengaluru, Karnataka, India. Contact for price: kriyaavid@gmail.com.</p>
+<p><i>Confirm the current circular on the official CBSE Academic website before approving space or spend. KRIYAAVID is not affiliated with CBSE; this page summarises public circulars for planning only.</i></p></section>
+"""
 DEADLINE_FAQ+=[
 ('What happens if we miss the 22 August 2027 deadline?','The circulars do not state a penalty. Confirm with CBSE or your regional office; we recommend planning to be running well before the date.'),
 ('How long does setup take?',"It depends on room readiness and sectors chosen. KRIYAAVID confirms a dated plan after audit — we don't promise a fixed number before seeing the room."),
@@ -1553,7 +1572,7 @@ sit_page('cbse-skill-lab-deadline-2027/','CBSE Composite Skill Lab Deadline: 22 
 ['4 · Run weekly','Co-taught Std 3–12 periods, Kaushal Bodh and CT & AI mapped','Student builds + portfolios'],
 ['5 · Showcase','Term showcase, parent demonstration, documentation file','Inspection-ready evidence']])+'<p class="reveal">Start with the <a href="../free-demo/">free 20-minute online demo</a>. Office: Bengaluru, Karnataka; schools across India on enquiry.</p></section>',
 DEADLINE_FAQ,'The Deadline Is <em>Utilisation,</em> Not Inauguration.','Audit, BOQ, teachers, weekly periods — in that order.','01-robotics-students-project.jpg','Students building in a composite skill lab before the CBSE deadline',
-['CBSE composite skill lab deadline 2027','22 August 2027 skill lab','CBSE skill lab timeline principal','composite skill lab planning timeline'],pre_faq=DEADLINE_VERIFIED)
+['CBSE composite skill lab deadline 2027','22 August 2027 skill lab','CBSE skill lab timeline principal','composite skill lab planning timeline'],pre_faq=DEADLINE_VERIFIED+DEADLINE_CIRCULAR)
 
 EQUIP_FAQ=[('What equipment is essential on day one?','Benching, storage and charging; robotics and electronics kits by grade band; coding workstations; hand tools and safety; display for student work. AI, IoT and fabrication zones phase in by sections and budget.'),('How are quantities decided?','By sections per grade and team size at each bench, minus audited working kits you already own. That is why KRIYAAVID quotes an itemised BOQ, not a package.'),('Does KRIYAAVID publish equipment prices?','Pricing is school-specific and itemised — contact kriyaavid@gmail.com for price after the free demo and audit.')]
 # Dec-19 hand-added verified section + FAQs folded in 2026-12-21 (byte-identical to live page):
@@ -3071,3 +3090,13 @@ for _slug in sorted(_CI_CHANGED):
     _sm=re.sub(r'(<loc>'+re.escape(BASE)+'/'+re.escape(_slug)+r'</loc><lastmod>)[^<]+',r'\g<1>2026-12-31',_sm)
 open(ROOT+'/sitemap.xml','w').write(_sm)
 print('competitor implementation 2026-12-31 changed',sorted(_CI_CHANGED))
+
+# Jan1 boss-approved deadline circular section: date only that slug
+_f=ROOT+'/cbse-skill-lab-deadline-2027/index.html'; _t=open(_f,encoding='utf-8').read()
+_t=re.sub(r'Updated 2026-12-\d\d','Updated 2027-01-01',_t)
+_t=re.sub(r'"dateModified": ?"2026-12-\d\d"','"dateModified":"2027-01-01"',_t)
+open(_f,'w',encoding='utf-8').write(_t)
+_sm=open(ROOT+'/sitemap.xml').read()
+_sm=re.sub(r'(<loc>'+re.escape(BASE)+'/cbse-skill-lab-deadline-2027/</loc><lastmod>)[^<]+',r'\g<1>2027-01-01',_sm)
+open(ROOT+'/sitemap.xml','w').write(_sm)
+print('deadline circular 2027-01-01 done')
